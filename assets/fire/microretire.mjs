@@ -24,8 +24,9 @@ export function defaultMicroPlan() {
     currentAge: 35, monthlyExpense: 40_000, sideIncome: 15_000, currentAssets: 1_500_000, monthlySaving: 20_000,
     annualReturn: 0.05, inflation: 0.02, lifeAge: 90, includePension: true, pensionAge: 65, pensionMonthly: 20_000, lumpSum: 0, mode: 'spend',
     // 勞保勞退公式試算：預設用月薪與年資自動推估；pensionCalc 關閉時改用手動的 pensionMonthly。
-    // 投保薪資、投保年資、提繳工資、提繳年資留空（null）時，分別沿用月薪與預計工作年資。
-    pensionCalc: true, monthlySalary: 45_800, workYears: 30, insuredSalary: null, insuredYears: null, fundSalary: null, fundYears: null,
+    // 年資是「目前已累積」的年資，之後每繼續工作一年多算一年，微退休後停止投保。
+    // 投保薪資、投保年資、提繳工資、提繳年資留空（null）時，分別沿用月薪與目前年資。
+    pensionCalc: true, monthlySalary: 45_800, currentYears: 10, insuredSalary: null, insuredYears: null, fundSalary: null, fundYears: null,
     employerRate: 0.06, selfRate: 0, fundReturn: 0.03,
   };
 }
@@ -49,7 +50,7 @@ export function validateMicroPlan(source) {
     mode: source.mode === 'preserve' ? 'preserve' : 'spend',
     pensionCalc: source.pensionCalc !== false && source.pensionCalc !== 'false',
     monthlySalary: number(source.monthlySalary ?? 45_800, '目前月薪', 0, LIMIT),
-    workYears: number(source.workYears ?? 30, '預計工作年資', 0, 60),
+    currentYears: number(source.currentYears ?? 10, '目前勞保年資', 0, 60),
     insuredSalary: optional(source.insuredSalary, '平均月投保薪資', 0, LIMIT),
     insuredYears: optional(source.insuredYears, '勞保年資', 0, 60),
     fundSalary: optional(source.fundSalary, '勞退月提繳工資', 0, LIMIT),
@@ -58,20 +59,25 @@ export function validateMicroPlan(source) {
     selfRate: number(source.selfRate ?? 0, '自提率', 0, 0.06),
     fundReturn: number(source.fundReturn ?? 0.03, '勞退專戶年報酬', -0.1, 0.2),
   };
-  if (plan.pensionCalc) plan.pensionMonthly = estimatePension(plan).total;
   if (plan.mode === 'preserve' && realAnnualReturn(plan) <= 0) throw Error('留存本金模式需要預期年報酬率高於通膨率');
   return plan;
 }
 
-// 依勞保年金公式與勞退專戶累積，估算開始月領後每月可領的合計。
-export function estimatePension(plan) {
+// 依勞保年金公式與勞退專戶累積，估算「第 startMonth 個月開始微退休」時，月領開始後每月可領的合計（今天的錢）。
+// 微退休前繼續工作、年資持續累積；微退休後停止投保，所以越早開始微退休，年資越短、月領越少。
+export function estimatePension(plan, startMonth = claimMonth(plan)) {
+  const worked = Math.max(0, Math.min(startMonth, claimMonth(plan))) / 12;
+  const insuredYears = Math.min(60, (plan.insuredYears ?? plan.currentYears) + worked);
+  const fundYears = Math.min(60, (plan.fundYears ?? plan.currentYears) + worked);
   const payoutMonths = Math.max(1, (plan.lifeAge - plan.pensionAge) * 12);
-  return pensionEstimate({
-    insuredSalary: plan.insuredSalary ?? plan.monthlySalary, insuredYears: plan.insuredYears ?? plan.workYears,
-    fundSalary: plan.fundSalary ?? plan.monthlySalary, fundYears: plan.fundYears ?? plan.workYears,
-    employerRate: plan.employerRate, selfRate: plan.selfRate, fundReturn: plan.fundReturn, claimAge: plan.pensionAge,
+  const estimate = pensionEstimate({
+    insuredSalary: plan.insuredSalary ?? plan.monthlySalary, insuredYears,
+    fundSalary: plan.fundSalary ?? plan.monthlySalary, fundYears,
+    employerRate: plan.employerRate, selfRate: plan.selfRate, fundReturn: plan.fundReturn, inflation: plan.inflation, claimAge: plan.pensionAge,
   }, payoutMonths);
+  return { ...estimate, insuredYears, fundYears };
 }
+const claimMonth = (plan) => Math.max(0, (plan.pensionAge - plan.currentAge) * 12);
 
 export const realAnnualReturn = (plan) => (1 + plan.annualReturn) / (1 + plan.inflation) - 1;
 const realMonthlyRate = (plan) => (1 + realAnnualReturn(plan)) ** (1 / 12) - 1;
@@ -86,8 +92,8 @@ function months(plan) {
 }
 
 // 過渡期（微退休到開始月領前）與月領後，每月需要自己補的金額。
-export function monthlyGaps(plan) {
-  const pension = plan.includePension ? plan.pensionMonthly : 0;
+export function monthlyGaps(plan, startMonth = claimMonth(plan)) {
+  const pension = !plan.includePension ? 0 : plan.pensionCalc ? estimatePension(plan, startMonth).total : plan.pensionMonthly;
   return { bridge: Math.max(0, plan.monthlyExpense - plan.sideIncome), later: Math.max(0, plan.monthlyExpense - pension) };
 }
 
@@ -95,7 +101,7 @@ export function monthlyGaps(plan) {
 export function needBreakdown(plan, startMonth) {
   const rate = realMonthlyRate(plan);
   const { pension, end } = months(plan);
-  const gaps = monthlyGaps(plan);
+  const gaps = monthlyGaps(plan, startMonth);
   const bridgeMonths = Math.max(0, Math.min(pension, end) - startMonth);
   const laterStart = Math.max(startMonth, pension);
   const discount = (1 + rate) ** -bridgeMonths;
@@ -134,7 +140,7 @@ export function savingRequired(plan, startMonth) {
 export function simulate(plan, startMonth) {
   const rate = realMonthlyRate(plan);
   const { pension, end } = months(plan);
-  const gaps = monthlyGaps(plan);
+  const gaps = monthlyGaps(plan, startMonth ?? claimMonth(plan));
   let assets = plan.currentAssets;
   const rows = [{ age: plan.currentAge, assets }];
   for (let month = 0; month < end; month += 1) {
@@ -169,8 +175,14 @@ export function analyzeMicroPlan(source) {
     { key: 'income', label: '微退休收入多 1 萬元', ...tryPlan({ sideIncome: plan.sideIncome + 10_000 }) },
     { key: 'expense', label: '生活費少 5,000 元', ...tryPlan({ monthlyExpense: Math.max(1, plan.monthlyExpense - 5_000) }) },
   ];
-  const scenarios = [{ key: 'low', label: '保守', annualReturn: 0.03 }, { key: 'base', label: '一般', annualReturn: 0.05 }, { key: 'high', label: '樂觀', annualReturn: 0.07 }]
-    .map((scenario) => ({ ...scenario, ...tryPlan({ annualReturn: scenario.annualReturn }) }));
+  // 每種報酬率各算兩個數字：各自最早能開始的年齡與當時需要的錢；以及「同樣在參考年齡開始」需要的錢。
+  // 後者才能直接比較：同一個年齡開始，報酬率越高需要的錢越少。
+  const scenarios = [{ key: 'low', label: '保守', annualReturn: 0.03 }, { key: 'base', label: '穩健', annualReturn: 0.05 }, { key: 'high', label: '積極', annualReturn: 0.07 }]
+    .map((scenario) => {
+      const variant = { ...plan, annualReturn: scenario.annualReturn };
+      const sameAgeNeed = variant.mode === 'preserve' && realAnnualReturn(variant) <= 0 ? null : needAt(variant, referenceMonth);
+      return { ...scenario, ...tryPlan({ annualReturn: scenario.annualReturn }), sameAgeNeed };
+    });
   const firstTarget = Math.ceil((plan.currentAge + 1) / 5) * 5;
   const ages = [];
   for (let age = firstTarget; age < Math.min(plan.lifeAge, 71) && ages.length < 6; age += 5) {
@@ -178,7 +190,9 @@ export function analyzeMicroPlan(source) {
     ages.push({ age, need: needAt(plan, month), projected: assetsAt(plan, month), saving: savingRequired(plan, month) });
   }
   return {
-    plan, realReturn: realAnnualReturn(plan), gaps: monthlyGaps(plan),
+    plan, realReturn: realAnnualReturn(plan), gaps: monthlyGaps(plan, referenceMonth),
+    pensionMonthly: !plan.includePension ? 0 : plan.pensionCalc ? estimatePension(plan, referenceMonth).total : plan.pensionMonthly,
+    pension: plan.includePension && plan.pensionCalc ? estimatePension(plan, referenceMonth) : null,
     start, startAge: ageOf(plan, start), need: breakdown.total, breakdown, referenceAge: ageOf(plan, referenceMonth),
     nominalNeed: breakdown.total * (1 + plan.inflation) ** (referenceMonth / 12),
     progress: breakdown.total > 0 ? Math.min(1, plan.currentAssets / breakdown.total) : 1,

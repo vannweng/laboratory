@@ -124,18 +124,65 @@ test('labor pension matches the official example: 5,496 a month for 10 years at 
   assert.equal(fund.accumulated, 768_019);
 });
 
-test('pension calculator replaces the manual monthly amount when enabled', () => {
+test('pension calculator replaces the manual monthly amount and follows the start month', () => {
   const plan = validateMicroPlan(defaultMicroPlan());
-  const insurance = laborInsurance({ avgSalary: 45_800, years: 30, claimAge: 65 }).monthly;
-  const fund = laborPension({ salary: 45_800, years: 30, annualReturn: 0.03, payoutMonths: 25 * 12 }).monthly;
-  assert.equal(plan.pensionMonthly, insurance + fund);
-  assert.equal(validateMicroPlan(legacyPlan()).pensionMonthly, 20_000);
+  const claim = (plan.pensionAge - plan.currentAge) * 12;
+  // 一路工作到 65 歲：目前 10 年 + 再 30 年 = 40 年
+  const late = estimatePension(plan, claim);
+  assert.equal(late.insuredYears, 40);
+  assert.equal(late.total, late.insurance.monthly + late.fund.monthly);
+  assert.equal(monthlyGaps(plan, claim).later, plan.monthlyExpense - late.total);
+  // 45 歲開始微退休：年資只累積到 20 年，月領較少
+  const early = estimatePension(plan, 120);
+  assert.equal(early.insuredYears, 20);
+  assert.ok(early.total < late.total);
+  assert.equal(monthlyGaps(validateMicroPlan(legacyPlan()), 120).later, 20_000);
 });
 
-test('blank overrides follow salary and work years; filled ones take priority', () => {
-  const base = validateMicroPlan({ ...defaultMicroPlan(), monthlySalary: 30_000, workYears: 20 });
+test('years below 15 at the start month give no monthly labor insurance', () => {
+  const plan = validateMicroPlan({ ...defaultMicroPlan(), currentAge: 25, currentYears: 0 });
+  assert.equal(estimatePension(plan, 12 * 5).insurance.monthly, 0); // 只工作 5 年就微退休
+  assert.ok(estimatePension(plan, 12 * 20).insurance.monthly > 0);
+});
+
+test('labor pension fund is converted to today money by deflating the nominal return', () => {
+  const nominal = laborPension({ salary: 45_800, years: 30, annualReturn: 0.03, inflation: 0, payoutMonths: 300 });
+  const real = laborPension({ salary: 45_800, years: 30, annualReturn: 0.03, inflation: 0.02, payoutMonths: 300 });
+  assert.equal(real.accumulated, nominal.accumulated);
+  assert.ok(real.accumulatedReal < real.accumulated);
+  assert.ok(real.monthly < nominal.monthly);
+  assert.equal(nominal.accumulatedReal, nominal.accumulated);
+});
+
+test('blank overrides follow salary and current years; filled ones take priority', () => {
+  const base = validateMicroPlan({ ...defaultMicroPlan(), monthlySalary: 30_000, currentYears: 20 });
   assert.equal(base.insuredSalary, null);
-  assert.equal(estimatePension(base).insurance.monthly, laborInsurance({ avgSalary: 30_000, years: 20, claimAge: 65 }).monthly);
-  const custom = validateMicroPlan({ ...defaultMicroPlan(), monthlySalary: 30_000, workYears: 20, insuredYears: '25', insuredSalary: '' });
-  assert.equal(estimatePension(custom).insurance.monthly, laborInsurance({ avgSalary: 30_000, years: 25, claimAge: 65 }).monthly);
+  const claim = (base.pensionAge - base.currentAge) * 12;
+  assert.equal(estimatePension(base, claim).insurance.monthly, laborInsurance({ avgSalary: 30_000, years: 50, claimAge: 65 }).monthly);
+  const custom = validateMicroPlan({ ...defaultMicroPlan(), monthlySalary: 30_000, currentYears: 20, insuredYears: '5', insuredSalary: '' });
+  assert.equal(estimatePension(custom, claim).insuredYears, 35);
+});
+
+test('at the same start age a higher return never needs more money', () => {
+  for (const mode of ['spend', 'preserve']) for (const age of [40, 45, 55, 65]) {
+    const month = (age - 35) * 12;
+    const needs = [0.03, 0.05, 0.07].map((annualReturn) => needAt(validateMicroPlan({ ...defaultMicroPlan(), mode, annualReturn }), month));
+    assert.ok(needs[0] > needs[1] && needs[1] > needs[2], `${mode} ${age}`);
+  }
+});
+
+test('scenario cards report the need at the same reference age as well', () => {
+  const result = analyzeMicroPlan(defaultMicroPlan());
+  const [low, base, high] = result.scenarios;
+  assert.ok(low.sameAgeNeed > base.sameAgeNeed && base.sameAgeNeed > high.sameAgeNeed);
+  assert.equal(base.sameAgeNeed, needAt(result.plan, result.start));
+  assert.deepEqual(result.scenarios.map((row) => row.label), ['保守', '穩健', '積極']);
+});
+
+test('earlier start with a higher return can show a bigger headline need, so the same-age number is the fair comparison', () => {
+  const plan = { ...defaultMicroPlan(), currentAge: 30, monthlyExpense: 60_000, sideIncome: 0, currentAssets: 1_000_000, monthlySaving: 10_000, includePension: false };
+  const [low, , high] = analyzeMicroPlan(plan).scenarios;
+  assert.ok(high.start < low.start);
+  assert.ok(high.need > low.need);
+  assert.ok(high.sameAgeNeed < low.sameAgeNeed);
 });

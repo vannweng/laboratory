@@ -10,7 +10,7 @@
   <script src="../assets/theme.js"></script>
   <link rel="stylesheet" href="../assets/journal.css" />
   <link rel="stylesheet" href="../assets/controls.css?v=20261019-2" />
-  <link rel="stylesheet" href="../assets/fire/retirement.css?v=20261209-2" />
+  <link rel="stylesheet" href="../assets/fire/retirement.css?v=20261209-3" />
 </head>
 <body>
   <a class="skip-link" href="#main">跳到主要內容</a>
@@ -47,7 +47,7 @@
           <div class="card-head"><h3 id="cardPension"><span>3</span>老年月領</h3><label class="inline-check"><input id="includePension" name="includePension" type="checkbox" /> 計入勞保與勞退</label></div>
           <div class="card-body">
             <div class="parameter no-range"><label for="monthlySalary">目前月薪</label><input id="monthlySalary" name="monthlySalary" type="text" inputmode="numeric" data-money autocomplete="off" /></div>
-            <div class="parameter no-range"><label for="workYears">預計工作年資（年）</label><input id="workYears" name="workYears" type="number" min="0" max="60" step="1" /></div>
+            <div class="parameter no-range"><label for="currentYears">目前勞保年資（年）</label><input id="currentYears" name="currentYears" type="number" min="0" max="60" step="1" /><p class="parameter-help">之後每工作一年多算一年；微退休後視為停止投保，所以越早開始微退休，月領越少。</p></div>
             <p id="pensionSummary" class="pension-summary" aria-live="polite"></p>
           </div>
           <details class="more-settings">
@@ -59,10 +59,10 @@
               <div class="pension-calc">
                 <h4>① 勞保老年年金</h4>
                 <div class="parameter no-range"><label for="insuredSalary">平均月投保薪資</label><input id="insuredSalary" name="insuredSalary" type="text" inputmode="numeric" data-money autocomplete="off" placeholder="同月薪" /><p class="parameter-help">近最高 60 個月平均，上限 45,800。留空則用目前月薪。</p></div>
-                <div class="parameter no-range"><label for="insuredYears">勞保年資（年）</label><input id="insuredYears" name="insuredYears" type="number" min="0" max="60" step="1" placeholder="同年資" /><p class="parameter-help">滿 15 年才可月領，未滿為一次領。留空則用預計工作年資。</p></div>
+                <div class="parameter no-range"><label for="insuredYears">目前勞保年資（年）</label><input id="insuredYears" name="insuredYears" type="number" min="0" max="60" step="1" placeholder="同上方" /><p class="parameter-help">累積到月領時滿 15 年才可月領，未滿為一次領。留空則同上方年資。</p></div>
                 <h4>② 勞退個人專戶</h4>
                 <div class="parameter no-range"><label for="fundSalary">月提繳工資</label><input id="fundSalary" name="fundSalary" type="text" inputmode="numeric" data-money autocomplete="off" placeholder="同月薪" /><p class="parameter-help">上限 150,000。留空則用目前月薪。</p></div>
-                <div class="parameter no-range"><label for="fundYears">勞退提繳年資（年）</label><input id="fundYears" name="fundYears" type="number" min="0" max="60" step="1" placeholder="同年資" /></div>
+                <div class="parameter no-range"><label for="fundYears">目前勞退提繳年資（年）</label><input id="fundYears" name="fundYears" type="number" min="0" max="60" step="1" placeholder="同上方" /></div>
                 <div class="parameter no-range"><label for="employerRate">雇主提繳率（%）</label><input id="employerRate" name="employerRate" type="number" min="0" max="6" step="0.5" /></div>
                 <div class="parameter no-range"><label for="selfRate">自願提繳率（%）</label><input id="selfRate" name="selfRate" type="number" min="0" max="6" step="0.5" /></div>
                 <div class="parameter no-range"><label for="fundReturn">專戶年報酬率（%）</label><input id="fundReturn" name="fundReturn" type="number" min="-10" max="20" step="0.1" /><p class="parameter-help">勞退基金近年平均報酬約 3%，按月複利累積。</p></div>
@@ -101,7 +101,7 @@
         <div id="hero" class="micro-hero"></div>
         <section class="result-block" aria-labelledby="breakdownTitle"><div class="results-heading"><h2 id="breakdownTitle">這筆錢怎麼算出來</h2><button id="exportReport" class="note-button" type="button">下載報告</button></div><div id="breakdown"></div></section>
         <section class="result-block" aria-labelledby="leversTitle"><h2 id="leversTitle">怎樣可以更早開始</h2><div id="levers" class="lever-cards"></div></section>
-        <section class="result-block" aria-labelledby="scenarioTitle"><h2 id="scenarioTitle">報酬率不同時</h2><p class="block-note">市場不會每年都一樣，用三種年報酬率看結果的範圍。</p><div id="scenarios" class="scenario-cards"></div></section>
+        <section class="result-block" aria-labelledby="scenarioTitle"><h2 id="scenarioTitle">報酬率不同時</h2><p class="block-note">市場不會每年都一樣，用三種年報酬率看結果的範圍。報酬率越高，能越早開始，但提早開始要自己撐的年數更長，所以「各自最早開始」的金額不能直接比；「同樣年齡開始」才是同一條件下的比較。</p><div id="scenarios" class="scenario-cards"></div></section>
         <section class="result-block" aria-labelledby="ageTitle"><h2 id="ageTitle">想在幾歲開始？</h2><p class="block-note">每月需存是從現在起的總額，包含你目前已在存的金額。</p><div id="ageTable" class="age-table-wrap"></div></section>
         <section class="chart-section" aria-labelledby="chart-title"><h2 id="chart-title">資產時間軸</h2><p>以今天的購買力表示的年底資產。</p><div id="chartOutput"></div></section>
       </section>
@@ -110,6 +110,6 @@
     <p class="local-note">此工具使用固定報酬與通膨假設，只供規劃參考，不代表投資結果或建議。所有金額都已扣除通膨，以今天的購買力表示；生活費、收入與每月存款都假設隨物價調整。實際勞保與勞退金額依投保年資與薪資而定。</p>
   </main>
   <footer class="site-footer"><a href="../">生活實驗室</a><span class="footer-divider" aria-hidden="true"></span><p>這裡的作品皆為練習作品</p></footer>
-  <script type="module" src="../assets/fire/app.mjs?v=20261209-2"></script>
+  <script type="module" src="../assets/fire/app.mjs?v=20261209-3"></script>
 </body>
 </html>

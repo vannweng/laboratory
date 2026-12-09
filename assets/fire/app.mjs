@@ -1,4 +1,4 @@
-import { analyzeMicroPlan, defaultMicroPlan, estimatePension } from './microretire.mjs?v=20261209-2';
+import { analyzeMicroPlan, defaultMicroPlan, estimatePension } from './microretire.mjs?v=20261209-3';
 
 const key = 'life-lab-fire-plan-v2';
 const legacyKey = 'life-lab-fire-plan-v1';
@@ -170,7 +170,7 @@ function hero(result) {
   if (result.start === null) {
     return `<p class="hero-kicker">照現在的存法</p><h2 class="hero-title">在 ${plan.lifeAge} 歲前還存不到需要的金額</h2><p class="hero-copy">如果從 ${ageText(result.referenceAge)} 開始，需要約 <strong>${wan(result.need)}</strong>（今天的錢）。試試下方「怎樣可以更早開始」，或調整生活費、微退休收入。</p>${progress(result.progress)}`;
   }
-  return `<p class="hero-kicker">你需要約</p><h2 class="hero-title"><span class="hero-number">${wan(result.need)}</span><span class="hero-unit">（今天的錢）</span></h2><p class="hero-lead">就能開始微退休</p><p class="hero-copy">照現在每月存 ${money(plan.monthlySaving)}，約 <strong>${ageText(result.startAge)}</strong>可以開始，還要 ${durationText(result.start)}。</p>${progress(result.progress)}<p class="hero-note">考慮 ${pct(plan.inflation)} 通膨，相當於屆時的 ${wan(result.nominalNeed)}。</p>`;
+  return `<p class="hero-kicker">在 ${ageText(result.startAge)} 開始微退休，你需要約</p><h2 class="hero-title"><span class="hero-number">${wan(result.need)}</span><span class="hero-unit">（今天的錢）</span></h2><p class="hero-lead">就能開始微退休</p><p class="hero-copy">照現在每月存 ${money(plan.monthlySaving)}，約 <strong>${ageText(result.startAge)}</strong>可以開始，還要 ${durationText(result.start)}。</p>${progress(result.progress)}<p class="hero-note">考慮 ${pct(plan.inflation)} 通膨，相當於屆時的 ${wan(result.nominalNeed)}。這是「${ageText(result.startAge)} 開始」的金額；提早開始要自己撐更多年，需要的錢會比晚開始多。</p>`;
 }
 function progress(value) {
   return `<div class="hero-progress"><div class="progress" role="img" aria-label="目前已完成 ${Math.round(value * 100)}%"><i style="width:${Math.max(value * 100, 1)}%"></i></div><span>目前已完成 ${Math.round(value * 100)}%</span></div>`;
@@ -179,7 +179,7 @@ function progress(value) {
 function breakdown(result) {
   const { plan, gaps, breakdown: parts } = result;
   const startAge = result.referenceAge;
-  const pensionLabel = plan.includePension ? `勞保與勞退 ${money(plan.pensionMonthly)}` : '不計勞保與勞退';
+  const pensionLabel = plan.includePension ? `勞保與勞退 ${money(result.pensionMonthly)}` : '不計勞保與勞退';
   const rows = [];
   if (parts.bridgeMonths > 0) rows.push({ key: 'bridge', title: `過渡期：${ageText(startAge)} – ${plan.pensionAge} 歲`, detail: `每月自己補 ${money(gaps.bridge)}（生活費 ${money(plan.monthlyExpense)} − 微退休收入 ${money(plan.sideIncome)}），共 ${durationText(parts.bridgeMonths)}`, value: parts.bridge });
   const laterStart = Math.max(startAge, plan.pensionAge);
@@ -211,7 +211,8 @@ function scenarios(result) {
     const body = scenario.start === null
       ? `<p class="scenario-age">${result.plan.lifeAge} 歲前無法達成</p>`
       : `<p class="scenario-age">${scenario.start === 0 ? '現在就可以' : `約 ${ageText(result.plan.currentAge + scenario.start / 12)}`}</p><p class="scenario-need">需要約 ${wan(scenario.need)}</p>`;
-    return `<article class="scenario-card${current ? ' is-current' : ''}"><p class="scenario-label">${scenario.label} · 年報酬 ${pct(scenario.annualReturn)}${current ? '<span>你的設定</span>' : ''}</p>${body}</article>`;
+    const same = scenario.sameAgeNeed === null ? '' : `<p class="scenario-same">同樣 ${ageText(result.referenceAge)} 開始：需要約 ${wan(scenario.sameAgeNeed)}</p>`;
+    return `<article class="scenario-card${current ? ' is-current' : ''}"><p class="scenario-label">${scenario.label} · 年報酬 ${pct(scenario.annualReturn)}${current ? '<span>你的設定</span>' : ''}</p>${body}${same}</article>`;
   }).join('');
 }
 
@@ -255,7 +256,7 @@ function report(result) {
     `- 每月生活費 ${money(plan.monthlyExpense)}；微退休後每月收入 ${money(plan.sideIncome)}`,
     `- 目前存款與投資 ${money(plan.currentAssets)}；每月可存 ${money(plan.monthlySaving)}`,
     `- 年報酬 ${pct(plan.annualReturn)}、通膨 ${pct(plan.inflation)}（實質 ${pct(result.realReturn)}）`,
-    `- 勞保與勞退：${plan.includePension ? `${plan.pensionAge} 歲起每月 ${money(plan.pensionMonthly)}${plan.pensionCalc ? `（公式試算：投保薪資 ${money(plan.insuredSalary)}、勞保年資 ${plan.insuredYears} 年；勞退提繳工資 ${money(plan.fundSalary)}、年資 ${plan.fundYears} 年）` : ''}` : '不計入'}`,
+    `- 勞保與勞退：${plan.includePension ? `${plan.pensionAge} 歲起每月 ${money(result.pensionMonthly)}${result.pension ? `（公式試算：${ageText(result.referenceAge)} 開始微退休，投保年資 ${Math.round(result.pension.insuredYears * 10) / 10} 年、勞退年資 ${Math.round(result.pension.fundYears * 10) / 10} 年）` : ''}` : '不計入'}`,
     `- 一次性大支出 ${money(plan.lumpSum)}；規劃方式：${plan.mode === 'preserve' ? '留存本金' : '花本金'}`,
     '', '## 結果'];
   if (result.start === null) rows.push(`- 照現在的存法，在 ${plan.lifeAge} 歲前還存不到需要的金額`, `- 若 ${ageText(result.referenceAge)} 開始，需要約 ${wan(result.need)}`);
@@ -275,25 +276,26 @@ function download(text) {
   link.click(); setTimeout(() => URL.revokeObjectURL(link.href), 0);
 }
 
-function pensionPreview(plan) {
-  const { insurance, fund, total } = estimatePension(plan);
+function pensionPreview(plan, est, startAge) {
+  const { insurance, fund, total } = est;
   const adjust = insurance.adjustment ? `${insurance.adjustment > 0 ? '+' : '−'}${Math.abs(Math.round(insurance.adjustment * 100))}%` : '0%';
+  const years = value => Math.round(value * 10) / 10;
   const insuranceRows = insurance.claimable
     ? `<div><span>A 式（×0.775% + 3,000）</span><b>${money(insurance.a)}</b></div><div><span>B 式（×1.55%）</span><b>${money(insurance.b)}</b></div><div><span>擇優 × 請領調整（${adjust}）</span><b>${money(insurance.monthly)}</b></div>`
-    : `<div><span>${plan.insuredYears < 15 ? '年資未滿 15 年，只能一次領，不計入月領' : '未滿 60 歲，尚不能請領勞保老年年金'}</span><b>${money(0)}</b></div>`;
-  return `<h4>試算結果（估算．僅供參考）</h4>${insuranceRows}<div class="pension-sub"><span>勞保月領</span><b>${money(insurance.monthly)}</b></div>`
-    + `<div><span>勞退每月提繳（雇 ${pct(plan.employerRate)} + 自提 ${pct(plan.selfRate)}）</span><b>${money(fund.contribution)}</b></div><div><span>提繳本金合計</span><b>${money(fund.principal)}</b></div><div><span>退休時專戶累積（年報酬 ${pct(plan.fundReturn)}）</span><b>${money(fund.accumulated)}</b></div>`
+    : `<div><span>${est.insuredYears < 15 ? '年資未滿 15 年，只能一次領，不計入月領' : '未滿 60 歲，尚不能請領勞保老年年金'}</span><b>${money(0)}</b></div>`;
+  return `<h4>試算結果（估算．僅供參考）</h4><p class="parameter-help">以 ${ageText(startAge)} 開始微退休計算：勞保年資累積到 ${years(est.insuredYears)} 年、勞退年資 ${years(est.fundYears)} 年，之後停止投保。</p>${insuranceRows}<div class="pension-sub"><span>勞保月領</span><b>${money(insurance.monthly)}</b></div>`
+    + `<div><span>勞退每月提繳（雇 ${pct(plan.employerRate)} + 自提 ${pct(plan.selfRate)}）</span><b>${money(fund.contribution)}</b></div><div><span>提繳本金合計</span><b>${money(fund.principal)}</b></div><div><span>退休時專戶累積（年報酬 ${pct(plan.fundReturn)}，名目）</span><b>${money(fund.accumulated)}</b></div><div><span>換算今天的錢（扣通膨 ${pct(plan.inflation)}）</span><b>${money(fund.accumulatedReal)}</b></div>`
     + `<div class="pension-sub"><span>勞退月領（平分 ${plan.pensionAge}–${plan.lifeAge} 歲）</span><b>${money(fund.monthly)}</b></div><div class="pension-total"><span>勞保＋勞退每月合計</span><b>${money(total)}</b></div>`
-    + `<p class="parameter-help">勞保部分與勞保局年金試算同公式；勞退月領為專戶累積平均分攤，實際依年金保險或一次領而異。金額未扣通膨，視同今天的錢。</p>`;
+    + `<p class="parameter-help">勞保部分與勞保局年金試算同公式；勞退月領為專戶累積（今天的錢）平均分攤，實際依年金保險或一次領而異。</p>`;
 }
 
 function render() {
   try {
     const result = analyzeMicroPlan(planFromForm());
-    if (result.plan.pensionCalc) { const input = form.elements.namedItem('pensionMonthly'); input.value = result.plan.pensionMonthly; formatMoney(input); }
-    $('#pensionResult').innerHTML = pensionPreview(result.plan);
+    if (result.plan.pensionCalc) { const input = form.elements.namedItem('pensionMonthly'); input.value = result.pensionMonthly; formatMoney(input); }
+    $('#pensionResult').innerHTML = result.pension ? pensionPreview(result.plan, result.pension, result.referenceAge) : '';
     $('#pensionSummary').textContent = !result.plan.includePension ? '不計入勞保與勞退，老年只靠自己的存款。'
-      : result.plan.pensionCalc ? `估算 ${result.plan.pensionAge} 歲起每月可領約 ${money(result.plan.pensionMonthly)}（勞保 ${money(estimatePension(result.plan).insurance.monthly)} + 勞退 ${money(estimatePension(result.plan).fund.monthly)}）`
+      : result.pension ? `${ageText(result.referenceAge)} 開始微退休的話，${result.plan.pensionAge} 歲起每月可領約 ${money(result.pensionMonthly)}（勞保 ${money(result.pension.insurance.monthly)} + 勞退 ${money(result.pension.fund.monthly)}）`
       : `使用你手動填的每月合計 ${money(result.plan.pensionMonthly)}`;
     save(result.plan);
     $('#hero').innerHTML = hero(result);

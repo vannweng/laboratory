@@ -199,3 +199,5 @@
 .parameter-panel .panel-actions { border-radius: 8px; }
 @media (max-width: 900px) { .card-body { grid-template-columns: 1fr; } .parameter-panel { max-height: none; overflow: visible; } }
 @media (max-width: 520px) { .card-head { padding: 14px 16px 0; } .card-body { padding: 14px 16px 16px; } .more-settings summary { padding-inline: 16px; } }
+
+.scenario-same { margin: 8px 0 0; padding-top: 8px; border-top: 1px dashed var(--rule); color: var(--muted); font: 400 12px/1.55 'Noto Sans TC', system-ui, sans-serif; font-variant-numeric: tabular-nums; }

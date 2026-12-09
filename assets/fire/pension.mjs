@@ -30,17 +30,21 @@ export function laborInsurance({ avgSalary, years, claimAge }) {
   };
 }
 
-// 勞退個人專戶：回傳每月提繳、提繳本金與退休時累積（年報酬為名目，月複利）。
-export function laborPension({ salary, years, employerRate = 0.06, selfRate = 0, annualReturn = 0.03, payoutMonths }) {
+// 勞退個人專戶：回傳每月提繳、提繳本金與退休時累積。
+// accumulated 是名目累積（與勞退試算一致，年報酬為名目、月複利）；
+// accumulatedReal 再扣掉通膨，換算成今天的錢（薪資與提繳額視為隨物價調整），月領用它計算。
+export function laborPension({ salary, years, employerRate = 0.06, selfRate = 0, annualReturn = 0.03, inflation = 0, payoutMonths }) {
   const wage = Math.min(Math.max(salary, 0), PENSION_SALARY_CAP);
   const contribution = round(wage * (employerRate + selfRate));
   const months = years * 12;
   const rate = annualReturn / 12;
   const accumulated = Math.abs(rate) < 1e-12 ? contribution * months : contribution * ((1 + rate) ** months - 1) / rate;
+  const realRate = (1 + rate) / (1 + inflation) ** (1 / 12) - 1;
+  const accumulatedReal = Math.abs(realRate) < 1e-12 ? contribution * months : contribution * ((1 + realRate) ** months - 1) / realRate;
   return {
-    wage, contribution, principal: contribution * months, accumulated: round(accumulated),
-    // 以領取月數平均分攤（不計領取期間的收益，偏保守）。
-    monthly: payoutMonths > 0 ? round(accumulated / payoutMonths) : 0,
+    wage, contribution, principal: contribution * months, accumulated: round(accumulated), accumulatedReal: round(accumulatedReal),
+    // 以領取月數平均分攤今天的錢（不計領取期間的收益，偏保守）。
+    monthly: payoutMonths > 0 ? round(accumulatedReal / payoutMonths) : 0,
   };
 }
 
@@ -49,7 +53,7 @@ export function pensionEstimate(input, payoutMonths) {
   const insurance = laborInsurance({ avgSalary: input.insuredSalary, years: input.insuredYears, claimAge: input.claimAge });
   const fund = laborPension({
     salary: input.fundSalary, years: input.fundYears, employerRate: input.employerRate, selfRate: input.selfRate,
-    annualReturn: input.fundReturn, payoutMonths,
+    annualReturn: input.fundReturn, inflation: input.inflation ?? 0, payoutMonths,
   });
   return { insurance, fund, total: insurance.monthly + fund.monthly };
 }
