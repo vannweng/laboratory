@@ -1,4 +1,4 @@
-import { analyzeMicroPlan, defaultMicroPlan, estimatePension } from './microretire.mjs?v=20261209-4';
+import { analyzeMicroPlan, defaultMicroPlan, estimatePension } from './microretire.mjs?v=20261209-5';
 
 const key = 'life-lab-fire-plan-v2';
 const legacyKey = 'life-lab-fire-plan-v1';

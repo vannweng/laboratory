@@ -10,17 +10,17 @@
   <script src="../assets/theme.js"></script>
   <link rel="stylesheet" href="../assets/journal.css" />
   <link rel="stylesheet" href="../assets/controls.css?v=20261019-2" />
-  <link rel="stylesheet" href="../assets/fire/retirement.css?v=20261209-4" />
+  <link rel="stylesheet" href="../assets/fire/retirement.css?v=20261209-5" />
 </head>
 <body>
   <a class="skip-link" href="#main">跳到主要內容</a>
   <header class="site-header"><div class="header-inner"><a class="brand" href="../" aria-label="生活實驗室首頁"><span class="leaf-mark" aria-hidden="true"><svg><use href="../assets/iconoven.svg#leaf" /></svg></span><span>生活實驗室</span></a><nav class="header-actions" aria-label="網站導覽"><a class="explore-link" href="../#works">作品</a><span class="nav-divider" aria-hidden="true"></span><button class="theme-button" type="button" data-theme-toggle aria-label="切換至暗色模式" aria-pressed="false"><span class="mode-icon mode-light"><svg aria-hidden="true"><use href="../assets/iconoven.svg#sun" /></svg></span><span class="mode-icon mode-dark"><svg aria-hidden="true"><use href="../assets/iconoven.svg#moon" /></svg></span><span class="sr-only" data-theme-label>暗色</span></button></nav></div></header>
   <main id="main" class="site-main retirement-main">
     <a class="breadcrumb" href="../#works">← 回到所有練習作品</a>
-    <header class="retirement-intro"><div><h1>自由生活計畫</h1><p class="retirement-scope">微退休試算</p></div><p>填 7 個數字、選一種投資風格就能先看到大概，需要時再展開「更多設定」，就能知道需要多少錢才能開始微退休，以及照現在的存法大約幾歲可以開始。所有金額都用現在的物價表示。</p></header>
+    <header class="retirement-intro"><div><h1>自由生活計畫</h1><p class="retirement-scope">微退休試算</p></div></header>
     <div class="retirement-grid">
       <form id="retirementForm" class="parameter-panel" novalidate>
-        <div class="panel-heading"><h2>你的條件</h2><p>調整後立即更新</p></div>
+        <div class="panel-heading"><h2>你的條件</h2><button id="resetPlan" class="text-button" type="button">恢復範例</button></div>
         <section class="plan-card" aria-labelledby="cardNow">
           <div class="card-head"><h3 id="cardNow"><span>1</span>現在的你</h3></div>
           <div class="card-body">
@@ -94,7 +94,7 @@
             </div>
           </details>
         </section>
-        <div class="panel-actions"><button id="resetPlan" class="text-button" type="button">恢復範例</button><span id="saveStatus" class="save-status" role="status"></span></div>
+        <p id="saveStatus" class="save-status" role="status"></p>
       </form>
       <section class="retirement-results" aria-live="polite">
         <p id="error" class="fire-error" role="alert" hidden></p>
@@ -110,6 +110,6 @@
     <p class="local-note">此工具使用固定報酬與通膨假設，只供規劃參考，不代表投資結果或建議。所有金額都已扣除通膨，以現在的物價表示；生活費、收入與每月存款都假設隨物價調整。實際勞保與勞退金額依投保年資與薪資而定。</p>
   </main>
   <footer class="site-footer"><a href="../">生活實驗室</a><span class="footer-divider" aria-hidden="true"></span><p>這裡的作品皆為練習作品</p></footer>
-  <script type="module" src="../assets/fire/app.mjs?v=20261209-4"></script>
+  <script type="module" src="../assets/fire/app.mjs?v=20261209-5"></script>
 </body>
 </html>
