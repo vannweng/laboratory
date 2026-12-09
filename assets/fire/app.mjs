@@ -1,4 +1,4 @@
-import { analyzeMicroPlan, defaultMicroPlan } from './microretire.mjs?v=20261120-1';
+import { analyzeMicroPlan, defaultMicroPlan, estimatePension } from './microretire.mjs?v=20261209-1';
 
 const key = 'life-lab-fire-plan-v2';
 const legacyKey = 'life-lab-fire-plan-v1';
@@ -15,7 +15,9 @@ const wan = value => {
 const pct = value => `${Number((value * 100).toFixed(2))}%`;
 const ungroup = value => String(value).replaceAll(',', '').trim();
 const percentInput = value => String(Math.round(Number(value) * 10_000) / 100);
-const moneyFields = ['monthlyExpense', 'sideIncome', 'currentAssets', 'monthlySaving', 'pensionMonthly', 'lumpSum'];
+const moneyFields = ['monthlyExpense', 'sideIncome', 'currentAssets', 'monthlySaving', 'pensionMonthly', 'lumpSum', 'insuredSalary', 'fundSalary'];
+const percentFields = ['annualReturn', 'inflation', 'employerRate', 'selfRate', 'fundReturn'];
+const checkFields = ['includePension', 'pensionCalc'];
 
 function ageText(age) {
   const years = Math.floor(age + 1e-9);
@@ -47,10 +49,10 @@ function save(plan) {
 }
 function hydrate(plan) {
   for (const [name, value] of Object.entries(plan)) {
-    if (name === 'includePension') { form.elements.namedItem(name).checked = Boolean(value); continue; }
+    if (checkFields.includes(name)) { form.elements.namedItem(name).checked = Boolean(value); continue; }
     if (name === 'mode') { form.querySelectorAll('[name=mode]').forEach(input => { input.checked = input.value === value; }); continue; }
     const input = form.elements.namedItem(name);
-    if (input) input.value = name === 'annualReturn' || name === 'inflation' ? percentInput(value) : value;
+    if (input) input.value = percentFields.includes(name) ? percentInput(value) : value;
   }
   form.querySelectorAll('[data-money]').forEach(formatMoney);
   syncPensionFields();
@@ -58,13 +60,19 @@ function hydrate(plan) {
 }
 function planFromForm() {
   const data = Object.fromEntries(new FormData(form));
-  const plan = { ...data, includePension: form.elements.namedItem('includePension').checked, annualReturn: Number(data.annualReturn) / 100, inflation: Number(data.inflation) / 100 };
+  form.querySelectorAll('input:disabled').forEach(input => { if (input.name) data[input.name] = input.value; });
+  const plan = { ...data };
+  for (const name of checkFields) plan[name] = form.elements.namedItem(name).checked;
+  for (const name of percentFields) plan[name] = Number(data[name]) / 100;
   for (const name of moneyFields) plan[name] = ungroup(data[name] ?? '') || 0;
   return plan;
 }
 function syncPensionFields() {
   const enabled = form.elements.namedItem('includePension').checked;
-  form.querySelectorAll('.pension-fields .parameter input').forEach(input => { input.disabled = !enabled; });
+  const calc = form.elements.namedItem('pensionCalc').checked;
+  form.querySelectorAll('.pension-fields .parameter input, #pensionCalc').forEach(input => { input.disabled = !enabled; });
+  form.elements.namedItem('pensionMonthly').disabled = !enabled || calc;
+  $('.pension-calc').classList.toggle('is-off', !enabled);
 }
 function formatMoney(input) {
   const before = input.selectionStart === null ? 0 : ungroup(input.value.slice(0, input.selectionStart)).length;
@@ -236,7 +244,7 @@ function report(result) {
     `- 每月生活費 ${money(plan.monthlyExpense)}；微退休後每月收入 ${money(plan.sideIncome)}`,
     `- 目前存款與投資 ${money(plan.currentAssets)}；每月可存 ${money(plan.monthlySaving)}`,
     `- 年報酬 ${pct(plan.annualReturn)}、通膨 ${pct(plan.inflation)}（實質 ${pct(result.realReturn)}）`,
-    `- 勞保與勞退：${plan.includePension ? `${plan.pensionAge} 歲起每月 ${money(plan.pensionMonthly)}` : '不計入'}`,
+    `- 勞保與勞退：${plan.includePension ? `${plan.pensionAge} 歲起每月 ${money(plan.pensionMonthly)}${plan.pensionCalc ? `（公式試算：投保薪資 ${money(plan.insuredSalary)}、勞保年資 ${plan.insuredYears} 年；勞退提繳工資 ${money(plan.fundSalary)}、年資 ${plan.fundYears} 年）` : ''}` : '不計入'}`,
     `- 一次性大支出 ${money(plan.lumpSum)}；規劃方式：${plan.mode === 'preserve' ? '留存本金' : '花本金'}`,
     '', '## 結果'];
   if (result.start === null) rows.push(`- 照現在的存法，在 ${plan.lifeAge} 歲前還存不到需要的金額`, `- 若 ${ageText(result.referenceAge)} 開始，需要約 ${wan(result.need)}`);
@@ -256,9 +264,23 @@ function download(text) {
   link.click(); setTimeout(() => URL.revokeObjectURL(link.href), 0);
 }
 
+function pensionPreview(plan) {
+  const { insurance, fund, total } = estimatePension(plan);
+  const adjust = insurance.adjustment ? `${insurance.adjustment > 0 ? '+' : '−'}${Math.abs(Math.round(insurance.adjustment * 100))}%` : '0%';
+  const insuranceRows = insurance.claimable
+    ? `<div><span>A 式（×0.775% + 3,000）</span><b>${money(insurance.a)}</b></div><div><span>B 式（×1.55%）</span><b>${money(insurance.b)}</b></div><div><span>擇優 × 請領調整（${adjust}）</span><b>${money(insurance.monthly)}</b></div>`
+    : `<div><span>${plan.insuredYears < 15 ? '年資未滿 15 年，只能一次領，不計入月領' : '未滿 60 歲，尚不能請領勞保老年年金'}</span><b>${money(0)}</b></div>`;
+  return `<h4>試算結果（估算．僅供參考）</h4>${insuranceRows}<div class="pension-sub"><span>勞保月領</span><b>${money(insurance.monthly)}</b></div>`
+    + `<div><span>勞退每月提繳（雇 ${pct(plan.employerRate)} + 自提 ${pct(plan.selfRate)}）</span><b>${money(fund.contribution)}</b></div><div><span>提繳本金合計</span><b>${money(fund.principal)}</b></div><div><span>退休時專戶累積（年報酬 ${pct(plan.fundReturn)}）</span><b>${money(fund.accumulated)}</b></div>`
+    + `<div class="pension-sub"><span>勞退月領（平分 ${plan.pensionAge}–${plan.lifeAge} 歲）</span><b>${money(fund.monthly)}</b></div><div class="pension-total"><span>勞保＋勞退每月合計</span><b>${money(total)}</b></div>`
+    + `<p class="parameter-help">勞保部分與勞保局年金試算同公式；勞退月領為專戶累積平均分攤，實際依年金保險或一次領而異。金額未扣通膨，視同今天的錢。</p>`;
+}
+
 function render() {
   try {
     const result = analyzeMicroPlan(planFromForm());
+    if (result.plan.pensionCalc) { const input = form.elements.namedItem('pensionMonthly'); input.value = result.plan.pensionMonthly; formatMoney(input); }
+    $('#pensionResult').innerHTML = pensionPreview(result.plan);
     save(result.plan);
     $('#hero').innerHTML = hero(result);
     $('#miniAnswer').innerHTML = result.start === null
@@ -292,11 +314,11 @@ narrow.addEventListener('change', syncMiniAnswer);
 syncMiniAnswer();
 form.addEventListener('input', event => {
   if (event.target.matches('[data-money]') && !event.isComposing) formatMoney(event.target);
-  if (event.target.matches('#includePension')) syncPensionFields();
+  if (event.target.matches('#includePension,#pensionCalc')) syncPensionFields();
   syncRanges(event.target); render();
 });
 form.addEventListener('change', event => {
-  if (!event.target.matches('#annualReturn,#inflation')) return;
+  if (!event.target.matches('#annualReturn,#inflation,#employerRate,#selfRate,#fundReturn')) return;
   const value = Number(event.target.value);
   if (!Number.isFinite(value)) return;
   event.target.value = String(Math.round(value * 100) / 100);

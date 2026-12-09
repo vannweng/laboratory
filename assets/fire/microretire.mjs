@@ -2,6 +2,8 @@
 // 所有金額都以「今天的錢」表示：報酬率先扣除通膨成為實質報酬率，生活費、收入與存款都視為隨通膨調整。
 // 時間以「從現在起第幾個月」計算；提領發生在每月月初，存款投入在每月月底。
 
+import { pensionEstimate } from './pension.mjs';
+
 const LIMIT = 1_000_000_000_000;
 
 const number = (value, label, min, max) => {
@@ -19,6 +21,8 @@ export function defaultMicroPlan() {
   return {
     currentAge: 35, monthlyExpense: 40_000, sideIncome: 15_000, currentAssets: 1_500_000, monthlySaving: 20_000,
     annualReturn: 0.05, inflation: 0.02, lifeAge: 90, includePension: true, pensionAge: 65, pensionMonthly: 20_000, lumpSum: 0, mode: 'spend',
+    // 勞保勞退公式試算（pensionCalc 開啟時，用試算結果取代 pensionMonthly）
+    pensionCalc: false, insuredSalary: 45_800, insuredYears: 30, fundSalary: 45_800, fundYears: 30, employerRate: 0.06, selfRate: 0, fundReturn: 0.03,
   };
 }
 
@@ -39,9 +43,24 @@ export function validateMicroPlan(source) {
     pensionMonthly: number(source.pensionMonthly ?? 0, '勞保與勞退月領', 0, LIMIT),
     lumpSum: number(source.lumpSum ?? 0, '一次性大支出', 0, LIMIT),
     mode: source.mode === 'preserve' ? 'preserve' : 'spend',
+    pensionCalc: source.pensionCalc === true || source.pensionCalc === 'true',
+    insuredSalary: number(source.insuredSalary ?? 45_800, '平均月投保薪資', 0, LIMIT),
+    insuredYears: number(source.insuredYears ?? 30, '勞保年資', 0, 60),
+    fundSalary: number(source.fundSalary ?? 45_800, '勞退月提繳工資', 0, LIMIT),
+    fundYears: number(source.fundYears ?? 30, '勞退年資', 0, 60),
+    employerRate: number(source.employerRate ?? 0.06, '雇主提繳率', 0, 0.06),
+    selfRate: number(source.selfRate ?? 0, '自提率', 0, 0.06),
+    fundReturn: number(source.fundReturn ?? 0.03, '勞退專戶年報酬', -0.1, 0.2),
   };
+  if (plan.pensionCalc) plan.pensionMonthly = estimatePension(plan).total;
   if (plan.mode === 'preserve' && realAnnualReturn(plan) <= 0) throw Error('留存本金模式需要預期年報酬率高於通膨率');
   return plan;
+}
+
+// 依勞保年金公式與勞退專戶累積，估算開始月領後每月可領的合計。
+export function estimatePension(plan) {
+  const payoutMonths = Math.max(1, (plan.lifeAge - plan.pensionAge) * 12);
+  return pensionEstimate({ ...plan, claimAge: plan.pensionAge }, payoutMonths);
 }
 
 export const realAnnualReturn = (plan) => (1 + plan.annualReturn) / (1 + plan.inflation) - 1;

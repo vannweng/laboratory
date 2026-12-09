@@ -96,6 +96,16 @@
 .inline-check { display: flex; align-items: flex-start; gap: 8px; color: var(--ink); font: 400 14px/1.5 'Noto Sans TC', system-ui, sans-serif; cursor: pointer; }
 .inline-check input { width: 18px; height: 18px; flex: 0 0 auto; margin: 2px 0 0; accent-color: var(--accent); }
 .pension-fields .parameter input:disabled { opacity: .45; }
+.pension-calc { display: grid; gap: 10px; min-width: 0; }
+.pension-calc.is-off { opacity: .45; }
+.pension-calc h3 { margin: 6px 0 0; color: var(--ink); font: 600 14px/1.45 'Noto Sans TC', system-ui, sans-serif; }
+.pension-result { display: grid; gap: 6px; padding: 12px; border: 1px solid var(--rule); border-radius: 8px; background: var(--art-page); }
+.pension-result h4 { margin: 0 0 2px; color: var(--ink); font: 600 14px/1.45 'Noto Sans TC', system-ui, sans-serif; }
+.pension-result > div { display: flex; justify-content: space-between; gap: 12px; color: var(--muted); font: 400 13px/1.5 'Noto Sans TC', system-ui, sans-serif; }
+.pension-result > div b { flex: 0 0 auto; color: var(--ink); font-weight: 500; font-variant-numeric: tabular-nums; }
+.pension-result .pension-sub { padding-top: 6px; border-top: 1px dashed var(--rule); }
+.pension-result .pension-total { padding-top: 8px; border-top: 1px solid var(--rule); color: var(--ink); font-weight: 600; }
+.pension-result .pension-total b { color: var(--accent); font-weight: 700; }
 .parameter.no-range .parameter-help { grid-column: 1 / -1; }
 
 .micro-hero { padding: 24px 24px 22px; border-radius: 8px; background: var(--art-page); }

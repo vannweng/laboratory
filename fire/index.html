@@ -10,7 +10,7 @@
   <script src="../assets/theme.js"></script>
   <link rel="stylesheet" href="../assets/journal.css" />
   <link rel="stylesheet" href="../assets/controls.css?v=20261019-2" />
-  <link rel="stylesheet" href="../assets/fire/retirement.css?v=20261120-1" />
+  <link rel="stylesheet" href="../assets/fire/retirement.css?v=20261209-1" />
 </head>
 <body>
   <a class="skip-link" href="#main">跳到主要內容</a>
@@ -39,6 +39,20 @@
               <div class="parameter no-range"><label for="pensionAge">開始月領年齡</label><input id="pensionAge" name="pensionAge" type="number" min="50" max="80" step="1" /></div>
               <div class="parameter no-range"><label for="pensionMonthly">每月合計（今天的錢）</label><input id="pensionMonthly" name="pensionMonthly" type="text" inputmode="numeric" data-money autocomplete="off" /></div>
               <p class="parameter-help">粗估值，可到勞保局 e 化服務系統查詢個人試算。提早微退休、投保年資較短時，月領通常會比較少。</p>
+              <label class="inline-check"><input id="pensionCalc" name="pensionCalc" type="checkbox" /> 用下方公式試算，自動帶入每月合計</label>
+              <div class="pension-calc">
+                <h3>① 勞保老年年金</h3>
+                <div class="parameter no-range"><label for="insuredSalary">平均月投保薪資（近最高 60 個月平均）</label><input id="insuredSalary" name="insuredSalary" type="text" inputmode="numeric" data-money autocomplete="off" /><p class="parameter-help">勞保投保薪資上限 45,800，超過以上限計。</p></div>
+                <div class="parameter no-range"><label for="insuredYears">勞保年資（年）</label><input id="insuredYears" name="insuredYears" type="number" min="0" max="60" step="1" /><p class="parameter-help">年資滿 15 年才可月領；未滿 15 年為一次領。</p></div>
+                <p class="parameter-help">請領年齡使用上方「開始月領年齡」：法定 65 歲，提前每年減 4%（最多 −20%）、延後每年增 4%（最多 +20%）。</p>
+                <h3>② 勞退個人專戶</h3>
+                <div class="parameter no-range"><label for="fundSalary">月提繳工資</label><input id="fundSalary" name="fundSalary" type="text" inputmode="numeric" data-money autocomplete="off" /><p class="parameter-help">上限 150,000。</p></div>
+                <div class="parameter no-range"><label for="fundYears">勞退提繳年資（年）</label><input id="fundYears" name="fundYears" type="number" min="0" max="60" step="1" /></div>
+                <div class="parameter no-range"><label for="employerRate">雇主提繳率（%）</label><input id="employerRate" name="employerRate" type="number" min="0" max="6" step="0.5" /></div>
+                <div class="parameter no-range"><label for="selfRate">自願提繳率（%）</label><input id="selfRate" name="selfRate" type="number" min="0" max="6" step="0.5" /></div>
+                <div class="parameter no-range"><label for="fundReturn">專戶年報酬率（%）</label><input id="fundReturn" name="fundReturn" type="number" min="-10" max="20" step="0.1" /><p class="parameter-help">勞退基金近年平均報酬約 3%，此處按月複利累積。</p></div>
+                <div id="pensionResult" class="pension-result" aria-live="polite"></div>
+              </div>
             </fieldset>
             <div class="parameter no-range"><label for="lumpSum">一次性大支出</label><input id="lumpSum" name="lumpSum" type="text" inputmode="numeric" data-money autocomplete="off" /><p class="parameter-help">例如換車、房屋修繕、子女教育，在開始微退休時一次預留。</p></div>
             <fieldset class="mode-fields">
@@ -64,6 +78,6 @@
     <p class="local-note">此工具使用固定報酬與通膨假設，只供規劃參考，不代表投資結果或建議。所有金額都已扣除通膨，以今天的購買力表示；生活費、收入與每月存款都假設隨物價調整。實際勞保與勞退金額依投保年資與薪資而定。</p>
   </main>
   <footer class="site-footer"><a href="../">生活實驗室</a><span class="footer-divider" aria-hidden="true"></span><p>這裡的作品皆為練習作品</p></footer>
-  <script type="module" src="../assets/fire/app.mjs?v=20261120-1"></script>
+  <script type="module" src="../assets/fire/app.mjs?v=20261209-1"></script>
 </body>
 </html>

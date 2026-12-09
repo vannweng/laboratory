@@ -94,3 +94,38 @@ test('validation rejects impossible ages', () => {
   assert.throws(() => validateMicroPlan({ ...defaultMicroPlan(), currentAge: 60, lifeAge: 61 }), /至少大 2 歲/);
   assert.throws(() => validateMicroPlan({ ...defaultMicroPlan(), currentAge: 35.5 }), /整數/);
 });
+
+import { claimAdjustment, laborInsurance, laborPension } from '../assets/fire/pension.mjs';
+
+test('labor insurance matches the official calculator (A/B formula, cap 45,800, 30 years)', () => {
+  const result = laborInsurance({ avgSalary: 45_800, years: 30, claimAge: 65 });
+  assert.equal(result.a, 13_649);
+  assert.equal(result.b, 21_297);
+  assert.equal(result.monthly, 21_297);
+  assert.equal(laborInsurance({ avgSalary: 99_999, years: 30, claimAge: 65 }).monthly, 21_297);
+});
+
+test('claim age adjusts 4% per year within ±20% and under 15 years is not a monthly annuity', () => {
+  assert.equal(claimAdjustment(60), -0.2);
+  assert.equal(claimAdjustment(62), -0.12);
+  assert.equal(claimAdjustment(70), 0.2);
+  assert.equal(claimAdjustment(75), 0.2);
+  assert.equal(laborInsurance({ avgSalary: 45_800, years: 30, claimAge: 60 }).monthly, Math.round(21_297 * 0.8));
+  assert.equal(laborInsurance({ avgSalary: 45_800, years: 14, claimAge: 65 }).monthly, 0);
+  assert.equal(laborInsurance({ avgSalary: 45_800, years: 30, claimAge: 55 }).monthly, 0);
+});
+
+test('labor pension matches the official example: 5,496 a month for 10 years at 3% gives 768,019', () => {
+  const fund = laborPension({ salary: 45_800, years: 10, employerRate: 0.06, selfRate: 0.06, annualReturn: 0.03, payoutMonths: 300 });
+  assert.equal(fund.contribution, 5_496);
+  assert.equal(fund.principal, 659_520);
+  assert.equal(fund.accumulated, 768_019);
+});
+
+test('pension calculator replaces the manual monthly amount when enabled', () => {
+  const plan = validateMicroPlan({ ...defaultMicroPlan(), pensionCalc: true });
+  const insurance = laborInsurance({ avgSalary: 45_800, years: 30, claimAge: 65 }).monthly;
+  const fund = laborPension({ salary: 45_800, years: 30, annualReturn: 0.03, payoutMonths: 25 * 12 }).monthly;
+  assert.equal(plan.pensionMonthly, insurance + fund);
+  assert.equal(validateMicroPlan(defaultMicroPlan()).pensionMonthly, 20_000);
+});
