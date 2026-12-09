@@ -1,4 +1,4 @@
-import { analyzeMicroPlan, defaultMicroPlan, estimatePension } from './microretire.mjs?v=20261209-3';
+import { analyzeMicroPlan, defaultMicroPlan, estimatePension } from './microretire.mjs?v=20261209-4';
 
 const key = 'life-lab-fire-plan-v2';
 const legacyKey = 'life-lab-fire-plan-v1';
@@ -162,18 +162,21 @@ function renderRangeTicks() {
   }
 }
 
+// 主答案只回答一件事：幾歲可以開始微退休。金額換成白話放在小字，進度條看離目標多遠。
 function hero(result) {
   const { plan } = result;
+  const goal = `那時要準備約 ${wan(result.need)}（以現在的物價計算）`;
   if (result.start === 0) {
-    return `<p class="hero-kicker">好消息</p><h2 class="hero-title">你現在就可以開始微退休</h2><p class="hero-copy">目前資產 ${wan(plan.currentAssets)}，已經超過需要的約 <strong>${wan(result.need)}</strong>（今天的錢）。</p>${progress(1)}`;
+    return `<p class="hero-kicker">好消息</p><h2 class="hero-title"><span class="hero-number">現在</span></h2><p class="hero-lead">就可以開始微退休</p><p class="hero-copy">目前存款與投資 ${wan(plan.currentAssets)}，已經超過需要的約 ${wan(result.need)}（以現在的物價計算）。</p>${progress(1, plan.currentAssets, result.need)}`;
   }
   if (result.start === null) {
-    return `<p class="hero-kicker">照現在的存法</p><h2 class="hero-title">在 ${plan.lifeAge} 歲前還存不到需要的金額</h2><p class="hero-copy">如果從 ${ageText(result.referenceAge)} 開始，需要約 <strong>${wan(result.need)}</strong>（今天的錢）。試試下方「怎樣可以更早開始」，或調整生活費、微退休收入。</p>${progress(result.progress)}`;
+    return `<p class="hero-kicker">照現在的存法</p><h2 class="hero-title"><span class="hero-number">${plan.lifeAge} 歲前</span></h2><p class="hero-lead">還無法開始微退休</p><p class="hero-copy">試試下方「怎樣可以更早開始」，或調整生活費、微退休收入。若 ${ageText(result.referenceAge)} 開始，${goal}。</p>${progress(result.progress, plan.currentAssets, result.need)}`;
   }
-  return `<p class="hero-kicker">在 ${ageText(result.startAge)} 開始微退休，你需要約</p><h2 class="hero-title"><span class="hero-number">${wan(result.need)}</span><span class="hero-unit">（今天的錢）</span></h2><p class="hero-lead">就能開始微退休</p><p class="hero-copy">照現在每月存 ${money(plan.monthlySaving)}，約 <strong>${ageText(result.startAge)}</strong>可以開始，還要 ${durationText(result.start)}。</p>${progress(result.progress)}<p class="hero-note">考慮 ${pct(plan.inflation)} 通膨，相當於屆時的 ${wan(result.nominalNeed)}。這是「${ageText(result.startAge)} 開始」的金額；提早開始要自己撐更多年，需要的錢會比晚開始多。</p>`;
+  return `<p class="hero-kicker">照現在每月存 ${money(plan.monthlySaving)}，大約</p><h2 class="hero-title"><span class="hero-number">${ageText(result.startAge)}</span></h2><p class="hero-lead">可以開始微退休</p><p class="hero-copy">還要 ${durationText(result.start)}。${goal}。</p>${progress(result.progress, plan.currentAssets, result.need)}`;
 }
-function progress(value) {
-  return `<div class="hero-progress"><div class="progress" role="img" aria-label="目前已完成 ${Math.round(value * 100)}%"><i style="width:${Math.max(value * 100, 1)}%"></i></div><span>目前已完成 ${Math.round(value * 100)}%</span></div>`;
+function progress(value, assets, need) {
+  const percent = Math.round(value * 100);
+  return `<div class="hero-progress"><div class="progress" role="img" aria-label="目前存到目標的 ${percent}%"><i style="width:${Math.max(value * 100, 1)}%"></i></div><span>已存到目標的 ${percent}%</span></div><p class="hero-note">目前 ${wan(assets)}，目標 ${wan(need)}</p>`;
 }
 
 function breakdown(result) {
@@ -246,12 +249,12 @@ function chart(result) {
   const ages = [plan.currentAge, result.startAge !== null ? Math.round(result.startAge) : null, plan.pensionAge, plan.lifeAge]
     .filter((age, index, list) => age !== null && age >= plan.currentAge && age <= plan.lifeAge && list.indexOf(age) === index);
   const labels = ages.map(age => `<text x="${x(age)}" y="${height - 14}" text-anchor="middle">${age} 歲</text>`).join('');
-  return `<figure class="growth-figure"><svg viewBox="0 0 ${width} ${height}" role="img" aria-label="資產從 ${plan.currentAge} 歲到 ${plan.lifeAge} 歲的變化"><line class="chart-grid" x1="${left}" y1="${height - bottom}" x2="${width - right}" y2="${height - bottom}"/>${grid}${marks.join('')}<polyline class="spend-line" points="${points}"/>${labels}</svg><figcaption><span><i class="spend-dot"></i>資產（今天的錢）</span>${result.startAge !== null ? '<span><i class="start-dot"></i>開始微退休</span>' : ''}${plan.includePension ? '<span><i class="pension-dot"></i>開始月領勞保與勞退</span>' : ''}</figcaption></figure>`;
+  return `<figure class="growth-figure"><svg viewBox="0 0 ${width} ${height}" role="img" aria-label="資產從 ${plan.currentAge} 歲到 ${plan.lifeAge} 歲的變化"><line class="chart-grid" x1="${left}" y1="${height - bottom}" x2="${width - right}" y2="${height - bottom}"/>${grid}${marks.join('')}<polyline class="spend-line" points="${points}"/>${labels}</svg><figcaption><span><i class="spend-dot"></i>資產（現在的物價）</span>${result.startAge !== null ? '<span><i class="start-dot"></i>開始微退休</span>' : ''}${plan.includePension ? '<span><i class="pension-dot"></i>開始月領勞保與勞退</span>' : ''}</figcaption></figure>`;
 }
 
 function report(result) {
   const { plan, breakdown: parts } = result;
-  const rows = ['# 自由生活計畫：微退休試算報告', '', '所有金額以今天的購買力表示。', '', '## 你的條件',
+  const rows = ['# 自由生活計畫：微退休試算報告', '', '所有金額以現在的物價表示。', '', '## 你的條件',
     `- 目前 ${plan.currentAge} 歲，規劃用到 ${plan.lifeAge} 歲`,
     `- 每月生活費 ${money(plan.monthlyExpense)}；微退休後每月收入 ${money(plan.sideIncome)}`,
     `- 目前存款與投資 ${money(plan.currentAssets)}；每月可存 ${money(plan.monthlySaving)}`,
@@ -284,9 +287,9 @@ function pensionPreview(plan, est, startAge) {
     ? `<div><span>A 式（×0.775% + 3,000）</span><b>${money(insurance.a)}</b></div><div><span>B 式（×1.55%）</span><b>${money(insurance.b)}</b></div><div><span>擇優 × 請領調整（${adjust}）</span><b>${money(insurance.monthly)}</b></div>`
     : `<div><span>${est.insuredYears < 15 ? '年資未滿 15 年，只能一次領，不計入月領' : '未滿 60 歲，尚不能請領勞保老年年金'}</span><b>${money(0)}</b></div>`;
   return `<h4>試算結果（估算．僅供參考）</h4><p class="parameter-help">以 ${ageText(startAge)} 開始微退休計算：勞保年資累積到 ${years(est.insuredYears)} 年、勞退年資 ${years(est.fundYears)} 年，之後停止投保。</p>${insuranceRows}<div class="pension-sub"><span>勞保月領</span><b>${money(insurance.monthly)}</b></div>`
-    + `<div><span>勞退每月提繳（雇 ${pct(plan.employerRate)} + 自提 ${pct(plan.selfRate)}）</span><b>${money(fund.contribution)}</b></div><div><span>提繳本金合計</span><b>${money(fund.principal)}</b></div><div><span>退休時專戶累積（年報酬 ${pct(plan.fundReturn)}，名目）</span><b>${money(fund.accumulated)}</b></div><div><span>換算今天的錢（扣通膨 ${pct(plan.inflation)}）</span><b>${money(fund.accumulatedReal)}</b></div>`
+    + `<div><span>勞退每月提繳（雇 ${pct(plan.employerRate)} + 自提 ${pct(plan.selfRate)}）</span><b>${money(fund.contribution)}</b></div><div><span>提繳本金合計</span><b>${money(fund.principal)}</b></div><div><span>退休時專戶累積（年報酬 ${pct(plan.fundReturn)}，名目）</span><b>${money(fund.accumulated)}</b></div><div><span>換算成現在的物價（扣通膨 ${pct(plan.inflation)}）</span><b>${money(fund.accumulatedReal)}</b></div>`
     + `<div class="pension-sub"><span>勞退月領（平分 ${plan.pensionAge}–${plan.lifeAge} 歲）</span><b>${money(fund.monthly)}</b></div><div class="pension-total"><span>勞保＋勞退每月合計</span><b>${money(total)}</b></div>`
-    + `<p class="parameter-help">勞保部分與勞保局年金試算同公式；勞退月領為專戶累積（今天的錢）平均分攤，實際依年金保險或一次領而異。</p>`;
+    + `<p class="parameter-help">勞保部分與勞保局年金試算同公式；勞退月領為專戶累積（現在的物價）平均分攤，實際依年金保險或一次領而異。</p>`;
 }
 
 function render() {
@@ -301,7 +304,7 @@ function render() {
     $('#hero').innerHTML = hero(result);
     $('#miniAnswer').innerHTML = result.start === null
       ? `<span>${result.plan.lifeAge} 歲前還存不到</span><strong>看結果</strong>`
-      : `<span>需要約 <b>${wan(result.need)}</b> · ${result.start === 0 ? '現在就可以開始' : `約 <b>${ageText(result.startAge)}</b> 開始`}</span><strong>看結果 ↓</strong>`;
+      : `<span>${result.start === 0 ? '<b>現在</b>就可以開始微退休' : `約 <b>${ageText(result.startAge)}</b> 可以開始微退休`}</span><strong>看結果 ↓</strong>`;
     $('#breakdown').innerHTML = breakdown(result);
     $('#levers').innerHTML = levers(result);
     $('#scenarios').innerHTML = scenarios(result);

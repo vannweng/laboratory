@@ -10,14 +10,14 @@
   <script src="../assets/theme.js"></script>
   <link rel="stylesheet" href="../assets/journal.css" />
   <link rel="stylesheet" href="../assets/controls.css?v=20261019-2" />
-  <link rel="stylesheet" href="../assets/fire/retirement.css?v=20261209-3" />
+  <link rel="stylesheet" href="../assets/fire/retirement.css?v=20261209-4" />
 </head>
 <body>
   <a class="skip-link" href="#main">跳到主要內容</a>
   <header class="site-header"><div class="header-inner"><a class="brand" href="../" aria-label="生活實驗室首頁"><span class="leaf-mark" aria-hidden="true"><svg><use href="../assets/iconoven.svg#leaf" /></svg></span><span>生活實驗室</span></a><nav class="header-actions" aria-label="網站導覽"><a class="explore-link" href="../#works">作品</a><span class="nav-divider" aria-hidden="true"></span><button class="theme-button" type="button" data-theme-toggle aria-label="切換至暗色模式" aria-pressed="false"><span class="mode-icon mode-light"><svg aria-hidden="true"><use href="../assets/iconoven.svg#sun" /></svg></span><span class="mode-icon mode-dark"><svg aria-hidden="true"><use href="../assets/iconoven.svg#moon" /></svg></span><span class="sr-only" data-theme-label>暗色</span></button></nav></div></header>
   <main id="main" class="site-main retirement-main">
     <a class="breadcrumb" href="../#works">← 回到所有練習作品</a>
-    <header class="retirement-intro"><div><h1>自由生活計畫</h1><p class="retirement-scope">微退休試算</p></div><p>填 7 個數字、選一種投資風格就能先看到大概，需要時再展開「更多設定」，就能知道需要多少錢才能開始微退休，以及照現在的存法大約幾歲可以開始。所有金額都用今天的購買力表示。</p></header>
+    <header class="retirement-intro"><div><h1>自由生活計畫</h1><p class="retirement-scope">微退休試算</p></div><p>填 7 個數字、選一種投資風格就能先看到大概，需要時再展開「更多設定」，就能知道需要多少錢才能開始微退休，以及照現在的存法大約幾歲可以開始。所有金額都用現在的物價表示。</p></header>
     <div class="retirement-grid">
       <form id="retirementForm" class="parameter-panel" novalidate>
         <div class="panel-heading"><h2>你的條件</h2><p>調整後立即更新</p></div>
@@ -55,7 +55,7 @@
             <div class="card-body">
               <div class="parameter no-range"><label for="pensionAge">開始月領年齡</label><input id="pensionAge" name="pensionAge" type="number" min="50" max="80" step="1" /><p class="parameter-help">勞保法定 65 歲，提前每年減 4%（最多 −20%）、延後每年增 4%（最多 +20%）。</p></div>
               <label class="inline-check"><input id="pensionCalc" name="pensionCalc" type="checkbox" /> 用勞保與勞退公式自動估算（建議）</label>
-              <div class="parameter no-range"><label for="pensionMonthly">每月合計（今天的錢）</label><input id="pensionMonthly" name="pensionMonthly" type="text" inputmode="numeric" data-money autocomplete="off" /><p class="parameter-help">取消勾選上方公式估算時，可自己填，例如到勞保局 e 化服務系統查到的金額。</p></div>
+              <div class="parameter no-range"><label for="pensionMonthly">每月合計（現在的物價）</label><input id="pensionMonthly" name="pensionMonthly" type="text" inputmode="numeric" data-money autocomplete="off" /><p class="parameter-help">取消勾選上方公式估算時，可自己填，例如到勞保局 e 化服務系統查到的金額。</p></div>
               <div class="pension-calc">
                 <h4>① 勞保老年年金</h4>
                 <div class="parameter no-range"><label for="insuredSalary">平均月投保薪資</label><input id="insuredSalary" name="insuredSalary" type="text" inputmode="numeric" data-money autocomplete="off" placeholder="同月薪" /><p class="parameter-help">近最高 60 個月平均，上限 45,800。留空則用目前月薪。</p></div>
@@ -103,13 +103,13 @@
         <section class="result-block" aria-labelledby="leversTitle"><h2 id="leversTitle">怎樣可以更早開始</h2><div id="levers" class="lever-cards"></div></section>
         <section class="result-block" aria-labelledby="scenarioTitle"><h2 id="scenarioTitle">報酬率不同時</h2><p class="block-note">市場不會每年都一樣，用三種年報酬率看結果的範圍。報酬率越高，能越早開始，但提早開始要自己撐的年數更長，所以「各自最早開始」的金額不能直接比；「同樣年齡開始」才是同一條件下的比較。</p><div id="scenarios" class="scenario-cards"></div></section>
         <section class="result-block" aria-labelledby="ageTitle"><h2 id="ageTitle">想在幾歲開始？</h2><p class="block-note">每月需存是從現在起的總額，包含你目前已在存的金額。</p><div id="ageTable" class="age-table-wrap"></div></section>
-        <section class="chart-section" aria-labelledby="chart-title"><h2 id="chart-title">資產時間軸</h2><p>以今天的購買力表示的年底資產。</p><div id="chartOutput"></div></section>
+        <section class="chart-section" aria-labelledby="chart-title"><h2 id="chart-title">資產時間軸</h2><p>以現在的物價表示的年底資產。</p><div id="chartOutput"></div></section>
       </section>
     </div>
     <a id="miniAnswer" class="mini-answer" href="#hero" hidden></a>
-    <p class="local-note">此工具使用固定報酬與通膨假設，只供規劃參考，不代表投資結果或建議。所有金額都已扣除通膨，以今天的購買力表示；生活費、收入與每月存款都假設隨物價調整。實際勞保與勞退金額依投保年資與薪資而定。</p>
+    <p class="local-note">此工具使用固定報酬與通膨假設，只供規劃參考，不代表投資結果或建議。所有金額都已扣除通膨，以現在的物價表示；生活費、收入與每月存款都假設隨物價調整。實際勞保與勞退金額依投保年資與薪資而定。</p>
   </main>
   <footer class="site-footer"><a href="../">生活實驗室</a><span class="footer-divider" aria-hidden="true"></span><p>這裡的作品皆為練習作品</p></footer>
-  <script type="module" src="../assets/fire/app.mjs?v=20261209-3"></script>
+  <script type="module" src="../assets/fire/app.mjs?v=20261209-4"></script>
 </body>
 </html>
