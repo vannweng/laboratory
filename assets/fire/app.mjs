@@ -1,4 +1,4 @@
-import { analyzeMicroPlan, defaultMicroPlan, estimatePension } from './microretire.mjs?v=20261209-1';
+import { analyzeMicroPlan, defaultMicroPlan, estimatePension } from './microretire.mjs?v=20261209-2';
 
 const key = 'life-lab-fire-plan-v2';
 const legacyKey = 'life-lab-fire-plan-v1';
@@ -15,7 +15,9 @@ const wan = value => {
 const pct = value => `${Number((value * 100).toFixed(2))}%`;
 const ungroup = value => String(value).replaceAll(',', '').trim();
 const percentInput = value => String(Math.round(Number(value) * 10_000) / 100);
-const moneyFields = ['monthlyExpense', 'sideIncome', 'currentAssets', 'monthlySaving', 'pensionMonthly', 'lumpSum', 'insuredSalary', 'fundSalary'];
+const moneyFields = ['monthlyExpense', 'sideIncome', 'currentAssets', 'monthlySaving', 'pensionMonthly', 'lumpSum', 'monthlySalary', 'insuredSalary', 'fundSalary'];
+const overrideFields = ['insuredSalary', 'insuredYears', 'fundSalary', 'fundYears'];
+const presets = [0.03, 0.05, 0.07];
 const percentFields = ['annualReturn', 'inflation', 'employerRate', 'selfRate', 'fundReturn'];
 const checkFields = ['includePension', 'pensionCalc'];
 
@@ -52,11 +54,12 @@ function hydrate(plan) {
     if (checkFields.includes(name)) { form.elements.namedItem(name).checked = Boolean(value); continue; }
     if (name === 'mode') { form.querySelectorAll('[name=mode]').forEach(input => { input.checked = input.value === value; }); continue; }
     const input = form.elements.namedItem(name);
-    if (input) input.value = percentFields.includes(name) ? percentInput(value) : value;
+    if (input) input.value = percentFields.includes(name) ? percentInput(value) : value ?? '';
   }
   form.querySelectorAll('[data-money]').forEach(formatMoney);
   syncPensionFields();
   syncRanges();
+  syncPreset();
 }
 function planFromForm() {
   const data = Object.fromEntries(new FormData(form));
@@ -65,7 +68,15 @@ function planFromForm() {
   for (const name of checkFields) plan[name] = form.elements.namedItem(name).checked;
   for (const name of percentFields) plan[name] = Number(data[name]) / 100;
   for (const name of moneyFields) plan[name] = ungroup(data[name] ?? '') || 0;
+  for (const name of overrideFields) if (ungroup(data[name] ?? '') === '') plan[name] = null;
   return plan;
+}
+// 投資風格：年報酬與三種預設相同時選取該項，否則視為自訂。
+function syncPreset() {
+  const value = Number(form.elements.namedItem('annualReturn').value) / 100;
+  const matched = presets.find(preset => Math.abs(preset - value) < 1e-9);
+  form.querySelectorAll('[name=riskPreset]').forEach(input => { input.checked = Number(input.value) === matched; });
+  $('#presetHelp').textContent = matched === undefined ? `自訂年報酬 ${pct(value)}，可在下方「更多設定」調整。` : `預期年報酬 ${pct(matched)}，再扣除通膨後才是實質成長。`;
 }
 function syncPensionFields() {
   const enabled = form.elements.namedItem('includePension').checked;
@@ -281,6 +292,9 @@ function render() {
     const result = analyzeMicroPlan(planFromForm());
     if (result.plan.pensionCalc) { const input = form.elements.namedItem('pensionMonthly'); input.value = result.plan.pensionMonthly; formatMoney(input); }
     $('#pensionResult').innerHTML = pensionPreview(result.plan);
+    $('#pensionSummary').textContent = !result.plan.includePension ? '不計入勞保與勞退，老年只靠自己的存款。'
+      : result.plan.pensionCalc ? `估算 ${result.plan.pensionAge} 歲起每月可領約 ${money(result.plan.pensionMonthly)}（勞保 ${money(estimatePension(result.plan).insurance.monthly)} + 勞退 ${money(estimatePension(result.plan).fund.monthly)}）`
+      : `使用你手動填的每月合計 ${money(result.plan.pensionMonthly)}`;
     save(result.plan);
     $('#hero').innerHTML = hero(result);
     $('#miniAnswer').innerHTML = result.start === null
@@ -315,14 +329,18 @@ syncMiniAnswer();
 form.addEventListener('input', event => {
   if (event.target.matches('[data-money]') && !event.isComposing) formatMoney(event.target);
   if (event.target.matches('#includePension,#pensionCalc')) syncPensionFields();
-  syncRanges(event.target); render();
+  if (event.target.matches('[name=riskPreset]')) {
+    form.elements.namedItem('annualReturn').value = percentInput(event.target.value);
+    syncRanges();
+  }
+  syncRanges(event.target); syncPreset(); render();
 });
 form.addEventListener('change', event => {
   if (!event.target.matches('#annualReturn,#inflation,#employerRate,#selfRate,#fundReturn')) return;
   const value = Number(event.target.value);
   if (!Number.isFinite(value)) return;
   event.target.value = String(Math.round(value * 100) / 100);
-  syncRanges(event.target); render();
+  syncRanges(event.target); syncPreset(); render();
 });
 $('#resetPlan').addEventListener('click', () => { hydrate(defaultMicroPlan()); render(); });
 render();

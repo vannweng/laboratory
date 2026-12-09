@@ -11,6 +11,8 @@ const number = (value, label, min, max) => {
   if (!Number.isFinite(parsed) || parsed < min || parsed > max) throw Error(`${label}必須介於 ${min} 與 ${max}`);
   return parsed;
 };
+// 選填數字：空白或未提供視為 null（沿用入門欄位的值）。
+const optional = (value, label, min, max) => (value === undefined || value === null || value === '' ? null : number(value, label, min, max));
 const whole = (value, label, min, max) => {
   const parsed = number(value, label, min, max);
   if (!Number.isInteger(parsed)) throw Error(`${label}必須是整數`);
@@ -21,8 +23,10 @@ export function defaultMicroPlan() {
   return {
     currentAge: 35, monthlyExpense: 40_000, sideIncome: 15_000, currentAssets: 1_500_000, monthlySaving: 20_000,
     annualReturn: 0.05, inflation: 0.02, lifeAge: 90, includePension: true, pensionAge: 65, pensionMonthly: 20_000, lumpSum: 0, mode: 'spend',
-    // 勞保勞退公式試算（pensionCalc 開啟時，用試算結果取代 pensionMonthly）
-    pensionCalc: false, insuredSalary: 45_800, insuredYears: 30, fundSalary: 45_800, fundYears: 30, employerRate: 0.06, selfRate: 0, fundReturn: 0.03,
+    // 勞保勞退公式試算：預設用月薪與年資自動推估；pensionCalc 關閉時改用手動的 pensionMonthly。
+    // 投保薪資、投保年資、提繳工資、提繳年資留空（null）時，分別沿用月薪與預計工作年資。
+    pensionCalc: true, monthlySalary: 45_800, workYears: 30, insuredSalary: null, insuredYears: null, fundSalary: null, fundYears: null,
+    employerRate: 0.06, selfRate: 0, fundReturn: 0.03,
   };
 }
 
@@ -43,11 +47,13 @@ export function validateMicroPlan(source) {
     pensionMonthly: number(source.pensionMonthly ?? 0, '勞保與勞退月領', 0, LIMIT),
     lumpSum: number(source.lumpSum ?? 0, '一次性大支出', 0, LIMIT),
     mode: source.mode === 'preserve' ? 'preserve' : 'spend',
-    pensionCalc: source.pensionCalc === true || source.pensionCalc === 'true',
-    insuredSalary: number(source.insuredSalary ?? 45_800, '平均月投保薪資', 0, LIMIT),
-    insuredYears: number(source.insuredYears ?? 30, '勞保年資', 0, 60),
-    fundSalary: number(source.fundSalary ?? 45_800, '勞退月提繳工資', 0, LIMIT),
-    fundYears: number(source.fundYears ?? 30, '勞退年資', 0, 60),
+    pensionCalc: source.pensionCalc !== false && source.pensionCalc !== 'false',
+    monthlySalary: number(source.monthlySalary ?? 45_800, '目前月薪', 0, LIMIT),
+    workYears: number(source.workYears ?? 30, '預計工作年資', 0, 60),
+    insuredSalary: optional(source.insuredSalary, '平均月投保薪資', 0, LIMIT),
+    insuredYears: optional(source.insuredYears, '勞保年資', 0, 60),
+    fundSalary: optional(source.fundSalary, '勞退月提繳工資', 0, LIMIT),
+    fundYears: optional(source.fundYears, '勞退年資', 0, 60),
     employerRate: number(source.employerRate ?? 0.06, '雇主提繳率', 0, 0.06),
     selfRate: number(source.selfRate ?? 0, '自提率', 0, 0.06),
     fundReturn: number(source.fundReturn ?? 0.03, '勞退專戶年報酬', -0.1, 0.2),
@@ -60,7 +66,11 @@ export function validateMicroPlan(source) {
 // 依勞保年金公式與勞退專戶累積，估算開始月領後每月可領的合計。
 export function estimatePension(plan) {
   const payoutMonths = Math.max(1, (plan.lifeAge - plan.pensionAge) * 12);
-  return pensionEstimate({ ...plan, claimAge: plan.pensionAge }, payoutMonths);
+  return pensionEstimate({
+    insuredSalary: plan.insuredSalary ?? plan.monthlySalary, insuredYears: plan.insuredYears ?? plan.workYears,
+    fundSalary: plan.fundSalary ?? plan.monthlySalary, fundYears: plan.fundYears ?? plan.workYears,
+    employerRate: plan.employerRate, selfRate: plan.selfRate, fundReturn: plan.fundReturn, claimAge: plan.pensionAge,
+  }, payoutMonths);
 }
 
 export const realAnnualReturn = (plan) => (1 + plan.annualReturn) / (1 + plan.inflation) - 1;

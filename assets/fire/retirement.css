@@ -82,16 +82,6 @@
 @media (max-width:520px) { .retirement-intro { padding-top:10px; }.parameter-fields,.panel-actions,.summary,.result-card,.chart-section { padding:16px; }.parameter-fields { gap:18px; }.panel-actions { padding-top:14px; }.parameter { grid-template-columns:minmax(0,1fr) 108px; }.summary-values { grid-template-columns:1fr; gap:12px; }.result-cards { grid-template-columns:1fr; }.result-card { min-height:0; }.results-heading { align-items:center; margin-top:24px; }.results-heading h2 { font-size:16px; }.saving-prompt { margin-top:20px; }.growth-figure { margin-left:-4px; margin-right:-4px; }.growth-figure figcaption { gap:6px 12px; }.local-note { margin-top:22px; } }
 
 /* ---- 微退休改版 ---- */
-.advanced-settings { margin-top: 0; background: var(--art-page); border-top: 1px solid var(--rule); }
-.advanced-settings summary { display: flex; align-items: center; justify-content: space-between; min-height: 44px; padding: 10px 20px; color: var(--ink); font: 500 14px/1.5 'Noto Sans TC', system-ui, sans-serif; cursor: pointer; list-style: none; }
-.advanced-settings summary::-webkit-details-marker { display: none; }
-.advanced-settings summary::after { content: '＋'; color: var(--muted); }
-.advanced-settings[open] summary::after { content: '－'; }
-.advanced-settings summary:focus-visible { outline: 2px solid var(--control-focus); outline-offset: -2px; }
-.advanced-fields { padding-top: 4px; border-radius: 0; }
-.parameter-fields:has(+ .advanced-settings) { border-radius: 8px 8px 0 0; }
-.pension-fields, .mode-fields { display: grid; gap: 10px; min-width: 0; margin: 0; padding: 12px 0 0; border: 0; border-top: 1px solid var(--rule); }
-.pension-fields legend, .mode-fields legend { padding: 0; color: var(--ink); font: 500 14px/1.45 'Noto Sans TC', system-ui, sans-serif; }
 .mode-fields legend { margin-bottom: 2px; }
 .inline-check { display: flex; align-items: flex-start; gap: 8px; color: var(--ink); font: 400 14px/1.5 'Noto Sans TC', system-ui, sans-serif; cursor: pointer; }
 .inline-check input { width: 18px; height: 18px; flex: 0 0 auto; margin: 2px 0 0; accent-color: var(--accent); }
@@ -161,11 +151,9 @@
 .growth-figure figcaption .pension-dot { height: 0; border-top: 2px dotted var(--muted); background: none; }
 [hidden].result-block, [hidden].chart-section { display: none; }
 
-@media (max-width: 900px) { .advanced-fields { grid-template-columns: 1fr; } }
 @media (max-width: 720px) { .lever-cards, .scenario-cards { grid-template-columns: 1fr; } .lever-card, .scenario-card { padding: 14px 16px; } }
 @media (max-width: 520px) {
   .micro-hero { padding: 18px 16px; }
-  .advanced-settings summary { padding-inline: 16px; }
   .breakdown-row { flex-direction: column; gap: 4px; }
   .breakdown-row dd { padding-left: 18px; }
   .age-table { font-size: 13px; }
@@ -176,3 +164,38 @@
 .mini-answer strong { flex: 0 0 auto; font-weight: 500; font-size: 13px; opacity: .85; }
 .mini-answer[hidden] { display: none; }
 @media (max-width: 900px) { .retirement-main { padding-bottom: 88px; } }
+
+/* ---- 四張分類卡片：先看入門欄位，需要再展開「更多設定」 ---- */
+.parameter-panel { display: grid; gap: 12px; }
+.parameter-panel .panel-heading { margin: 0; }
+@media (min-width: 901px) { .parameter-panel { max-height: calc(100vh - 36px); overflow-y: auto; overscroll-behavior: contain; padding-right: 2px; } }
+.plan-card { min-width: 0; border-radius: 8px; background: var(--art-page); }
+.card-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 20px 0; }
+.card-head h3 { display: flex; align-items: center; gap: 8px; margin: 0; color: var(--ink); font: 600 15px/1.45 'Noto Sans TC', system-ui, sans-serif; }
+.card-head h3 span { display: inline-grid; width: 20px; height: 20px; place-items: center; border-radius: 50%; background: var(--ink); color: var(--paper); font: 600 12px/1 'Noto Sans TC', system-ui, sans-serif; }
+.card-head .inline-check { font-size: 13px; }
+.card-body { display: grid; gap: 16px; padding: 16px 20px 18px; }
+.more-settings { border-top: 1px solid var(--rule); }
+.more-settings summary { display: flex; align-items: center; justify-content: space-between; min-height: 44px; padding: 10px 20px; color: var(--muted); font: 500 13px/1.5 'Noto Sans TC', system-ui, sans-serif; cursor: pointer; list-style: none; }
+.more-settings summary::-webkit-details-marker { display: none; }
+.more-settings summary::after { content: '＋'; }
+.more-settings[open] summary { color: var(--ink); }
+.more-settings[open] summary::after { content: '－'; }
+.more-settings summary:focus-visible { outline: 2px solid var(--control-focus); outline-offset: -2px; }
+.more-settings .card-body { padding-top: 4px; }
+.mode-fields { display: grid; gap: 10px; min-width: 0; margin: 0; padding: 12px 0 0; border: 0; border-top: 1px solid var(--rule); }
+.mode-fields legend { padding: 0; margin-bottom: 2px; color: var(--ink); font: 500 14px/1.45 'Noto Sans TC', system-ui, sans-serif; }
+.pension-summary { margin: 0; padding: 10px 12px; border-radius: 6px; background: var(--paper); color: var(--ink); font: 400 13px/1.6 'Noto Sans TC', system-ui, sans-serif; }
+.pension-calc h4 { margin: 4px 0 0; color: var(--ink); font: 600 13px/1.45 'Noto Sans TC', system-ui, sans-serif; }
+.pension-calc .parameter input::placeholder { color: var(--muted); font-size: 13px; }
+.preset-field { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.preset { position: relative; display: block; cursor: pointer; }
+.preset input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+.preset span { display: grid; gap: 2px; justify-items: center; padding: 10px 6px; border: 1px solid var(--control-border); border-radius: 6px; background: var(--paper); color: var(--ink); font: 500 14px/1.4 'Noto Sans TC', system-ui, sans-serif; text-align: center; }
+.preset small { color: var(--muted); font: 400 11px/1.4 'Noto Sans TC', system-ui, sans-serif; }
+.preset input:checked + span { border-color: var(--ink); background: var(--ink); color: var(--paper); }
+.preset input:checked + span small { color: inherit; opacity: .8; }
+.preset input:focus-visible + span { outline: 2px solid var(--control-focus); outline-offset: 2px; }
+.parameter-panel .panel-actions { border-radius: 8px; }
+@media (max-width: 900px) { .card-body { grid-template-columns: 1fr; } .parameter-panel { max-height: none; overflow: visible; } }
+@media (max-width: 520px) { .card-head { padding: 14px 16px 0; } .card-body { padding: 14px 16px 16px; } .more-settings summary { padding-inline: 16px; } }
