@@ -156,6 +156,19 @@ export function simulate(plan, startMonth) {
   return rows;
 }
 
+// 到第 month 個月時的資產推估，拆成「目前資產投資成長」與「每月存款累積」。
+// real 是現在的物價；nominal 是屆時帳戶上的帳面金額（乘上這段期間的通膨）。
+export function projectionAt(plan, month) {
+  const fromAssets = assetsAt({ ...plan, monthlySaving: 0 }, month);
+  const fromSaving = assetsAt({ ...plan, currentAssets: 0 }, month);
+  const factor = (1 + plan.inflation) ** (month / 12);
+  return {
+    month, factor,
+    real: { fromAssets, fromSaving, total: fromAssets + fromSaving },
+    nominal: { fromAssets: fromAssets * factor, fromSaving: fromSaving * factor, total: (fromAssets + fromSaving) * factor },
+  };
+}
+
 const ageOf = (plan, month) => (month === null ? null : plan.currentAge + month / 12);
 
 export function analyzeMicroPlan(source) {
@@ -196,6 +209,7 @@ export function analyzeMicroPlan(source) {
     start, startAge: ageOf(plan, start), need: breakdown.total, breakdown, referenceAge: ageOf(plan, referenceMonth),
     nominalNeed: breakdown.total * (1 + plan.inflation) ** (referenceMonth / 12),
     progress: breakdown.total > 0 ? Math.min(1, plan.currentAssets / breakdown.total) : 1,
+    projection: projectionAt(plan, referenceMonth),
     levers, scenarios, ages, curve: simulate(plan, start),
   };
 }

@@ -96,7 +96,7 @@ test('validation rejects impossible ages', () => {
   assert.throws(() => validateMicroPlan({ ...legacyPlan(), currentAge: 35.5 }), /整數/);
 });
 
-import { estimatePension } from '../assets/fire/microretire.mjs';
+import { estimatePension, projectionAt } from '../assets/fire/microretire.mjs';
 import { claimAdjustment, laborInsurance, laborPension } from '../assets/fire/pension.mjs';
 
 test('labor insurance matches the official calculator (A/B formula, cap 45,800, 30 years)', () => {
@@ -185,4 +185,17 @@ test('earlier start with a higher return can show a bigger headline need, so the
   assert.ok(high.start < low.start);
   assert.ok(high.need > low.need);
   assert.ok(high.sameAgeNeed < low.sameAgeNeed);
+});
+
+test('projection splits the assets at the start into grown savings and accumulated contributions', () => {
+  const result = analyzeMicroPlan(defaultMicroPlan());
+  const { projection: p, plan } = result;
+  assert.equal(p.month, result.start);
+  near(p.real.total, assetsAt(plan, result.start));
+  near(p.real.fromAssets + p.real.fromSaving, p.real.total);
+  assert.ok(p.real.total >= result.need);
+  near(p.nominal.total, p.real.total * (1 + plan.inflation) ** (result.start / 12));
+  const flatProjection = projectionAt(flat({ monthlySaving: 10_000, currentAssets: 100_000 }), 24);
+  assert.equal(flatProjection.real.fromSaving, 240_000);
+  assert.equal(flatProjection.real.fromAssets, 100_000);
 });

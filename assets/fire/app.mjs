@@ -1,4 +1,4 @@
-import { analyzeMicroPlan, defaultMicroPlan, estimatePension } from './microretire.mjs?v=20261209-5';
+import { analyzeMicroPlan, defaultMicroPlan, estimatePension } from './microretire.mjs?v=20261211-1';
 
 const key = 'life-lab-fire-plan-v2';
 const legacyKey = 'life-lab-fire-plan-v1';
@@ -162,21 +162,28 @@ function renderRangeTicks() {
   }
 }
 
-// 主答案只回答一件事：幾歲可以開始微退休。金額換成白話放在小字，進度條看離目標多遠。
+// 主答案：幾歲可以開始微退休，以及到那時帳戶裡會有多少錢（帳面金額為主，拆成兩個來源）。
+function fund(result, verb) {
+  const { plan, projection: p } = result;
+  const saving = plan.monthlySaving > 0
+    ? `<div><span>每月存 ${money(plan.monthlySaving)} × ${durationText(p.month)}，累積到</span><b>${wan(p.nominal.fromSaving)}</b></div>` : '';
+  return `<div class="hero-fund"><p class="hero-fund-label">到那時你${verb}約</p><p class="hero-fund-total">${wan(p.nominal.total)}</p><p class="hero-fund-real">相當於現在的物價約 ${wan(p.real.total)}</p>`
+    + `<div class="hero-fund-rows"><div><span>目前存款與投資 ${wan(plan.currentAssets)}，投資成長到</span><b>${wan(p.nominal.fromAssets)}</b></div>${saving}</div></div>`;
+}
 function hero(result) {
   const { plan } = result;
-  const goal = `那時要準備約 ${wan(result.need)}（以現在的物價計算）`;
   if (result.start === 0) {
-    return `<p class="hero-kicker">好消息</p><h2 class="hero-title"><span class="hero-number">現在</span></h2><p class="hero-lead">就可以開始微退休</p><p class="hero-copy">目前存款與投資 ${wan(plan.currentAssets)}，已經超過需要的約 ${wan(result.need)}（以現在的物價計算）。</p>${progress(1, plan.currentAssets, result.need)}`;
+    return `<p class="hero-kicker">好消息</p><h2 class="hero-title"><span class="hero-number">現在</span></h2><p class="hero-lead">就可以開始微退休</p><p class="hero-copy">目前存款與投資 ${wan(plan.currentAssets)}，已經超過需要的約 ${wan(result.need)}（現在的物價）。</p>${progress(1, plan.currentAssets, result.need)}`;
   }
   if (result.start === null) {
-    return `<p class="hero-kicker">照現在的存法</p><h2 class="hero-title"><span class="hero-number">${plan.lifeAge} 歲前</span></h2><p class="hero-lead">還無法開始微退休</p><p class="hero-copy">試試下方「怎樣可以更早開始」，或調整生活費、微退休收入。若 ${ageText(result.referenceAge)} 開始，${goal}。</p>${progress(result.progress, plan.currentAssets, result.need)}`;
+    const gap = Math.max(0, result.need - result.projection.real.total);
+    return `<p class="hero-kicker">照現在的存法</p><h2 class="hero-title"><span class="hero-number">${plan.lifeAge} 歲前</span></h2><p class="hero-lead">還無法開始微退休</p>${fund(result, `在 ${ageText(result.referenceAge)} 會有`)}<p class="hero-copy">若 ${ageText(result.referenceAge)} 開始，需要約 ${wan(result.need)}（現在的物價），還差約 ${wan(gap)}。試試下方「怎樣可以更早開始」。</p>${progress(result.progress, plan.currentAssets, result.need)}`;
   }
-  return `<p class="hero-kicker">照現在每月存 ${money(plan.monthlySaving)}，大約</p><h2 class="hero-title"><span class="hero-number">${ageText(result.startAge)}</span></h2><p class="hero-lead">可以開始微退休</p><p class="hero-copy">還要 ${durationText(result.start)}。${goal}。</p>${progress(result.progress, plan.currentAssets, result.need)}`;
+  return `<p class="hero-kicker">照現在每月存 ${money(plan.monthlySaving)}，大約</p><h2 class="hero-title"><span class="hero-number">${ageText(result.startAge)}</span></h2><p class="hero-lead">可以開始微退休</p><p class="hero-copy">還要 ${durationText(result.start)}。</p>${fund(result, '會有')}<p class="hero-copy hero-why">以現在的物價計算，你會有約 ${wan(result.projection.real.total)}，微退休需要約 ${wan(result.need)}，所以可以開始。</p>${progress(result.progress, plan.currentAssets, result.need)}`;
 }
 function progress(value, assets, need) {
   const percent = Math.round(value * 100);
-  return `<div class="hero-progress"><div class="progress" role="img" aria-label="目前存到目標的 ${percent}%"><i style="width:${Math.max(value * 100, 1)}%"></i></div><span>已存到目標的 ${percent}%</span></div><p class="hero-note">目前 ${wan(assets)}，目標 ${wan(need)}</p>`;
+  return `<div class="hero-progress"><div class="progress" role="img" aria-label="目前存到目標的 ${percent}%"><i style="width:${Math.max(value * 100, 1)}%"></i></div><span>目前已存到目標的 ${percent}%</span></div><p class="hero-note">目前 ${wan(assets)}，目標 ${wan(need)}（現在的物價）</p>`;
 }
 
 function breakdown(result) {
@@ -263,7 +270,7 @@ function report(result) {
     `- 一次性大支出 ${money(plan.lumpSum)}；規劃方式：${plan.mode === 'preserve' ? '留存本金' : '花本金'}`,
     '', '## 結果'];
   if (result.start === null) rows.push(`- 照現在的存法，在 ${plan.lifeAge} 歲前還存不到需要的金額`, `- 若 ${ageText(result.referenceAge)} 開始，需要約 ${wan(result.need)}`);
-  else rows.push(`- 需要約 ${wan(result.need)}（${money(result.need)}）`, `- 約 ${ageText(result.startAge)} 可以開始${result.start ? `，還要 ${durationText(result.start)}` : '（現在就可以）'}`);
+  else rows.push(`- 到時帳面上約有 ${wan(result.projection.nominal.total)}（相當於現在的物價 ${wan(result.projection.real.total)}）：目前資產成長到 ${wan(result.projection.nominal.fromAssets)}、每月存款累積 ${wan(result.projection.nominal.fromSaving)}`, `- 需要約 ${wan(result.need)}（${money(result.need)}）`, `- 約 ${ageText(result.startAge)} 可以開始${result.start ? `，還要 ${durationText(result.start)}` : '（現在就可以）'}`);
   rows.push(`- 過渡期 ${wan(parts.bridge)}、月領後 ${wan(parts.later)}、一次性支出 ${wan(parts.lumpSum)}`, '', '## 怎樣可以更早開始');
   for (const lever of result.levers) rows.push(`- ${lever.label}：${lever.start === null ? '仍無法達成' : `約 ${ageText(plan.currentAge + lever.start / 12)} 開始，需要約 ${wan(lever.need)}`}`);
   rows.push('', '## 報酬率情境');
