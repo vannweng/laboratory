@@ -1,102 +1,118 @@
 {
   "items": [
     {
+      "username": "yunohata",
+      "shortcode": "Dg_sirLK5ap",
+      "kind": "reel",
+      "caption": "A 專案好好的，B 專案一裝套件就全壞？😱\n因為大家共用同一個大背包🎒\n虛擬環境＝每個專案自己的小背包\n① 建立：python -m venv .venv\n② 啟用：Mac source .venv/bin/activate／Windows .venv\\Scripts\\activate\n③ 搬家：pip freeze > requirements.txt\n一個專案，一個虛擬環境✨\n完整版在 YouTube「Yuno老師」\n#Python #虛擬環境 #程式新手 #AI寫程式 #Yuno老師",
+      "posted_at": "2026-12-16T04:01:03+00:00",
+      "detected_at": "2026-12-16T05:56:04.506860+00:00"
+    },
+    {
+      "username": "genai_yyds",
+      "shortcode": "Dg_rjf3mrH_",
+      "kind": "p",
+      "caption": "最近 IG 爆红的「CJ Prompt」🔥\n\nGTA 游戏里那个穿着白背心、牛仔裤的 CJ，竟然跑进我的日常生活了😆\n\n最近都在忙着筹备千人 AI 盛会，没想到连 CJ 都偷偷混进来了！\n\n每一年，这里都是 AI 高手云集的地方…一群志同道合的人，一起学习 AI、一起成长、一起突破…\n\n我们是 GenAI🤩 下一次，你也一定要来！\n.\n.\n\n这个爆红的 AI 指令完全免费，现在就可以自己测试✨\n\n💬留言「CJ」\n我传给你…\n.\n.\n记得先 Follow 追踪我 @genai_yyds \n不然可能收不到 📩\n\n这篇偷偷收藏起来，之后一定用得到…",
+      "posted_at": "2026-12-16T03:52:03+00:00",
+      "detected_at": "2026-12-16T05:56:04.506860+00:00"
+    },
+    {
+      "username": "l.l.e.o.e.e",
+      "shortcode": "Dg_ByOrzdgE",
+      "kind": "reel",
+      "caption": "留言「GAME」，我把提示詞、遊戲，還有 Higgsfield 三天免費試用的連結傳給你 👇\n\n這款槍戰遊戲是 GPT-6.3 Astra 做出來的。可以跳射、丟手榴彈，還會跟著地圖一路往前推進。\n\n以前這種遊戲要一整個團隊做，現在只要幾句提示詞：在 ChatGPT 加上 Higgsfield，先做角色和場景，再請 Astra 6.3 把它變成可以玩的遊戲。\n\n@higgsfield.ai #HiggsfieldCreator #ad",
+      "posted_at": "2026-12-15T21:48:38+00:00",
+      "detected_at": "2026-12-16T05:56:04.506860+00:00"
+    },
+    {
+      "username": "yunohata",
+      "shortcode": "Dg-8hG1IvAo",
+      "kind": "reel",
+      "caption": "一句話，橫式影片變成有字幕的直式 Reels🎬\nffmpeg-skill 開源，1.4 萬★\n41 個剪片工具：自動字幕、剪空白、調音量、轉直式\n離線跑、不用金鑰，剪完還會自己檢查\n想要安裝指令的留言「剪輯」👇\n#ClaudeCode #AI剪輯 #AI工具 #Reels #Yuno老師",
+      "posted_at": "2026-12-15T21:01:19+00:00",
+      "detected_at": "2026-12-16T05:56:04.506860+00:00"
+    },
+    {
+      "username": "l.l.e.o.e.e",
+      "shortcode": "Dg-Uvc-hff4",
+      "kind": "reel",
+      "caption": "留言「GAME」，我把提示詞和 Higgsfield 設定連結傳給你 👇\n\n我在紙上畫了一個拿火箭筒的士兵，拍照丟進 ChatGPT。\n\n選 GPT-6.3 Astra、接上 Higgsfield，先把草圖變成遊戲畫面，再請 Astra 把它做成可以玩的第一人稱射擊遊戲。\n\n@higgsfield.ai #HiggsfieldCreator #ad",
+      "posted_at": "2026-12-15T15:14:33+00:00",
+      "detected_at": "2026-12-16T05:56:04.506860+00:00"
+    },
+    {
+      "username": "yunohata",
+      "shortcode": "Dg-TuHZhwk1",
+      "kind": "reel",
+      "caption": "20 秒穿越台灣車站三個年代｜GPT‑6.3 Astra Ultra 精修版\n\n因為有同學想看單一 GPT‑6.3 Astra（Ultra）把「台灣車站三個年代」再做一版。鏡頭一路向前，木月台邊的蒸汽火車開進站，接著換成亮著車燈的白色電車，最後是雨夜裡的磁浮列車。注意看那座老時鐘，三個年代都在。\n\n我這次最想看的是：白色電車還會不會像玩具？靠近時可以留意擋風玻璃的雨刷、車窗後的座椅，還有雨水怎麼反射月台的燈。這是 Three.js 做出的 3D 動畫，不是真實地點的拍攝。\n\n單一模型精修，含回饋調整與重新連線，並非原四模型的一次生成成績。\n模型：GPT‑6.3 Astra（Ultra）｜製作 13 分 16 秒｜樣張驗收 41 秒\n正片錄製＋輸出：17 分 01 秒（含第 15 秒補錄、重驗及兩次編碼）\n全流程至最終編碼：31 分 01 秒。逐格實際渲染約 15 分 14 秒（含補算 25 格）。成片為 20 秒、1080×1080、原生 12 fps、無聲。\n\n想試做就留言「火車」🚉\n#Yuno老師 #台灣車站 #AI動畫 #ThreeJS",
+      "posted_at": "2026-12-15T15:04:42+00:00",
+      "detected_at": "2026-12-16T05:56:04.506860+00:00"
+    },
+    {
+      "username": "jarrenpoh",
+      "shortcode": "Dg-RRIQiVTC",
+      "kind": "reel",
+      "caption": "留言「GAME」我把 prompt、遊戲，還有 Higgsfield 三天免費試用連結都傳給你 🎮\n\n打幾句 prompt，一個小時後你就在玩自己的遊戲：\n1️⃣ 在 ChatGPT 裡加入 Higgsfield\n2️⃣ 先生兩張圖：一個角色、一條街道\n3️⃣ 交給 Astra 6.3，把你放進那條街上\n\nComment GAME and I'll DM you the prompts, the game, and a 3-day free Higgsfield trial.\n\n@higgsfield.ai #HiggsfieldCreator\n#Higgsfield #Astra #AI遊戲 #ChatGPT #AI工具",
+      "posted_at": "2026-12-15T14:43:31+00:00",
+      "detected_at": "2026-12-16T05:56:04.506860+00:00"
+    },
+    {
+      "username": "__laochen",
+      "shortcode": "Dg-QBz0h260",
+      "kind": "reel",
+      "caption": "Higgsfield MCP現在有免費的三天試用！留言「Game」，傳給你連結～\n\n @higgsfield.ai #higgsfieldcreator",
+      "posted_at": "2026-12-15T14:33:06+00:00",
+      "detected_at": "2026-12-16T05:56:04.506860+00:00"
+    },
+    {
+      "username": "kk800226",
+      "shortcode": "Dg-EyO2AtlR",
+      "kind": "reel",
+      "caption": "OMG 😳 Anthropic 自己培訓工程師的課，外面也看得到了\n內部 11 門課只開放合作夥伴，但其中 7 門在 Claude Academy 免費公開，還有繁中介面！\n\n你最想先上哪一門？留言告訴我 👇\n\n💬 留言「官方課」，11 個連結我傳給你\n\n追蹤 @kk800226，帶你看更多 AI 技能 ✨\n\n#Anthropic #Claude #ClaudeCode #MCP #AgentSkills #AI課程 #免費課程 #AI工具 #AI教學",
+      "posted_at": "2026-12-15T12:54:25+00:00",
+      "detected_at": "2026-12-16T05:56:04.506860+00:00"
+    },
+    {
+      "username": "iamlily.genai",
+      "shortcode": "Dg9_NFIhYpL",
+      "kind": "reel",
+      "caption": "一個不到 2MB 的小工具，讓 AI 自己做 3D 模型。\n\n它叫 Sculta（原本叫 Forma，最近剛改名），免費開源，專門給 Claude Code 這類 AI 助手用。\n你只要說一句「幫我做一個馬克杯」，它會自己建模、自己檢查，交給你完整的 3D 檔案，做影片、做動畫直接拿來當 3D 素材，還能拿去 3D 列印。\n官方測試開啟速度比 Blender 快 77 倍，而且很省 Token。\n\n小提醒：它擅長圖示、盒子、零件這類有稜有角的東西，人物和角色還做不了。\n\n想要設定指令的話，留言「3D」，我私訊給你 👇\n\n（影片為 AI 製作的示意動畫）\n\n#Sculta #ClaudeCode #3D建模 #AI動畫 #AI工具",
+      "posted_at": "2026-12-15T12:05:44+00:00",
+      "detected_at": "2026-12-16T05:56:04.506860+00:00"
+    },
+    {
+      "username": "carrielee_cla",
+      "shortcode": "Dg96NvNtuFv",
+      "kind": "reel",
+      "caption": "不同城市降温怎么穿？姐妹们12.16早7.30直播间！#冬季优雅通勤穿搭参考 #冬日极简穿搭法则 #耐穿耐看的冬日穿搭 #轻松拿捏冬季穿搭",
+      "posted_at": "2026-12-15T11:24:23+00:00",
+      "detected_at": "2026-12-16T05:56:04.506860+00:00"
+    },
+    {
+      "username": "setupjaron",
+      "shortcode": "Dg9zwHCznW2",
+      "kind": "reel",
+      "caption": "原來GPT6.3還能這樣用！出國旅遊再也不用怕啦\n留言“菜單”，我把這段提示詞傳給你🤲🏻",
+      "posted_at": "2026-12-15T10:27:12+00:00",
+      "detected_at": "2026-12-16T05:56:04.506860+00:00"
+    },
+    {
+      "username": "sara_hymy",
+      "shortcode": "Dg9zJOmo6GR",
+      "kind": "reel",
+      "caption": "It’s a good time to check out OGL’s latest offers! — link & discounts in my Highlight🤎\n\n#oglmove\n#makecomfortyourmove\n#FallOutfits\n#OfficeOutfits #ootdguide",
+      "posted_at": "2026-12-15T10:22:20+00:00",
+      "detected_at": "2026-12-16T05:56:04.506860+00:00"
+    },
+    {
       "username": "raraco.lab",
       "shortcode": "Dg9qtdyyfJh",
       "kind": "reel",
       "caption": "額度用不完，375 家 AI 接力\n留言「無限」 我把連結傳給你\n\n#AI工具 #ClaudeCode #OmniRoute #開源 #AI教學",
       "posted_at": "2026-12-15T09:06:39+00:00",
-      "detected_at": "2026-12-15T10:04:12.454983+00:00"
-    },
-    {
-      "username": "yunohata",
-      "shortcode": "Dg9HwSEHpLu",
-      "kind": "reel",
-      "caption": "伺服器不是一人一台？一台切給很多人用，這就是 VM。伺服器不關機，專門幫大家做事。一台幾十核、幾百 GB，有 CPU、記憶體、硬碟，再靠 Hypervisor 像房東一樣，把一台實體主機切成很多台 VM。你在雲端租到的主機，很多時候就是這樣切出來的一台 VM。 #伺服器 #VM #虛擬機 #Hypervisor #雲端主機",
-      "posted_at": "2026-12-15T04:01:06+00:00",
-      "detected_at": "2026-12-15T10:04:12.454983+00:00"
-    },
-    {
-      "username": "omfrgrm",
-      "shortcode": "Dg8YDqlmE0X",
-      "kind": "p",
-      "caption": "今日は楽天ポイントアップday🤍\n\n今回はお値段以上の高見えアイテムをまとめてみました🫰🏻\nお得に買える日なので、\nストーリーに他のコーデも沢山載せていきます🥹✨\n\n冬服何着よう💭って迷われてる方やコーデの参考に\nなれば嬉しいですっ☺️❤️\n\n#楽天購入品",
-      "posted_at": "2026-12-14T21:03:57+00:00",
-      "detected_at": "2026-12-15T10:04:12.454983+00:00"
-    },
-    {
-      "username": "yunohata",
-      "shortcode": "Dg8Xu_IB-zC",
-      "kind": "reel",
-      "caption": "筆記越記越亂？讓 AI 幫你整理 Obsidian🗂️\nObsidian 官方出的 obsidian-skills，5.6 萬★\n雙向連結、資料表、白板思維導圖都會做\n網頁文章也能剪成乾淨的筆記\n改筆記前記得先備份\n想要安裝教學的留言「筆記」👇\n#Obsidian #ClaudeCode #AI工具 #筆記術 #Yuno老師",
-      "posted_at": "2026-12-14T21:01:27+00:00",
-      "detected_at": "2026-12-15T10:04:12.454983+00:00"
-    },
-    {
-      "username": "__laochen",
-      "shortcode": "Dg73_jJNYfP",
-      "kind": "reel",
-      "caption": "新模型又來啦～Higgsfield做遊戲的傳統不知道我會延續多多久😂😂 留言「Astra」，傳給你連結～\n\n @higgsfield.ai #higgsfieldcreator",
-      "posted_at": "2026-12-14T16:26:15+00:00",
-      "detected_at": "2026-12-15T10:04:12.454983+00:00"
-    },
-    {
-      "username": "__laochen",
-      "shortcode": "Dg7wA2Ky572",
-      "kind": "reel",
-      "caption": "好像講了什麼，又好像什麼都沒有講^_^\n但我相信我釋放出一個我很想拍玩具的訊息😂😂",
-      "posted_at": "2026-12-14T15:19:46+00:00",
-      "detected_at": "2026-12-15T10:04:12.454983+00:00"
-    },
-    {
-      "username": "stylehotlinee",
-      "shortcode": "Dg7poydjVnn",
-      "kind": "p",
-      "caption": "Пиши в комментариях «Новый год», если нужны прямые ссылки на вещи 🤍",
-      "posted_at": "2026-12-14T14:18:20+00:00",
-      "detected_at": "2026-12-15T10:04:12.454983+00:00"
-    },
-    {
-      "username": "chocom___",
-      "shortcode": "Dg7jXPQk1tK",
-      "kind": "p",
-      "caption": "Brown×Blackで、冬のきれいめオフショルコーデ🤎\n\n主役は @anuans.official のラクーンフォックスのオフショルニット｡\n\nオフショルで大人っぽくありつつ、\nふわふわ加減でかわいくも着られるのがお気に入りです🐏💓\n\nパンツはSHEINのセンタープレスのフレアパンツなのですが\n脚がすっと長く見えて優秀過ぎた､､､\n\nバッグは最近海外で流行ってる @demellierlondon 👜✨\n\nこれSHEINにしてはシルエットかなり綺麗なんではないか。\n何週間もネト徘徊して良かったです( ᐪᐤᐪ )\n\nカチューシャ、似合わないと思ってたけど周りからは好評で。\n多分だけど太めのものをつけているのが功を奏している\n\nPinterest風📸\n\n@anuans.official のオフショルニット好きすぎて2色目\nこれ冬の間かなりの回数着ております\n\n@yun_nnk \n@imim_ryon \n@6m0v_n \n\nみんなでランチからのお茶🫖\nsns談義が捗ってしまいますわ\n\nオフショル、比較的首長く見えるから好き",
-      "posted_at": "2026-12-14T13:23:30+00:00",
-      "detected_at": "2026-12-15T10:04:12.454983+00:00"
-    },
-    {
-      "username": "harryleeai",
-      "shortcode": "Dg7hluxpsYP",
-      "kind": "reel",
-      "caption": "留言「剪輯」，我會把 OpenCut 的官方網站與使用教學整理給你！👇\n如果你每週都要製作 Reels、TikTok 或短影音，應該很有感：原本可以免費使用的功能，現在卻經常出現升級 Pro 的提示。\n現在有一款開源工具值得收藏！它叫做 OpenCut，主打免費、開源，而且直接在瀏覽器就能完成影片剪輯。🚀\n💡 OpenCut 有哪些特色？\n1️⃣ 完全免註冊\n打開 OpenCut 網站就能開始建立專案，不需要另外申請帳號。\n2️⃣ 多軌時間軸剪輯\n將影片、音訊素材放進 Timeline，自由排列、裁切與調整。\n3️⃣ AI 自動字幕\n支援在瀏覽器內透過 AI 模型產生字幕，也能直接匯入字幕或逐字稿檔案。\n4️⃣ 關鍵影格與遮罩\n支援 Keyframes、Masks、貼紙及背景設定，讓影片呈現更多變化。\n5️⃣ 速度與音量控制\n可以調整影片播放速度及音量，並支援盡量維持自然音調的變速處理。\n6️⃣ 專案儲存在本機\n影片與音訊處理都在自己的裝置上進行，專案也會保存在瀏覽器本機，不必將素材上傳到雲端。\n🎯 如何開始使用？\n1️⃣ 開啟 OpenCut 官方網站。\n2️⃣ 建立新專案，選擇 9:16、16:9 或其他畫布尺寸。\n3️⃣ 將影片拖進多軌時間軸，開始剪輯。\n4️⃣ 加入 AI 字幕、音樂與其他視覺效果。\n5️⃣ 使用關鍵影格、遮罩及速度控制進行細節調整。\n6️⃣ 完成後直接匯出影片！\n🔥 最吸引人的地方：免費、開源，而且強調本機處理！\nOpenCut 採用 MIT 開源授權，桌面版、手機版及 MCP Server 等功能也在持續規劃或開發中。\n如果你不想每個月都為影片剪輯工具支付訂閱費，這款真的值得先收藏！\n⚠️ 提醒：部分功能可能仍在開發或有瀏覽器相容性限制；AI 字幕的處理能力也會受到裝置效能影響。\n#OpenCut #CapCut替代 #影片剪輯 #OpenSource #AITools",
-      "posted_at": "2026-12-14T13:08:44+00:00",
-      "detected_at": "2026-12-15T10:04:12.454983+00:00"
-    },
-    {
-      "username": "iamlily.genai",
-      "shortcode": "Dg7Zp7vT7IY",
-      "kind": "reel",
-      "caption": "這幾天一直被泰國 Tomorrowland 的影片洗版！\n\n看到LISA 在那個巨型螢幕出現，舞台瞬間翻掉，超燃 ! 超炸 ! 好想衝去現場 !\n\n於是我拿自己的照片，用 Higgsfield AI，從人物造型、機械羽翼、動作到演唱會現場，一段一段做出這支影片。\n\n光是為了讓頭髮不要一轉頭就換髮型，就來回修改了好幾次。\n\n想讓自己也登上電音舞台嗎？\n\n留言「ANGEL」，免費領取我整理的：\n\n✦ 5 組英文提示詞＋中文使用說明\n✦ 自拍變身電音天使製作流程\n✦ 人物動作與髮型修正技巧\n✦ 影片剪輯節奏教學\n\n關注 @iamlily.genai\n讓 AI 成為你帶得走的工作能力。\n\n#TomorrowlandThailand #Anyma #HiggsfieldAI #AI影片 #AI教學",
-      "posted_at": "2026-12-14T12:00:17+00:00",
-      "detected_at": "2026-12-15T10:04:12.454983+00:00"
-    },
-    {
-      "username": "carrielee_cla",
-      "shortcode": "Dg7Uxx3Nm8i",
-      "kind": "reel",
-      "caption": "一周七色穿搭怎么说呢？姐妹们12.16早7.30直播见！#星期一是红色的#时髦精的穿搭思路#一周七天穿搭变装#七天七色变装挑战",
-      "posted_at": "2026-12-14T11:16:56+00:00",
-      "detected_at": "2026-12-15T10:04:12.454983+00:00"
-    },
-    {
-      "username": "zeona_co",
-      "shortcode": "Dg7PCC7sUgv",
-      "kind": "reel",
-      "caption": "👇🏻 留言「喵」傳給你連結跟教學！\n\nDeeVid AI連結：\nhttps://tinyurl.com/4rbv67sm\n\n@deevidai\n\n#aitools #meme #deevid #ai #catmemes",
-      "posted_at": "2026-12-14T10:28:03+00:00",
-      "detected_at": "2026-12-15T10:04:12.454983+00:00"
+      "detected_at": "2026-12-16T05:56:04.506860+00:00"
     }
   ],
   "tracked_count": 25,
-  "last_checked_at": "2026-12-15T10:04:12.455323+00:00"
+  "last_checked_at": "2026-12-16T05:56:04.507203+00:00"
 }
