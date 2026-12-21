@@ -64,10 +64,7 @@ svg { width: 22px; height: 22px; display: block; }
 .mode-light { color: var(--paper); background: var(--ink); }
 :root[data-theme="dark"] .mode-light { color: var(--ink); background: transparent; }
 :root[data-theme="dark"] .mode-dark { color: var(--paper); background: var(--ink); }
-.section-heading { display: flex; align-items: end; justify-content: space-between; gap: 24px; padding: 16px 0 14px; }
 .section-kicker { margin: 0; font: 500 12px/1.5 ui-monospace, monospace; letter-spacing: .22em; }
-.section-heading h2 { margin: 5px 0 0; font: 500 23px/1.6 var(--serif); letter-spacing: .04em; }
-.section-description { margin: 0; color: var(--muted); font: 400 13px/1.9 var(--serif); letter-spacing: .04em; }
 .works-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: 0; }
 .work-card { display: grid; position: relative; min-width: 0; transition: background-color .18s; }
 .work-card:nth-child(even) { border-left: 1px solid var(--rule); }
@@ -82,7 +79,7 @@ svg { width: 22px; height: 22px; display: block; }
 .project-entry-link:focus-visible { outline-offset: -3px; }
 .work-title-row { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 14px; }
 .project-icon { width:21px; height:21px; flex:0 0 auto; color:var(--accent); }
-.work-title-row h3 { margin: 0; font: 500 23px/1.5 var(--serif); letter-spacing: .02em; }
+.work-title-row h2 { margin: 0; font: 500 23px/1.5 var(--serif); letter-spacing: .02em; }
 .work-status { display: inline-block; padding: 4px 10px; border-radius: 2px; background: var(--badge); color: var(--muted); font: 500 12px/1.5 var(--serif); letter-spacing: .05em; }
 .work-status.available { background: var(--available); color: var(--available-ink); }
 .work-description { margin: 6px 0 9px; color: var(--muted); font: 400 14px/1.7 var(--serif); letter-spacing: .02em; }
@@ -172,17 +169,14 @@ svg { width: 22px; height: 22px; display: block; }
   .title-rule { margin-top: 9px; width: 30px; height: 2px; }
   .hero-description { max-width: calc(100% - 88px); font-size: 12px; line-height: 1.8; margin-top: 9px; letter-spacing: .02em; }
   .illustration-scene { transform: scale(.36); }
-  .section-heading { padding: 14px 0 12px; }
   .section-kicker { font-size: 12px; }
-  .section-heading h2 { font-size: 20px; margin-top: 4px; letter-spacing: .01em; }
-  .section-description { display: none; }
   .works-grid { grid-template-columns: 1fr; }
   .work-card, .work-card:nth-child(even) { border-left: 0; }
   .project-entry-link, .work-card:nth-child(even) .project-entry-link { padding: 12px 43px 12px 0; }
   .project-notes-link { top: 28px; right: 0; }
   .work-card:nth-child(n+2) { border-top: 1px solid var(--rule); }
   .work-title-row { gap: 10px 16px; }
-  .work-title-row h3 { font-size: 22px; }
+  .work-title-row h2 { font-size: 22px; }
   .work-description { font-size: 12px; margin: 5px 0 7px; }
   .card-link { font-size: 13px; }
   .work-status { font-size: 12px; padding: 4px 9px; }
@@ -215,9 +209,7 @@ svg { width: 22px; height: 22px; display: block; }
 .header-inner { min-height: 66px; padding-block: 12px; }
 .hero { display: block; min-height: 0; padding: 66px 0 56px; border-bottom: 1px solid var(--strong-rule); }
 .hero h1 { margin: 0; font: 600 clamp(32px, 4vw, 48px)/1.28 var(--serif); letter-spacing: -.02em; text-wrap: balance; }
-.hero-description { max-width: 42ch; margin: 18px 0 0; color: var(--muted); font: 400 16px/1.9 var(--serif); letter-spacing: .03em; }
-.section-heading { padding: 44px 0 18px; border-bottom: 1px solid var(--rule); }
-.section-heading h2 { margin: 0; font: 500 25px/1.5 var(--serif); letter-spacing: .03em; }
+.hero-description { max-width: none; margin: 18px 0 0; color: var(--muted); font: 400 16px/1.9 var(--serif); letter-spacing: .03em; }
 .works-grid { grid-template-columns: 1fr; border-top: 0; }
 .work-card:nth-child(even) { border-left: 0; }
 .work-card + .work-card { border-top: 1px solid var(--rule); }
@@ -226,7 +218,7 @@ svg { width: 22px; height: 22px; display: block; }
 .work-title-row { gap: 8px 12px; }
 .project-icon-frame { display: grid; place-items: center; width: 32px; height: 32px; flex: 0 0 32px; color: var(--accent); background: var(--badge); border: 1px solid var(--rule); border-radius: 3px; }
 .project-icon { width: 19px; height: 19px; }
-.work-title-row h3 { font-size: 24px; line-height: 1.45; }
+.work-title-row h2 { font-size: 24px; line-height: 1.45; }
 .work-description { margin: 7px 0 11px; }
 .card-link { gap: 10px; }
 .site-footer { padding: 18px 0 24px; }
@@ -239,12 +231,10 @@ svg { width: 22px; height: 22px; display: block; }
   .site-header, .site-main, .site-footer { width: calc(100% - 32px); }
   .hero { padding: 46px 0 42px; }
   .hero h1 { font-size: clamp(30px, 9vw, 38px); }
-  .hero-description { max-width: 38ch; margin-top: 14px; font-size: 13px; }
-  .section-heading { padding: 32px 0 14px; }
-  .section-heading h2 { font-size: 22px; }
+  .hero-description { margin-top: 14px; font-size: 13px; }
   .project-entry-link, .work-card:nth-child(even) .project-entry-link { padding: 19px 58px 19px 0; }
   .project-notes-link, .work-card:nth-child(even) .project-notes-link { right: 0; }
   .project-icon-frame { width: 30px; height: 30px; flex-basis: 30px; }
   .project-icon { width: 18px; height: 18px; }
-  .work-title-row h3 { font-size: 22px; }
+  .work-title-row h2 { font-size: 22px; }
 }
