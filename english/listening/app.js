@@ -119,6 +119,7 @@ function renderControls() {
   for (const button of $("sentences").querySelectorAll(".sentence-play")) {
     button.disabled = !ready;
   }
+  $("repeat").disabled = !ready || !clip.markers.length;
   $("replay").disabled = !ready || selected === null;
   $("next").disabled = !ready || selected === null || !clip.markers.some((end) => end > selected);
   renderRates();
@@ -529,6 +530,11 @@ $("mark").addEventListener("click", markSentence);
 $("repeat").addEventListener("click", () => {
   repeatSentence = !repeatSentence;
   $("repeat").setAttribute("aria-pressed", String(repeatSentence));
+  if (repeatSentence) {
+    const current = player.getCurrentTime();
+    const end = selected ?? clip.markers.find((mark) => mark > current) ?? clip.markers[0];
+    playSentence(end);
+  }
 });
 $("replay").addEventListener("click", () => playSentence(selected));
 $("next").addEventListener("click", () => playSentence(clip.markers.find((end) => end > selected)));
