@@ -1,0 +1,549 @@
+"use strict";
+
+const DEMO_ID = "ri2uKTpw4lQ";
+const STORAGE_KEY = "line-by-line-v1";
+const MIN_SPAN = 0.5;
+const $ = (id) => document.getElementById(id);
+const boundButtons = [...document.querySelectorAll("[data-bound]")];
+const rateButtons = [...document.querySelectorAll("[data-rate]")];
+const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
+const round = (seconds) => Math.round(seconds * 10) / 10;
+
+function videoId(input) {
+  try {
+    const url = new URL(input.trim());
+    if (!["https:", "http:"].includes(url.protocol)) return null;
+    const path = url.pathname.split("/").filter(Boolean);
+    let id;
+    if (url.hostname === "youtu.be") {
+      id = path[0];
+    } else if (["youtube.com", "www.youtube.com", "m.youtube.com", "www.youtube-nocookie.com"].includes(url.hostname)) {
+      if (path[0] === "watch") id = url.searchParams.get("v");
+      if (["shorts", "embed", "live"].includes(path[0])) id = path[1];
+    }
+    return /^[\w-]{11}$/.test(id ?? "") ? id : null;
+  } catch {
+    return null;
+  }
+}
+
+function newClip(id) {
+  return { video: id, title: id === DEMO_ID ? "日常作息" : "", start: 0, end: 60, markers: [], rate: 1 };
+}
+
+function restoreClip(value) {
+  if (!value || !/^[\w-]{11}$/.test(value.video ?? "") ||
+      !Number.isFinite(value.start) || !Number.isFinite(value.end) ||
+      value.start < 0 || value.end - value.start < MIN_SPAN || !Array.isArray(value.markers)) return null;
+  const markers = [...new Set(value.markers)]
+    .filter((mark) => Number.isFinite(mark) && mark > value.start && mark <= value.end)
+    .sort((a, b) => a - b);
+  return {
+    ...value,
+    title: typeof value.title === "string" ? value.title : "",
+    rate: [0.5, 0.75, 1].includes(value.rate) ? value.rate : 1,
+    markers,
+  };
+}
+
+function restore() {
+  try {
+    const data = JSON.parse(localStorage.getItem(STORAGE_KEY));
+    return {
+      draft: restoreClip(data?.draft) ?? newClip(DEMO_ID),
+      saved: Array.isArray(data?.saved) ? data.saved.map(restoreClip).filter(Boolean) : [],
+    };
+  } catch {
+    return { draft: newClip(DEMO_ID), saved: [] };
+  }
+}
+
+const workspace = restore();
+let clip = workspace.draft;
+let saved = workspace.saved;
+let player;
+let connection = 0;
+let youtubeApi;
+let ready = false;
+let duration = 0;
+let rate = 1;
+let availableRates = [];
+let selected = null;
+let playback = null;
+let lastTime = 0;
+let isScrubbing = false;
+let restoreRate = true;
+let installPrompt;
+
+function persist() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({ draft: clip, saved }));
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+function feedback(message = "") {
+  $("feedback").hidden = !message;
+  $("feedback").textContent = message;
+}
+
+function timestamp(seconds, fraction = false) {
+  const ticks = Math.max(0, Math.round(seconds * 10));
+  const minutes = Math.floor(ticks / 600);
+  const wholeSeconds = Math.floor(ticks / 10) % 60;
+  const text = String(minutes).padStart(2, "0") + ":" + String(wholeSeconds).padStart(2, "0");
+  return fraction ? text + "." + ticks % 10 : text;
+}
+
+function rangeText(start, end) {
+  return timestamp(start, true) + " – " + timestamp(end, true);
+}
+
+function renderRates() {
+  for (const button of rateButtons) {
+    const value = Number(button.dataset.rate);
+    button.disabled = !ready || !availableRates.includes(value);
+    button.setAttribute("aria-pressed", String(value === rate));
+  }
+}
+
+function renderControls() {
+  $("seek").disabled = !ready || duration < MIN_SPAN;
+  $("play-clip").disabled = !ready || duration < MIN_SPAN;
+  $("save").disabled = (!ready && !clip.id) || clip.end - clip.start < MIN_SPAN;
+  $("mark").disabled = !ready || duration < MIN_SPAN;
+  for (const button of boundButtons) {
+    button.disabled = !ready || duration < MIN_SPAN;
+  }
+  for (const button of $("sentences").querySelectorAll(".sentence-play")) {
+    button.disabled = !ready;
+  }
+  $("replay").disabled = !ready || selected === null;
+  $("next").disabled = !ready || selected === null || !clip.markers.some((end) => end > selected);
+  renderRates();
+}
+
+function renderPosition(time) {
+  if (isScrubbing) return;
+  lastTime = time;
+  $("position").value = ready ? timestamp(time, true) : "—";
+  const position = clamp(time, clip.start, clip.end);
+  $("seek").value = position;
+  $("seek").setAttribute("aria-valuetext", timestamp(position, true));
+  const progress = 100 * (position - clip.start) / (clip.end - clip.start);
+  $("progress").style.width = progress + "%";
+}
+
+function renderSelection() {
+  for (const button of $("sentences").querySelectorAll(".sentence-play")) {
+    const active = Number(button.dataset.end) === selected;
+    button.setAttribute("aria-current", String(active));
+  }
+  renderControls();
+}
+
+function renderClip() {
+  $("start-time").value = timestamp(clip.start, true);
+  $("end-time").value = timestamp(clip.end, true);
+  $("clip-duration").textContent = round(clip.end - clip.start) + " 秒";
+  $("timeline-range").textContent = rangeText(clip.start, clip.end);
+  $("seek").min = clip.start;
+  $("seek").max = clip.end;
+  $("sentence-count").textContent = clip.markers.length + " 句";
+  $("empty").hidden = clip.markers.length > 0;
+  $("sentence-actions").hidden = clip.markers.length === 0;
+  const ticks = [];
+  const sentences = [];
+  clip.markers.forEach((end, index) => {
+    const start = clip.markers[index - 1] ?? clip.start;
+    const tick = document.createElement("span");
+    tick.className = "tick";
+    tick.style.left = "calc(" + 100 * (end - clip.start) / (clip.end - clip.start) + "% - 1px)";
+    ticks.push(tick);
+
+    const row = document.createElement("li");
+    row.className = "sentence-row";
+    const play = document.createElement("button");
+    play.type = "button";
+    play.className = "sentence-play";
+    play.dataset.end = end;
+    play.textContent = "第 " + (index + 1) + " 句";
+    const time = document.createElement("span");
+    time.className = "clock";
+    time.textContent = rangeText(start, end);
+    play.append(time);
+    play.addEventListener("click", () => playSentence(end));
+
+    const remove = document.createElement("button");
+    remove.type = "button";
+    remove.className = "remove";
+    remove.textContent = "×";
+    remove.setAttribute("aria-label", "移除第 " + (index + 1) + " 句的句尾");
+    remove.addEventListener("click", () => {
+      if (playback) player?.pauseVideo();
+      playback = null;
+      clip.markers = clip.markers.filter((marker) => marker !== end);
+      if (selected === end) selected = clip.markers[Math.min(index, clip.markers.length - 1)] ?? null;
+      persist();
+      renderClip();
+      const remaining = $("sentences").children;
+      (remaining[Math.min(index, remaining.length - 1)]?.querySelector(".remove") ?? $("mark")).focus();
+      feedback("已移除句尾 " + timestamp(end, true));
+    });
+    row.append(play, remove);
+    sentences.push(row);
+  });
+  $("timeline-markers").replaceChildren(...ticks);
+  $("sentences").replaceChildren(...sentences);
+  renderPosition(lastTime);
+  renderSelection();
+}
+
+function setPlayerMessage(message, retry = false) {
+  $("player-status").textContent = message;
+  $("player-message").hidden = !message;
+  $("retry").hidden = !retry;
+}
+
+function loadYouTubeApi() {
+  if (window.YT?.Player) return Promise.resolve(window.YT);
+  if (youtubeApi) return youtubeApi;
+  youtubeApi = new Promise((resolve, reject) => {
+    const script = document.createElement("script");
+    const finish = (error) => {
+      clearTimeout(timeout);
+      if (error) {
+        script.remove();
+        reject(error);
+      } else {
+        resolve(window.YT);
+      }
+    };
+    const timeout = setTimeout(() => finish(new Error("timeout")), 12000);
+    window.onYouTubeIframeAPIReady = () => finish();
+    script.onerror = () => finish(new Error("network"));
+    script.src = "https://www.youtube.com/iframe_api";
+    script.async = true;
+    document.head.append(script);
+  }).catch((error) => {
+    youtubeApi = undefined;
+    throw error;
+  });
+  return youtubeApi;
+}
+
+function updateMedia(target) {
+  const seconds = target.getDuration();
+  if (Number.isFinite(seconds) && seconds > 0) {
+    duration = Math.floor(seconds * 10) / 10;
+    if (duration >= MIN_SPAN && clip.end > duration) {
+      clip.end = duration;
+      clip.start = Math.min(clip.start, round(clip.end - MIN_SPAN));
+      clip.markers = clip.markers.filter((mark) => mark > clip.start && mark <= clip.end);
+      if (!clip.markers.includes(selected)) selected = null;
+      persist();
+      renderClip();
+    }
+  }
+  const title = target.getIframe().title;
+  if (title && !["YouTube video player", "YouTube 影片播放器"].includes(title) && title !== clip.title) {
+    clip.title = title;
+    persist();
+  }
+  availableRates = target.getAvailablePlaybackRates() ?? [];
+  rate = target.getPlaybackRate();
+  if (restoreRate && availableRates.includes(clip.rate)) {
+    restoreRate = false;
+    if (clip.rate !== rate) target.setPlaybackRate(clip.rate);
+  }
+  renderControls();
+}
+
+async function connect() {
+  const request = ++connection;
+  ready = false;
+  playback = null;
+  duration = 0;
+  rate = 1;
+  restoreRate = true;
+  availableRates = [];
+  player?.destroy();
+  player = undefined;
+  const mount = document.createElement("div");
+  mount.id = "player-host";
+  $("player-host")?.remove();
+  $("video-frame").prepend(mount);
+  setPlayerMessage("正在連線至 YouTube…");
+  renderPosition(0);
+  renderControls();
+
+  const fail = (message) => {
+    if (request !== connection) return;
+    ready = false;
+    playback = null;
+    setPlayerMessage(message, true);
+    renderPosition(0);
+    renderControls();
+  };
+  try {
+    const YT = await loadYouTubeApi();
+    if (request !== connection) return;
+    const timeout = setTimeout(() => fail("YouTube 播放器連線逾時。"), 15000);
+    const iframe = document.createElement("iframe");
+    const params = new URLSearchParams({
+      enablejsapi: "1",
+      origin: window.location.origin,
+      playsinline: "1",
+      rel: "0",
+      start: String(Math.floor(clip.start)),
+    });
+    iframe.id = "player-host";
+    iframe.title = "YouTube 影片播放器";
+    iframe.referrerPolicy = "strict-origin-when-cross-origin";
+    iframe.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+    iframe.allowFullscreen = true;
+    iframe.src = "https://www.youtube.com/embed/" + clip.video + "?" + params;
+    mount.replaceWith(iframe);
+    player = new YT.Player(iframe, {
+      events: {
+        onReady({ target }) {
+          clearTimeout(timeout);
+          if (request !== connection) return;
+          ready = true;
+          updateMedia(target);
+          renderPosition(target.getCurrentTime() || clip.start);
+          setPlayerMessage("");
+        },
+        onStateChange({ target, data }) {
+          if (!ready || request !== connection) return;
+          updateMedia(target);
+          if (data === YT.PlayerState.ENDED) playback = null;
+        },
+        onPlaybackRateChange({ data }) {
+          if (!ready || request !== connection) return;
+          rate = data;
+          if (rateButtons.some((button) => Number(button.dataset.rate) === rate)) {
+            clip.rate = rate;
+            persist();
+          }
+          renderRates();
+        },
+        onAutoplayBlocked() {
+          if (request === connection) feedback("請按影片上的播放鍵開始。");
+        },
+        onError({ data }) {
+          clearTimeout(timeout);
+          if ([100, 101, 150].includes(data)) {
+            fail("這支影片目前無法嵌入播放。請在 YouTube 開啟，或載入另一支影片。");
+          } else {
+            fail("無法載入 YouTube 影片。請重新連線或在 YouTube 開啟。");
+          }
+        },
+      },
+    });
+  } catch {
+    fail("無法連線至 YouTube。請確認網路連線後再試。");
+  }
+}
+
+function playRange(start, end) {
+  if (!ready) return;
+  playback = { start, end, seeking: true };
+  player.seekTo(start, true);
+  player.playVideo();
+  renderPosition(start);
+}
+
+function playSentence(end) {
+  const index = clip.markers.indexOf(end);
+  if (index < 0 || !ready) return;
+  selected = end;
+  playRange(clip.markers[index - 1] ?? clip.start, end);
+  renderSelection();
+  feedback();
+}
+
+function watchPosition() {
+  if (!ready) return;
+  const time = player.getCurrentTime();
+  if (!Number.isFinite(time)) return;
+  if (playback && player.getPlayerState() === 1) {
+    if (playback.seeking && time >= playback.start - 0.25 && time < playback.end) {
+      playback.seeking = false;
+    }
+    if (!playback.seeking && time >= playback.end) {
+      playback = null;
+      player.pauseVideo();
+    }
+  }
+  renderPosition(time);
+}
+
+function setBoundary(bound, step) {
+  if (!ready) return;
+  const current = step === undefined ? player.getCurrentTime() : clip[bound] + Number(step);
+  if (!Number.isFinite(current)) return;
+  const value = round(current);
+  if (bound === "start" && step === undefined) {
+    clip.start = clamp(value, 0, round(duration - MIN_SPAN));
+    clip.end = clamp(round(clip.start + 60), round(clip.start + MIN_SPAN), duration);
+  } else if (bound === "start") {
+    clip.start = clamp(value, 0, round(clip.end - MIN_SPAN));
+  } else if (value < round(clip.start + MIN_SPAN) && step === undefined) {
+    feedback("請把影片移到起點之後，再設定終點。");
+    return;
+  } else {
+    clip.end = clamp(value, round(clip.start + MIN_SPAN), duration);
+  }
+
+  const previousCount = clip.markers.length;
+  clip.markers = clip.markers.filter((mark) => mark > clip.start && mark <= clip.end);
+  if (!clip.markers.includes(selected)) selected = null;
+  playback = null;
+  persist();
+  renderClip();
+  const removed = previousCount - clip.markers.length;
+  const label = bound === "start" ? "起點" : "終點";
+  feedback("已設定" + label + " " + timestamp(clip[bound], true) +
+    (removed ? "。已移除片段外的 " + removed + " 個句尾。" : ""));
+}
+
+function markSentence() {
+  if (!ready) return;
+  const time = round(player.getCurrentTime());
+  if (time <= clip.start || time > clip.end) {
+    feedback("請先播放練習片段，再在片段內標記句尾。");
+    return;
+  }
+  if ([clip.start, ...clip.markers].some((point) => Math.abs(point - time) < MIN_SPAN)) {
+    feedback("句尾離起點或其他句尾太近。");
+    return;
+  }
+  clip.markers.push(time);
+  clip.markers.sort((a, b) => a - b);
+  selected = time;
+  persist();
+  renderClip();
+  feedback("已標記句尾 " + timestamp(time, true));
+}
+
+function openClip(next) {
+  clip = { ...next, markers: [...next.markers] };
+  selected = clip.markers[0] ?? null;
+  $("video-url").value = "https://youtu.be/" + clip.video;
+  $("watch-link").href = "https://www.youtube.com/watch?v=" + clip.video;
+  $("url-error").hidden = true;
+  $("video-url").removeAttribute("aria-invalid");
+  feedback();
+  persist();
+  connect();
+  renderClip();
+}
+
+function saveClip() {
+  const previous = clip.id;
+  const id = previous ?? globalThis.crypto.randomUUID();
+  const entry = { ...clip, id, markers: [...clip.markers] };
+  const previousSaved = saved;
+  saved = [entry, ...saved.filter((item) => item.id !== id)];
+  clip.id = id;
+  if (!persist()) {
+    clip.id = previous;
+    saved = previousSaved;
+    feedback("無法儲存片段。請確認瀏覽器允許此網站儲存資料。");
+    return;
+  }
+  feedback("已儲存到「我的片段」。");
+}
+
+function openLibrary() {
+  $("library-empty").hidden = saved.length > 0;
+  const rows = saved.map((item) => {
+    const row = document.createElement("li");
+    row.className = "saved-row";
+    const button = document.createElement("button");
+    button.type = "button";
+    button.textContent = item.title || "YouTube 影片 " + item.video;
+    const meta = document.createElement("span");
+    meta.className = "muted clock";
+    meta.textContent = rangeText(item.start, item.end) + " · " + item.markers.length + " 句";
+    button.append(meta);
+    button.addEventListener("click", () => {
+      $("library").close();
+      openClip(item);
+    });
+    row.append(button);
+    return row;
+  });
+  $("saved-clips").replaceChildren(...rows);
+  $("library").showModal();
+}
+
+$("video-form").addEventListener("submit", (event) => {
+  event.preventDefault();
+  const id = videoId($("video-url").value);
+  if (id) {
+    openClip(newClip(id));
+  } else {
+    $("url-error").hidden = false;
+    $("url-error").textContent = "請輸入有效的 YouTube 影片連結。";
+    $("video-url").setAttribute("aria-invalid", "true");
+    $("video-url").focus();
+  }
+});
+
+$("seek").addEventListener("input", () => {
+  isScrubbing = true;
+  const time = Number($("seek").value);
+  $("seek").setAttribute("aria-valuetext", timestamp(time, true));
+  $("position").value = timestamp(time, true);
+  $("progress").style.width = 100 * (time - clip.start) / (clip.end - clip.start) + "%";
+});
+$("seek").addEventListener("change", () => {
+  isScrubbing = false;
+  playback = null;
+  if (ready) player.seekTo(Number($("seek").value), true);
+});
+$("seek").addEventListener("blur", () => { isScrubbing = false; });
+
+for (const button of boundButtons) {
+  button.addEventListener("click", () => setBoundary(button.dataset.bound, button.dataset.step));
+}
+for (const button of rateButtons) {
+  button.addEventListener("click", () => {
+    restoreRate = false;
+    player.setPlaybackRate(Number(button.dataset.rate));
+  });
+}
+$("play-clip").addEventListener("click", () => {
+  selected = null;
+  playRange(clip.start, clip.end);
+  renderSelection();
+  feedback();
+});
+$("mark").addEventListener("click", markSentence);
+$("replay").addEventListener("click", () => playSentence(selected));
+$("next").addEventListener("click", () => playSentence(clip.markers.find((end) => end > selected)));
+$("retry").addEventListener("click", connect);
+$("save").addEventListener("click", saveClip);
+$("open-library").addEventListener("click", openLibrary);
+
+window.addEventListener("beforeinstallprompt", (event) => {
+  event.preventDefault();
+  installPrompt = event;
+  $("install").hidden = false;
+});
+$("install").addEventListener("click", () => {
+  installPrompt?.prompt();
+  installPrompt = undefined;
+  $("install").hidden = true;
+});
+window.addEventListener("appinstalled", () => { $("install").hidden = true; });
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("./sw.js").catch((error) => console.warn("PWA", error));
+}
+
+openClip(clip);
+setInterval(watchPosition, 75);

@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f7f8f5">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>逐句｜英文聽力練習</title>
+  <link rel="icon" href="./icon-192.png">
+  <link rel="apple-touch-icon" href="./icon-192.png">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <header class="shell">
+    <div class="header-inner">
+      <span class="brand"><img src="./icon-192.png" width="32" height="32" alt="">逐句</span>
+      <div class="header-actions">
+        <button type="button" id="install" hidden>安裝</button>
+        <button type="button" id="open-library">我的片段</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <h1>英文聽力練習</h1>
+    <form id="video-form" class="source" novalidate>
+      <div class="source-label">
+        <label for="video-url">YouTube 連結</label>
+        <a id="watch-link" target="_blank" rel="noopener noreferrer">在 YouTube 開啟 ↗</a>
+      </div>
+      <div class="source-controls">
+        <input id="video-url" type="url" autocomplete="url" spellcheck="false" required aria-describedby="url-error">
+        <button type="submit">載入影片</button>
+      </div>
+      <p class="error" id="url-error" role="alert" hidden></p>
+    </form>
+
+    <div class="workspace">
+      <div class="main-column">
+        <section class="panel player-panel" aria-label="影片播放">
+          <div class="video-frame" id="video-frame">
+            <div id="player-host"></div>
+            <div class="player-message" id="player-message">
+              <p id="player-status" role="status">正在連線至 YouTube…</p>
+              <button type="button" id="retry" hidden>重新連線</button>
+            </div>
+          </div>
+          <div class="play-controls">
+            <fieldset class="speeds">
+              <legend>播放速度</legend>
+              <div id="rates" class="segments">
+                <button type="button" data-rate="1" aria-pressed="true" disabled>1×</button>
+                <button type="button" data-rate="0.75" aria-pressed="false" disabled>0.75×</button>
+                <button type="button" data-rate="0.5" aria-pressed="false" disabled>0.5×</button>
+              </div>
+            </fieldset>
+            <button type="button" class="primary" id="mark" disabled><span aria-hidden="true">＋</span> 標記句尾</button>
+          </div>
+          <p id="feedback" role="status" class="feedback" hidden></p>
+        </section>
+
+        <section class="panel clip-panel" aria-labelledby="clip-heading">
+          <header class="section-title">
+            <h2 id="clip-heading">練習片段</h2>
+            <span class="duration clock" id="clip-duration"></span>
+          </header>
+
+          <div class="timeline">
+            <div class="timeline-times">
+              <output class="clock" id="position">—</output>
+              <span class="clock" id="timeline-range"></span>
+            </div>
+            <div class="scrubber">
+              <div class="track" aria-hidden="true"><div id="progress"></div><div id="timeline-markers"></div></div>
+              <input id="seek" type="range" step="0.1" aria-label="片段內播放位置" disabled>
+            </div>
+          </div>
+
+          <div class="boundaries">
+            <div class="boundary" role="group" aria-label="起點">
+              <span class="boundary-label">起點</span>
+              <output class="clock" id="start-time"></output>
+              <div class="adjustments">
+                <button type="button" data-bound="start" data-step="-1" aria-label="起點提前一秒">−1</button>
+                <button type="button" data-bound="start" data-step="1" aria-label="起點延後一秒">+1</button>
+                <button type="button" data-bound="start" aria-label="將目前時間設為起點">設為目前</button>
+              </div>
+            </div>
+            <div class="boundary" role="group" aria-label="終點">
+              <span class="boundary-label">終點</span>
+              <output class="clock" id="end-time"></output>
+              <div class="adjustments">
+                <button type="button" data-bound="end" data-step="-1" aria-label="終點提前一秒">−1</button>
+                <button type="button" data-bound="end" data-step="1" aria-label="終點延後一秒">+1</button>
+                <button type="button" data-bound="end" aria-label="將目前時間設為終點">設為目前</button>
+              </div>
+            </div>
+          </div>
+          <div class="clip-actions">
+            <button type="button" id="play-clip" disabled><span aria-hidden="true">▶</span> 播放片段</button>
+            <button type="button" id="save">儲存片段</button>
+          </div>
+        </section>
+      </div>
+
+      <aside class="panel sentence-panel" aria-labelledby="sentence-heading">
+        <header class="section-title">
+          <h2 id="sentence-heading">逐句練習</h2>
+          <span class="muted" id="sentence-count"></span>
+        </header>
+        <div class="empty" id="empty">
+          <p>聽到一句話結束時，按「標記句尾」。點選標好的句子就能重播。</p>
+        </div>
+        <ol id="sentences"></ol>
+        <div class="sentence-actions" id="sentence-actions" hidden>
+          <button type="button" id="replay">重播這句</button>
+          <button type="button" id="next">下一句 <span aria-hidden="true">→</span></button>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <dialog id="library" aria-labelledby="library-heading">
+    <div class="section-title">
+      <h2 id="library-heading">我的片段</h2>
+      <form method="dialog"><button type="submit" aria-label="關閉我的片段">關閉</button></form>
+    </div>
+    <p class="muted" id="library-empty">儲存的片段會顯示在這裡。</p>
+    <ul id="saved-clips"></ul>
+  </dialog>
+</body>
+</html>
