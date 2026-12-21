@@ -193,7 +193,12 @@ dialog::backdrop { background: rgb(15 26 19 / .52); }
   .adjustments button:last-child { flex-basis: 100%; }
 }
 
-.mark-button, .save-button { width: 100%; margin-top: 14px; }
+.save-button { width: 100%; margin-top: 14px; }
+.mark-actions { display: flex; gap: 8px; margin-top: 14px; }
+.mark-actions button { flex: 1; min-width: 0; }
+#repeat[aria-pressed="true"] { background: var(--tint); border-color: var(--accent); color: var(--accent); }
+.saved-details { min-width: 0; }
+.saved-details strong { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; overflow-wrap: anywhere; }
 #library { width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; border: 0; border-radius: 0; padding: 28px max(20px, calc((100% - 850px) / 2)); }
 #library .section-title { margin-bottom: 22px; }
 .saved-row button { display: flex; gap: 16px; align-items: center; padding: 10px; }

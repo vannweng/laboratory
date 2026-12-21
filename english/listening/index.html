@@ -56,7 +56,7 @@
                 <button type="button" data-rate="0.5" aria-pressed="false" disabled>0.5×</button>
               </div>
             </fieldset>
-
+            <button type="button" id="play-clip" disabled><span aria-hidden="true">▶</span> 播放片段</button>
           </div>
           <p id="feedback" role="status" class="feedback" hidden></p>
         </section>
@@ -78,11 +78,9 @@
             </div>
           </div>
 
-          <button type="button" id="set-start" disabled>這裡開始</button>
-          <button type="button" class="primary mark-button" id="mark" disabled><span aria-hidden="true">＋</span> 標記句尾</button>
-          <div class="clip-actions">
-            <button type="button" id="play-clip" disabled><span aria-hidden="true">▶</span> 播放片段</button>
-
+          <div class="mark-actions">
+            <button type="button" id="set-start" disabled>這裡開始</button>
+            <button type="button" class="primary mark-button" id="mark" disabled><span aria-hidden="true">＋</span> 標記句尾</button>
           </div>
         </section>
       </div>
@@ -97,6 +95,7 @@
         </div>
         <ol id="sentences"></ol>
         <div class="sentence-actions" id="sentence-actions" hidden>
+          <button type="button" id="repeat" aria-pressed="false">重複播放</button>
           <button type="button" id="replay">重播這句</button>
           <button type="button" id="next">下一句 <span aria-hidden="true">→</span></button>
         </div>

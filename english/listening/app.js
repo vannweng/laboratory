@@ -70,6 +70,7 @@ let rate = 1;
 let availableRates = [];
 let selected = null;
 let playback = null;
+let repeatSentence = false;
 let lastTime = 0;
 let isScrubbing = false;
 let restoreRate = true;
@@ -345,9 +346,9 @@ async function connect() {
   }
 }
 
-function playRange(start, end) {
+function playRange(start, end, sentence = false) {
   if (!ready) return;
-  playback = { start, end, seeking: true };
+  playback = { start, end, sentence, seeking: true };
   player.seekTo(start, true);
   player.playVideo();
   renderPosition(start);
@@ -357,7 +358,7 @@ function playSentence(end) {
   const index = clip.markers.indexOf(end);
   if (index < 0 || !ready) return;
   selected = end;
-  playRange(clip.markers[index - 1] ?? clip.start, end);
+  playRange(clip.markers[index - 1] ?? clip.start, end, true);
   renderSelection();
   feedback();
 }
@@ -371,8 +372,13 @@ function watchPosition() {
       playback.seeking = false;
     }
     if (!playback.seeking && time >= playback.end) {
-      playback = null;
-      player.pauseVideo();
+      if (playback.sentence && repeatSentence) {
+        playback.seeking = true;
+        player.seekTo(playback.start, true);
+      } else {
+        playback = null;
+        player.pauseVideo();
+      }
     }
   }
   renderPosition(time);
@@ -520,6 +526,10 @@ $("play-clip").addEventListener("click", () => {
   feedback();
 });
 $("mark").addEventListener("click", markSentence);
+$("repeat").addEventListener("click", () => {
+  repeatSentence = !repeatSentence;
+  $("repeat").setAttribute("aria-pressed", String(repeatSentence));
+});
 $("replay").addEventListener("click", () => playSentence(selected));
 $("next").addEventListener("click", () => playSentence(clip.markers.find((end) => end > selected)));
 $("retry").addEventListener("click", connect);
