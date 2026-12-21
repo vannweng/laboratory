@@ -30,13 +30,13 @@ function header({ path, home, notes }) {
     <a class="lab-header__brand" href="${homeUrl}" aria-label="生活實驗室首頁">
       ${icon('leaf')}<span>生活實驗室</span>
     </a>
-    <nav class="lab-header__nav" aria-label="網站導覽">
-      <a href="${home ? '' : homeUrl}#works">作品</a>
+    <${home ? 'nav class="lab-header__nav" aria-label="網站導覽"' : 'div class="lab-header__nav"'}>${home ? `
+      <a href="#works">作品</a>` : ''}
       <button type="button" class="lab-header__theme" data-theme-toggle aria-label="切換至暗色模式" aria-pressed="false">
         <span class="lab-header__light">${icon('sun')}</span>
         <span class="lab-header__dark">${icon('moon')}</span>
       </button>
-    </nav>
+    </${home ? 'nav' : 'div'}>
   </div>${secondary}
 </header>
 <!-- site-header:end -->`;

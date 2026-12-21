@@ -54,8 +54,7 @@ input, select, textarea { font-size:16px; }
 :root, body { background: var(--journal-paper); color: var(--journal-ink); }
 #app .app-header { padding-block: 8px; border-bottom: 1px solid var(--journal-rule); }
 #app .back-link, #app .text-button { color: var(--journal-action); }
-#app .intro { padding-block: 30px 18px; align-items: center; }
-#app .intro h1 { color: var(--journal-ink); font-size: 3rem; letter-spacing: -.03em; }
+#app .intro { align-items: center; }
 #app .today-prompt { color: var(--journal-ink); background: var(--day-rule); border-radius: 12px; }
 #app .overview, #app .calendar-area, #app .temperature-section, #app .settings-card {
   background: transparent;
@@ -119,7 +118,6 @@ input, select, textarea { font-size:16px; }
 #app :focus-visible, .entry-dialog :focus-visible { outline-color: var(--journal-action); outline-offset: 1px; z-index: 1; }
 #app ::selection, .entry-dialog ::selection { background: #f5d5cd; color: var(--journal-ink); }
 @media (max-width: 600px) {
-  #app .intro h1 { font-size: 2.25rem; }
   #app .summary-card { padding-inline: 7px; }
   #app .summary-card strong { font-size: 1.05rem; }
   #app .quick-temperature-card { padding: 16px; }
@@ -131,7 +129,6 @@ input, select, textarea { font-size:16px; }
 
 /* ---- 受孕時機流程：今日建議、今日紀錄、窗口規劃、體溫圖 ---- */
 :root { --tone-peak: var(--day-accent); --tone-high: #b26a1d; --tone-wait: var(--day-muted); --cycle-peak: #F7D2B4; }
-#app .intro { padding-block: 24px 10px; }
 #app .advice-card { margin-top: 8px; padding: 22px; border: 1px solid var(--journal-rule); border-left: 5px solid var(--tone-wait); border-radius: 16px; background: var(--day-sheet); }
 #app .advice-card.tone-peak { border-left-color: var(--tone-peak); background: #fdf1ec; }
 #app .advice-card.tone-high { border-left-color: var(--tone-high); background: #fcf5ea; }

@@ -102,3 +102,36 @@
   .lab-header__nav { gap: 9px; }
   .lab-header .lab-header__brand { gap: 8px; font-size: 17px; }
 }
+
+/* The title and opening description share one scale across all works. */
+.lab-work-intro {
+  --work-muted: var(--day-muted);
+}
+
+:root[data-theme="dark"] .lab-work-intro {
+  --work-muted: var(--night-muted);
+}
+
+:root .lab-work-intro {
+  padding-block: 24px 28px;
+}
+
+:root .lab-work-intro .lab-work-title {
+  margin: 0;
+  color: inherit;
+  font: 600 clamp(32px, 4.5vw, 40px)/1.3 'Noto Serif TC', 'Songti TC', 'PMingLiU', serif;
+  letter-spacing: .02em;
+  text-wrap: balance;
+}
+
+:root .lab-work-intro .lab-work-description {
+  max-width: 38em;
+  margin: 8px 0 0;
+  color: var(--work-muted);
+  font: 400 16px/1.75 'Noto Sans TC', system-ui, sans-serif;
+  letter-spacing: normal;
+}
+
+@media (max-width: 640px) {
+  :root .lab-work-intro { padding-block: 20px 24px; }
+}

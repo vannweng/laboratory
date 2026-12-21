@@ -13,7 +13,7 @@
   <link rel="stylesheet" href="./styles.css?v=warm-2">
   <script src="./app.js" defer></script>
   <link rel="stylesheet" href="../../assets/palette.css?v=warm-2">
-  <link rel="stylesheet" href="../../assets/site-header.css?v=warm-2">
+  <link rel="stylesheet" href="../../assets/site-header.css?v=work-type-1">
 </head>
 <body>
   <!-- site-header:start -->
@@ -22,13 +22,12 @@
     <a class="lab-header__brand" href="../../" aria-label="生活實驗室首頁">
       <svg aria-hidden="true" focusable="false"><use href="../../assets/iconoven.svg#leaf"></use></svg><span>生活實驗室</span>
     </a>
-    <nav class="lab-header__nav" aria-label="網站導覽">
-      <a href="../../#works">作品</a>
+    <div class="lab-header__nav">
       <button type="button" class="lab-header__theme" data-theme-toggle aria-label="切換至暗色模式" aria-pressed="false">
         <span class="lab-header__light"><svg aria-hidden="true" focusable="false"><use href="../../assets/iconoven.svg#sun"></use></svg></span>
         <span class="lab-header__dark"><svg aria-hidden="true" focusable="false"><use href="../../assets/iconoven.svg#moon"></use></svg></span>
       </button>
-    </nav>
+    </div>
   </div>
   <nav class="lab-header__project" aria-label="作品導覽">
     <a href="../../#works"><span aria-hidden="true">←</span> 回所有作品</a>
@@ -38,8 +37,11 @@
 <!-- site-header:end -->
 
   <main>
-    <div class="practice-heading">
-      <h1>一天一英文</h1>
+    <div class="practice-heading lab-work-intro">
+      <div>
+      <h1 class="lab-work-title">一天一英文</h1>
+      <p class="lab-work-description">選一段 YouTube 影片，慢放、標記句尾，再逐句重播。</p>
+      </div>
       <div class="practice-actions">
         <button type="button" id="install" hidden>安裝</button>
         <button type="button" id="open-library">已存片段</button>
