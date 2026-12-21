@@ -32,12 +32,14 @@ input, select, textarea { font-size:16px; }
 @media (max-width:850px) { .quick-temperature-form { grid-template-columns:minmax(0,1fr) minmax(0,1fr); } .quick-temperature-form .primary-button { grid-column:1 / -1; } .quick-temperature-status { grid-column:auto; } }
 @media (max-width:600px) { .quick-temperature-form { grid-template-columns:1fr; } .quick-temperature-form .primary-button { grid-column:auto; } .quick-temperature-card { overflow:hidden; } .settings-form { grid-template-columns:1fr; } .settings-form .wide, .settings-form .primary-button { grid-column:auto; } }
 :root {
-  --journal-paper: #f6f2eb;
-  --journal-ink: #1f3a46;
-  --journal-muted: #52636a;
-  --journal-rule: #ece6db;
+  --journal-paper: var(--day-paper);
+  --journal-ink: var(--day-ink);
+  --journal-muted: var(--day-muted);
+  --muted: var(--journal-muted);
+  --ink: var(--journal-ink);
+  --journal-rule: var(--day-rule);
   --line: var(--journal-rule);
-  --journal-action: #a83d32;
+  --journal-action: var(--day-accent);
   --cycle-actual: #C77979;
   --cycle-predicted: #FAECE7;
   --cycle-fertile: #FBEDDF;
@@ -54,7 +56,7 @@ input, select, textarea { font-size:16px; }
 #app .back-link, #app .text-button { color: var(--journal-action); }
 #app .intro { padding-block: 30px 18px; align-items: center; }
 #app .intro h1 { color: var(--journal-ink); font-size: 3rem; letter-spacing: -.03em; }
-#app .today-prompt { color: var(--journal-ink); background: #ece6db; border-radius: 12px; }
+#app .today-prompt { color: var(--journal-ink); background: var(--day-rule); border-radius: 12px; }
 #app .overview, #app .calendar-area, #app .temperature-section, #app .settings-card {
   background: transparent;
   border: 0;
@@ -92,8 +94,8 @@ input, select, textarea { font-size:16px; }
 #app .period-list li { background: var(--journal-rule); }
 #app .disclaimer, #app .legend, #app .temperature-section > p, #app .chart-empty { color: var(--journal-muted); }
 #app .calendar-grid { grid-template-columns: minmax(0, 1fr); }
-#app .month, .period-picker-calendar { background: #fffdf9; border-color: var(--journal-rule); }
-#app .month-title { background: #ebe5da; color: var(--journal-ink); font-size: 1rem; }
+#app .month, .period-picker-calendar { background: var(--day-sheet); border-color: var(--journal-rule); }
+#app .month-title { background: var(--day-surface); color: var(--journal-ink); font-size: 1rem; }
 #app .day, .period-picker-day { color: var(--journal-ink); border-color: var(--journal-rule); font-size: .875rem; }
 #app .day { aspect-ratio: auto; min-height: 44px; }
 #app .day.is-outside, .period-picker-day.is-outside { color: #66635e; }
@@ -111,7 +113,7 @@ input, select, textarea { font-size:16px; }
 #app .day[aria-current="date"] { box-shadow: inset 0 0 0 1px var(--journal-ink); }
 #app .day[aria-pressed="true"], .period-picker-day:is(.is-range-start,.is-range-end) { background: var(--journal-ink); color: white; }
 .period-picker-day.is-selected-range:not(.is-range-start,.is-range-end) { background: var(--cycle-fertile); }
-.entry-dialog { color: var(--journal-ink); background: #fffdf9; }
+.entry-dialog { color: var(--journal-ink); background: var(--day-sheet); }
 .entry-dialog::backdrop { background: #1f3a4660; backdrop-filter: none; }
 .period-picker-hint, .period-picker-selection { color: var(--journal-muted); }
 #app :focus-visible, .entry-dialog :focus-visible { outline-color: var(--journal-action); outline-offset: 1px; z-index: 1; }
@@ -128,9 +130,9 @@ input, select, textarea { font-size:16px; }
 }
 
 /* ---- 受孕時機流程：今日建議、今日紀錄、窗口規劃、體溫圖 ---- */
-:root { --tone-peak: #a83d32; --tone-high: #b26a1d; --tone-wait: #52636a; --cycle-peak: #F7D2B4; }
+:root { --tone-peak: var(--day-accent); --tone-high: #b26a1d; --tone-wait: var(--day-muted); --cycle-peak: #F7D2B4; }
 #app .intro { padding-block: 24px 10px; }
-#app .advice-card { margin-top: 8px; padding: 22px; border: 1px solid var(--journal-rule); border-left: 5px solid var(--tone-wait); border-radius: 16px; background: #fffdf9; }
+#app .advice-card { margin-top: 8px; padding: 22px; border: 1px solid var(--journal-rule); border-left: 5px solid var(--tone-wait); border-radius: 16px; background: var(--day-sheet); }
 #app .advice-card.tone-peak { border-left-color: var(--tone-peak); background: #fdf1ec; }
 #app .advice-card.tone-high { border-left-color: var(--tone-high); background: #fcf5ea; }
 #app .advice-card.tone-late { border-left-color: var(--journal-action); }
@@ -156,7 +158,7 @@ input, select, textarea { font-size:16px; }
 #app .plan-source, #app .plan-tip { margin: 6px 0 0; color: var(--journal-muted); font-size: .875rem; line-height: 1.7; }
 #app .window-list { display: grid; gap: 6px; margin: 12px 0 0; padding: 0; list-style: none; }
 #app .window-day { display: grid; grid-template-columns: minmax(7.5em, auto) 4.5em 1fr; gap: 10px; align-items: center; width: 100%; min-height: 48px; padding: 8px 12px; border: 1px solid var(--journal-rule); border-radius: 10px; background: transparent; color: var(--journal-ink); text-align: left; }
-#app .window-day:hover { background: #f1ece3; }
+#app .window-day:hover { background: var(--day-surface); }
 #app .window-day.level-peak { background: var(--cycle-peak); border-color: #e9b98f; }
 #app .window-day.level-high { background: var(--cycle-fertile); }
 #app .window-day.level-after { opacity: .75; }
@@ -188,7 +190,7 @@ input, select, textarea { font-size:16px; }
 .chart-window { fill: #FBEDDF; }
 .chart-line { fill: none; stroke: var(--journal-ink); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
 .chart-dot { fill: var(--journal-ink); }
-.chart-dot.is-disturbed { fill: #fffdf9; stroke: var(--journal-muted); stroke-width: 1.5; stroke-dasharray: 2 2; }
+.chart-dot.is-disturbed { fill: var(--day-sheet); stroke: var(--journal-muted); stroke-width: 1.5; stroke-dasharray: 2 2; }
 .chart-cover { stroke: var(--journal-action); stroke-width: 1.5; stroke-dasharray: 5 4; }
 .chart-cover-label, .chart-ovulation-label { fill: var(--journal-action); }
 .chart-ovulation { stroke: var(--cycle-ovulation); stroke-width: 2; }
@@ -197,7 +199,7 @@ input, select, textarea { font-size:16px; }
 #app .chart-summary { margin: 8px 0 0; color: var(--journal-muted); font-size: .8125rem; line-height: 1.8; }
 #app .chart-key { display: flex; flex-wrap: wrap; gap: 2px 12px; margin-top: 2px; }
 .key-dot { display: inline-block; width: 9px; height: 9px; margin-right: 3px; border-radius: 50%; background: var(--journal-ink); }
-.key-dot.is-disturbed { background: #fffdf9; border: 1.5px dashed var(--journal-muted); box-sizing: border-box; }
+.key-dot.is-disturbed { background: var(--day-sheet); border: 1.5px dashed var(--journal-muted); box-sizing: border-box; }
 .key-window { display: inline-block; width: 12px; height: 9px; margin-right: 3px; border-radius: 2px; background: #FBEDDF; border: 1px solid #ecd2b8; box-sizing: border-box; }
 .key-heart { color: var(--journal-action); margin-right: 2px; }
 .key-lh { color: #c26a1c; margin-right: 2px; }

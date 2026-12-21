@@ -42,14 +42,14 @@
 
 ## 顏色與狀態
 
-保留暖白／墨綠的首頁風格與各專案既有外框造型。欄位邊界與下拉操作顏色使用共用變數：
+全站依照 [亮暗色規則](DESIGN.md#colors) 使用「翻頁之後」的暖色系。欄位與選單沿用共用色票。
 
 | 變數 | 亮版 | 暗版 |
 | --- | --- | --- |
-| `--control-border` | `#768878` | `#8a9e8d` |
-| `--control-focus` | `#385d45` | `#c3dfb6` |
-| `--control-option-bg` | `#fffdf5` | `#1e3023` |
-| `--control-option-ink` | `#233e30` | `#f0f5e9` |
+| `--control-border` | `--day-control` | `--night-control` |
+| `--control-focus` | `--day-accent` | `--night-ink` |
+| `--control-option-bg` | `--day-sheet` | `--night-surface` |
+| `--control-option-ink` | `--day-ink` | `--night-ink` |
 
 欄位與提示文字需在兩種主題保持清楚對比；鍵盤焦點要可見。不得以亮色背景搭配近白文字。禁用、錯誤與唯讀狀態不改變字級或尺寸。
 

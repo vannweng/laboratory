@@ -4,30 +4,30 @@
 <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<meta name="theme-color" content="#ECEAE5" data-light="#ECEAE5" data-dark="#1c1a17" />
+<meta name="theme-color" content="#eceae5" data-light="#eceae5" data-dark="#1c1a17" />
 <meta name="description" content="翻頁之後：從 Notion 同步的立體書架，收著讀過、正在讀與想讀的書、電影和影劇。" />
 <title>翻頁之後｜生活實驗室</title>
 <script src="../assets/theme.js"></script>
-<link rel="stylesheet" href="../assets/journal.css" />
+<link rel="stylesheet" href="../assets/journal.css?v=warm-2" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&family=Cormorant+Garamond:ital,wght@0,500;1,400;1,500&family=DM+Mono:wght@400;500&family=Noto+Serif+TC:wght@400;600;700&display=swap">
 <style>
 /* Layout: 一個分類一層書架，每層左右滑動；點書脊 → 書被抽出 → 底部滑出介紹卡 */
 :root {
-  --paper: #ECEAE5;
-  --paper-2: #E2DFD8;
-  --ink: #22201D;
-  --muted: #7B776E;
-  --line: #CBC6BC;
+  --paper: var(--day-paper);
+  --paper-2: var(--day-surface);
+  --ink: var(--day-ink);
+  --muted: var(--day-muted);
+  --line: var(--day-rule);
   --plank: #D8D1C4;
   --plank-edge: #B7AD9C;
-  --accent: #8B2F2A;
-  --sheet: #F7F6F2;
+  --accent: var(--day-accent);
+  --sheet: var(--day-sheet);
   --shadow: rgba(48, 36, 22, .22);
   --scrim: rgba(30, 26, 20, .38);
-  --rule: #CBC6BC;          /* 實驗室共用頁首的分隔線 */
-  --strong-rule: #A39D91;
+  --rule: var(--day-rule);          /* 實驗室共用頁首的分隔線 */
+  --strong-rule: var(--day-divider);
   --f-display: "Cormorant Garamond", "Noto Serif TC", Georgia, serif;
   --f-serif: "Noto Serif TC", "Songti TC", "PMingLiU", serif;
   --f-mono: "DM Mono", ui-monospace, "SF Mono", Menlo, monospace;
@@ -407,7 +407,7 @@ main { max-width: 1100px; margin: 0 auto; padding-block: 24px 40px; display: fle
 }
 .seal {
   position: absolute; z-index: 4; top: -6px; left: 50%; transform: translateX(-50%) rotate(-4deg);
-  background: #F5F1E6; color: #8B2F2A; font-family: var(--f-serif); font-weight: 700; font-size: 8px; line-height: 1.2;
+  background: #F5F1E6; color: var(--day-accent); font-family: var(--f-serif); font-weight: 700; font-size: 8px; line-height: 1.2;
   padding: 1px 3px; border-radius: 2px; letter-spacing: .1em; white-space: nowrap;
   box-shadow: 0 1px 2px rgba(0,0,0,.25);
 }
@@ -531,8 +531,8 @@ main { max-width: 1100px; margin: 0 auto; padding-block: 24px 40px; display: fle
   *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; }
 }
 </style>
-  <link rel="stylesheet" href="../assets/palette.css">
-  <link rel="stylesheet" href="../assets/site-header.css">
+  <link rel="stylesheet" href="../assets/palette.css?v=warm-2">
+  <link rel="stylesheet" href="../assets/site-header.css?v=warm-2">
 </head>
 <body>
 <a class="skip-link" href="#shelves">跳到書架</a>

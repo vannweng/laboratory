@@ -2,14 +2,14 @@
 name: 生活實驗室
 description: 個人生活練習作品的簡約目錄
 colors:
-  paper: "#f1f3ef"
-  ink: "#253f34"
-  muted: "#465c4c"
-  rule: "#bfc5b8"
-  strong-rule: "#6e8172"
-  accent: "#a54b30"
-  field: "#fbf8ee"
-  badge: "#e8e5dc"
+  paper: "#eceae5"
+  ink: "#22201d"
+  muted: "#625e56"
+  rule: "#cbc6bc"
+  strong-rule: "#a39d91"
+  accent: "#8b2f2a"
+  field: "#f7f6f2"
+  badge: "#e2dfd8"
 typography:
   display:
     fontFamily: "Noto Serif TC, Songti TC, PMingLiU, serif"
@@ -31,13 +31,17 @@ spacing:
 
 **Creative North Star: "The Quiet Index"**
 
-首頁像一本持續更新的生活索引：溫暖紙面、深綠文字與細緻分隔線，讓每個作品以一列清楚的資料被閱讀。介面以排版和間距建立層次，沒有照片或裝飾性插畫。
+首頁像一本持續更新的生活索引：溫暖紙面、暖黑文字與細緻分隔線，讓每個作品以一列清楚的資料被閱讀。介面以排版和間距建立層次，沒有照片或裝飾性插畫。
 
 ## Colors
 
-亮色模式使用紙色背景與墨綠文字，陶土橘用於互動焦點與細小提示。
+全站沿用「翻頁之後」的配色。新作品與專案筆記在 `site-header.css` 前載入 `assets/palette.css`，以共用變數設定頁面與元件。
 
-深色模式以「翻頁之後」為準。首頁、作品和筆記都在 site-header.css 前載入 assets/palette.css。背景用 --night-paper，卡片與輸入區用 --night-surface 或 --night-sheet，正文與次要文字用 --night-ink、--night-muted。一般分隔線用 --night-rule，頁首用 --night-divider，表單邊界用 --night-control。選取狀態可用米白底配暖黑字。保留圖表、警示和日曆的狀態色。瀏覽器 data-dark 與背景同步。
+亮色模式用 `--day-paper` 作紙底，`--day-sheet` 作卡片與輸入區，`--day-surface` 作次要底色。正文用 `--day-ink`，導覽、說明和小字用較深的 `--day-muted`。分隔線、頁首線、表單邊界分別用 `--day-rule`、`--day-divider`、`--day-control`。酒紅色 `--day-accent` 用於焦點與提示。選取狀態可用暖黑底配紙白字。瀏覽器 `data-light` 與紙底同步。
+
+發布時更新有修改的 CSS 網址版本，並同步 PWA 的預快取清單、快取版本與下載包。以一般網址重整首頁，切換兩種模式核對實際背景與文字色。
+
+深色模式背景用 --night-paper，卡片與輸入區用 --night-surface 或 --night-sheet，正文與次要文字用 --night-ink、--night-muted。一般分隔線用 --night-rule，頁首用 --night-divider，表單邊界用 --night-control。選取狀態可用米白底配暖黑字。保留圖表、警示和日曆的狀態色。瀏覽器 data-dark 與背景同步。
 
 ## Typography
 

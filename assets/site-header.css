@@ -2,11 +2,11 @@
 
 .lab-header {
   --lab-gutter: 48px;
-  --lab-ink: var(--ink, #253f34);
-  --lab-paper: #f1f3ef;
-  --lab-muted: var(--muted, #465c4c);
-  --lab-rule: var(--strong-rule, #6e8172);
-  --lab-accent: var(--accent, #a54b30);
+  --lab-ink: var(--day-ink);
+  --lab-paper: var(--day-paper);
+  --lab-muted: var(--day-muted);
+  --lab-rule: var(--day-divider);
+  --lab-accent: var(--day-accent);
   width: min(920px, calc(100% - 2 * var(--lab-gutter)));
   margin-inline: auto;
   color: var(--lab-ink);

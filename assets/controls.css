@@ -13,10 +13,10 @@ small { font-size: max(10px, .875em); }
   --field-label-gap: 6px;
   --field-row-gap: 12px;
   --field-textarea-height: 92px;
-  --control-border: #768878;
-  --control-focus: #385d45;
-  --control-option-bg: #fffdf5;
-  --control-option-ink: #233e30;
+  --control-border: var(--day-control);
+  --control-focus: var(--day-accent);
+  --control-option-bg: var(--day-sheet);
+  --control-option-ink: var(--day-ink);
 }
 :root[data-theme="dark"] {
   --control-border: var(--night-control);
@@ -29,7 +29,7 @@ small { font-size: max(10px, .875em); }
   -webkit-appearance: none;
   padding-inline: 12px 44px;
   border-color: var(--control-border);
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='m1 1.5 6 6 6-6' fill='none' stroke='%23334f3b' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='m1 1.5 6 6 6-6' fill='none' stroke='%2322201d' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
   background-repeat: no-repeat;
   background-position: right 15px center;
   background-size: 14px 9px;

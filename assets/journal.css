@@ -2,17 +2,17 @@
 
 :root {
   color-scheme: light;
-  --paper: #f1f3ef;
-  --ink: #253f34;
-  --muted: #465c4c;
-  --rule: #bfc5b8;
-  --strong-rule: #6e8172;
-  --accent: #a54b30;
-  --hover: #ecebe1;
-  --badge: #e8e5dc;
-  --available: #f2d3c0;
-  --available-ink: #88472f;
-  --art-page: #fbf8ee;
+  --paper: var(--day-paper);
+  --ink: var(--day-ink);
+  --muted: var(--day-muted);
+  --rule: var(--day-rule);
+  --strong-rule: var(--day-divider);
+  --accent: var(--day-accent);
+  --hover: var(--day-surface);
+  --badge: var(--day-surface);
+  --available: var(--day-surface);
+  --available-ink: var(--day-accent);
+  --art-page: var(--day-sheet);
   --art-shadow: #d7ddc9;
   --art-slip: #edcbb5;
   --art-sun: #afb58c;

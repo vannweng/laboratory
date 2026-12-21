@@ -1,5 +1,15 @@
-/* Shared dark palette from 翻頁之後. Keep form boundaries stronger than dividers. */
+/* Shared palette from 翻頁之後. Keep form boundaries stronger than dividers. */
 :root {
+  --day-paper: #eceae5;
+  --day-surface: #e2dfd8;
+  --day-sheet: #f7f6f2;
+  --day-ink: #22201d;
+  --day-muted: #625e56;
+  --day-rule: #cbc6bc;
+  --day-divider: #a39d91;
+  --day-control: #7b776e;
+  --day-accent: #8b2f2a;
+
   --night-paper: #1c1a17;
   --night-surface: #25221e;
   --night-sheet: #27241f;

@@ -1,17 +1,17 @@
 :root {
   color-scheme: light;
-  --ground: #f7f8f5;
-  --surface: #fff;
-  --ink: #1c231f;
-  --muted: #56635b;
-  --border: #dce3dc;
-  --control: #bac8be;
-  --accent: #255e48;
-  --tint: #edf5ee;
-  --track: #d8e9dc;
-  --primary: #255e48;
-  --primary-hover: #194d39;
-  --primary-text: #fff;
+  --ground: var(--day-paper);
+  --surface: var(--day-sheet);
+  --ink: var(--day-ink);
+  --muted: var(--day-muted);
+  --border: var(--day-rule);
+  --control: var(--day-control);
+  --accent: var(--day-accent);
+  --tint: var(--day-surface);
+  --track: var(--day-divider);
+  --primary: var(--day-ink);
+  --primary-hover: var(--day-accent);
+  --primary-text: var(--day-sheet);
   --error: #a52129;
   font-family: "DM Sans", -apple-system, BlinkMacSystemFont, "Noto Sans TC", "PingFang TC", sans-serif;
   color: var(--ink);
@@ -210,7 +210,7 @@ dialog::backdrop { background: rgb(15 26 19 / .52); }
 #library { width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; border: 0; border-radius: 0; padding: 28px max(20px, calc((100% - 850px) / 2)); }
 #library .section-title { margin-bottom: 22px; }
 .saved-row button { display: flex; gap: 16px; align-items: center; padding: 10px; }
-.saved-row img { width: 150px; aspect-ratio: 16 / 9; object-fit: cover; background: #e4eae5; border-radius: 4px; }
+.saved-row img { width: 150px; aspect-ratio: 16 / 9; object-fit: cover; background: var(--day-surface); border-radius: 4px; }
 .saved-details { display: grid; gap: 4px; }
 .saved-count { color: var(--accent); font-size: 1.4rem; font-weight: 700; }
 @media (max-width: 480px) { .saved-row img { width: 112px; } }
