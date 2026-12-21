@@ -455,7 +455,7 @@ function saveClip() {
     feedback("無法儲存片段。請確認瀏覽器允許此網站儲存資料。");
     return;
   }
-  feedback("已儲存到「我的片段」。");
+  feedback("已加入練習片段。");
 }
 
 function openLibrary() {
@@ -465,11 +465,23 @@ function openLibrary() {
     row.className = "saved-row";
     const button = document.createElement("button");
     button.type = "button";
-    button.textContent = item.title || "YouTube 影片 " + item.video;
+    const thumbnail = document.createElement("img");
+    thumbnail.src = "https://i.ytimg.com/vi/" + item.video + "/mqdefault.jpg";
+    thumbnail.alt = "";
+    thumbnail.loading = "lazy";
+    const details = document.createElement("span");
+    details.className = "saved-details";
+    const title = document.createElement("strong");
+    title.textContent = item.title || "YouTube 影片";
+    details.append(title);
     const meta = document.createElement("span");
     meta.className = "muted clock";
-    meta.textContent = rangeText(item.start, item.end) + " · " + item.markers.length + " 句";
-    button.append(meta);
+    meta.textContent = rangeText(item.start, item.end);
+    const count = document.createElement("span");
+    count.className = "saved-count";
+    count.textContent = item.markers.length + " 句";
+    details.append(meta, count);
+    button.append(thumbnail, details);
     button.addEventListener("click", () => {
       $("library").close();
       openClip(item);

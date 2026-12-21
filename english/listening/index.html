@@ -18,7 +18,7 @@
       <span class="brand"><img src="./icon-192.png" width="32" height="32" alt="">逐句</span>
       <div class="header-actions">
         <button type="button" id="install" hidden>安裝</button>
-        <button type="button" id="open-library">我的片段</button>
+        <button type="button" id="open-library">練習片段</button>
       </div>
     </div>
   </header>
@@ -56,7 +56,7 @@
                 <button type="button" data-rate="0.5" aria-pressed="false" disabled>0.5×</button>
               </div>
             </fieldset>
-            <button type="button" class="primary" id="mark" disabled><span aria-hidden="true">＋</span> 標記句尾</button>
+
           </div>
           <p id="feedback" role="status" class="feedback" hidden></p>
         </section>
@@ -98,9 +98,10 @@
               </div>
             </div>
           </div>
+          <button type="button" class="primary mark-button" id="mark" disabled><span aria-hidden="true">＋</span> 標記句尾</button>
           <div class="clip-actions">
             <button type="button" id="play-clip" disabled><span aria-hidden="true">▶</span> 播放片段</button>
-            <button type="button" id="save">儲存片段</button>
+
           </div>
         </section>
       </div>
@@ -118,14 +119,15 @@
           <button type="button" id="replay">重播這句</button>
           <button type="button" id="next">下一句 <span aria-hidden="true">→</span></button>
         </div>
+        <button type="button" class="primary save-button" id="save">加入練習片段</button>
       </aside>
     </div>
   </main>
 
   <dialog id="library" aria-labelledby="library-heading">
     <div class="section-title">
-      <h2 id="library-heading">我的片段</h2>
-      <form method="dialog"><button type="submit" aria-label="關閉我的片段">關閉</button></form>
+      <h2 id="library-heading">練習片段</h2>
+      <form method="dialog"><button type="submit" aria-label="返回練習">關閉</button></form>
     </div>
     <p class="muted" id="library-empty">儲存的片段會顯示在這裡。</p>
     <ul id="saved-clips"></ul>
