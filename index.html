@@ -8,7 +8,8 @@
   <meta name="description" content="生活實驗室，收錄購屋、投資、閱讀、退休與靈感追蹤等練習作品。把好奇，變成生活裡的小作品。" />
   <title>生活實驗室｜把好奇變成生活裡的小作品</title>
   <script src="assets/theme.js"></script>
-  <link rel="stylesheet" href="assets/journal.css?v=home-3" />
+  <script src="assets/work-bookmarks.js" defer></script>
+  <link rel="stylesheet" href="assets/journal.css?v=bookmarks-1" />
   <link rel="stylesheet" href="assets/controls.css?v=warm-2" />
   <link rel="stylesheet" href="assets/palette.css?v=warm-2">
   <link rel="stylesheet" href="assets/site-header.css?v=work-type-1">
@@ -39,6 +40,7 @@
       </div>
     </section>
     <section id="works" class="works" aria-label="作品">
+      <p id="bookmark-status" class="sr-only" role="status"></p>
       <div class="works-grid">
         <article class="work-card home-card">
           <a class="project-entry-link" href="home-buying/" aria-labelledby="home-title" aria-describedby="home-description home-status">
@@ -46,7 +48,10 @@
           <p id="home-description" class="work-description">開價比較・建案觀察・看屋筆記</p>
           <span class="card-link"><span>進入作品</span><svg aria-hidden="true"><use href="assets/iconoven.svg#arrow-right" /></svg></span>
           </a>
-          <a class="project-notes-link" href="home-buying/notes.html" aria-label="編輯購屋紅綠燈的專案筆記" title="編輯購屋紅綠燈的專案筆記"><svg aria-hidden="true"><use href="assets/iconoven.svg#note" /></svg></a>
+          <div class="project-actions">
+            <button class="project-bookmark" type="button" hidden aria-label="購屋紅綠燈書籤" aria-pressed="false" title="加入書籤"><svg aria-hidden="true" focusable="false"><use href="assets/iconoven.svg?v=bookmarks-1#bookmark" /></svg></button>
+            <a class="project-notes-link" href="home-buying/notes.html" aria-label="編輯購屋紅綠燈的專案筆記" title="編輯購屋紅綠燈的專案筆記"><svg aria-hidden="true"><use href="assets/iconoven.svg#note" /></svg></a>
+          </div>
         </article>
         <article class="work-card investment-card">
           <a class="project-entry-link" href="investment/" aria-labelledby="investment-title" aria-describedby="investment-description investment-status">
@@ -54,7 +59,10 @@
           <p id="investment-description" class="work-description">配置再平衡、未來模擬與期權策略工具。</p>
           <span class="card-link"><span>開啟投資工具包</span><svg aria-hidden="true"><use href="assets/iconoven.svg#arrow-right" /></svg></span>
           </a>
-          <a class="project-notes-link" href="investment/notes.html" aria-label="編輯投資發大財的專案筆記" title="編輯投資發大財的專案筆記"><svg aria-hidden="true"><use href="assets/iconoven.svg#note" /></svg></a>
+          <div class="project-actions">
+            <button class="project-bookmark" type="button" hidden aria-label="投資發大財書籤" aria-pressed="false" title="加入書籤"><svg aria-hidden="true" focusable="false"><use href="assets/iconoven.svg?v=bookmarks-1#bookmark" /></svg></button>
+            <a class="project-notes-link" href="investment/notes.html" aria-label="編輯投資發大財的專案筆記" title="編輯投資發大財的專案筆記"><svg aria-hidden="true"><use href="assets/iconoven.svg#note" /></svg></a>
+          </div>
         </article>
         <article class="work-card english-card">
           <a class="project-entry-link" href="english/" aria-labelledby="english-title" aria-describedby="english-description english-status">
@@ -62,7 +70,10 @@
           <p id="english-description" class="work-description">YouTube 影片選段、逐句聆聽與跟讀。</p>
           <span class="card-link"><span>開始練習</span><svg aria-hidden="true"><use href="assets/iconoven.svg#arrow-right" /></svg></span>
           </a>
-          <a class="project-notes-link" href="english/notes.html" aria-label="編輯一天一英文的專案筆記" title="編輯一天一英文的專案筆記"><svg aria-hidden="true"><use href="assets/iconoven.svg#note" /></svg></a>
+          <div class="project-actions">
+            <button class="project-bookmark" type="button" hidden aria-label="一天一英文書籤" aria-pressed="false" title="加入書籤"><svg aria-hidden="true" focusable="false"><use href="assets/iconoven.svg?v=bookmarks-1#bookmark" /></svg></button>
+            <a class="project-notes-link" href="english/notes.html" aria-label="編輯一天一英文的專案筆記" title="編輯一天一英文的專案筆記"><svg aria-hidden="true"><use href="assets/iconoven.svg#note" /></svg></a>
+          </div>
         </article>
         <article class="work-card reading-card">
           <a class="project-entry-link" href="reading/" aria-labelledby="reading-title" aria-describedby="reading-description reading-status">
@@ -70,7 +81,10 @@
           <p id="reading-description" class="work-description">書、電影與影劇的立體書架，讀後感受與心得從 Notion 自動同步。</p>
           <span class="card-link"><span>走進書房</span><svg aria-hidden="true"><use href="assets/iconoven.svg#arrow-right" /></svg></span>
           </a>
-          <a class="project-notes-link" href="reading/notes.html" aria-label="編輯翻頁之後的專案筆記" title="編輯翻頁之後的專案筆記"><svg aria-hidden="true"><use href="assets/iconoven.svg#note" /></svg></a>
+          <div class="project-actions">
+            <button class="project-bookmark" type="button" hidden aria-label="翻頁之後書籤" aria-pressed="false" title="加入書籤"><svg aria-hidden="true" focusable="false"><use href="assets/iconoven.svg?v=bookmarks-1#bookmark" /></svg></button>
+            <a class="project-notes-link" href="reading/notes.html" aria-label="編輯翻頁之後的專案筆記" title="編輯翻頁之後的專案筆記"><svg aria-hidden="true"><use href="assets/iconoven.svg#note" /></svg></a>
+          </div>
         </article>
         <article class="work-card fire-card">
           <a class="project-entry-link" href="fire/" aria-labelledby="fire-title" aria-describedby="fire-description fire-status">
@@ -78,7 +92,10 @@
           <p id="fire-description" class="work-description">算出需要多少錢、幾歲可以開始微退休。</p>
           <span class="card-link"><span>開始微退休試算</span><svg aria-hidden="true"><use href="assets/iconoven.svg#arrow-right" /></svg></span>
           </a>
-          <a class="project-notes-link" href="fire/notes.html" aria-label="編輯自由生活計畫的專案筆記" title="編輯自由生活計畫的專案筆記"><svg aria-hidden="true"><use href="assets/iconoven.svg#note" /></svg></a>
+          <div class="project-actions">
+            <button class="project-bookmark" type="button" hidden aria-label="自由生活計畫書籤" aria-pressed="false" title="加入書籤"><svg aria-hidden="true" focusable="false"><use href="assets/iconoven.svg?v=bookmarks-1#bookmark" /></svg></button>
+            <a class="project-notes-link" href="fire/notes.html" aria-label="編輯自由生活計畫的專案筆記" title="編輯自由生活計畫的專案筆記"><svg aria-hidden="true"><use href="assets/iconoven.svg#note" /></svg></a>
+          </div>
         </article>
         <article class="work-card rebalance-card">
           <a class="project-entry-link" href="rebalance/" aria-labelledby="rebalance-title" aria-describedby="rebalance-description rebalance-status">
@@ -86,7 +103,10 @@
           <p id="rebalance-description" class="work-description">台美資產配置、正2停利與分批加碼規劃。</p>
           <span class="card-link"><span>開啟投資調節工具</span><svg aria-hidden="true"><use href="assets/iconoven.svg#arrow-right" /></svg></span>
           </a>
-          <a class="project-notes-link" href="rebalance/notes.html" aria-label="編輯投資調節室的專案筆記" title="編輯投資調節室的專案筆記"><svg aria-hidden="true"><use href="assets/iconoven.svg#note" /></svg></a>
+          <div class="project-actions">
+            <button class="project-bookmark" type="button" hidden aria-label="投資調節室書籤" aria-pressed="false" title="加入書籤"><svg aria-hidden="true" focusable="false"><use href="assets/iconoven.svg?v=bookmarks-1#bookmark" /></svg></button>
+            <a class="project-notes-link" href="rebalance/notes.html" aria-label="編輯投資調節室的專案筆記" title="編輯投資調節室的專案筆記"><svg aria-hidden="true"><use href="assets/iconoven.svg#note" /></svg></a>
+          </div>
         </article>
         <article class="work-card inspiration-card">
           <a class="project-entry-link" href="inspiration/" aria-labelledby="inspiration-title" aria-describedby="inspiration-description inspiration-status">
@@ -94,7 +114,10 @@
           <p id="inspiration-description" class="work-description">穿搭與 AI 知識型 KOL 的 Instagram 更新整理。</p>
           <span class="card-link"><span>查看追蹤清單</span><svg aria-hidden="true"><use href="assets/iconoven.svg#arrow-right" /></svg></span>
           </a>
-          <a class="project-notes-link" href="inspiration/notes.html" aria-label="編輯靈感追蹤站的專案筆記" title="編輯靈感追蹤站的專案筆記"><svg aria-hidden="true"><use href="assets/iconoven.svg#note" /></svg></a>
+          <div class="project-actions">
+            <button class="project-bookmark" type="button" hidden aria-label="靈感追蹤站書籤" aria-pressed="false" title="加入書籤"><svg aria-hidden="true" focusable="false"><use href="assets/iconoven.svg?v=bookmarks-1#bookmark" /></svg></button>
+            <a class="project-notes-link" href="inspiration/notes.html" aria-label="編輯靈感追蹤站的專案筆記" title="編輯靈感追蹤站的專案筆記"><svg aria-hidden="true"><use href="assets/iconoven.svg#note" /></svg></a>
+          </div>
         </article>
         <article class="work-card fertility-card">
           <a class="project-entry-link" href="fertility/" aria-labelledby="fertility-title" aria-describedby="fertility-description fertility-status">
@@ -102,7 +125,10 @@
           <p id="fertility-description" class="work-description">月經週期、基礎體溫與排卵試紙的私密紀錄。</p>
           <span class="card-link"><span>開啟週期月曆</span><svg aria-hidden="true"><use href="assets/iconoven.svg#arrow-right" /></svg></span>
           </a>
-          <a class="project-notes-link" href="fertility/notes.html" aria-label="編輯好運小日子的專案筆記" title="編輯好運小日子的專案筆記"><svg aria-hidden="true"><use href="assets/iconoven.svg#note" /></svg></a>
+          <div class="project-actions">
+            <button class="project-bookmark" type="button" hidden aria-label="好運小日子書籤" aria-pressed="false" title="加入書籤"><svg aria-hidden="true" focusable="false"><use href="assets/iconoven.svg?v=bookmarks-1#bookmark" /></svg></button>
+            <a class="project-notes-link" href="fertility/notes.html" aria-label="編輯好運小日子的專案筆記" title="編輯好運小日子的專案筆記"><svg aria-hidden="true"><use href="assets/iconoven.svg#note" /></svg></a>
+          </div>
         </article>
       </div>
     </section>

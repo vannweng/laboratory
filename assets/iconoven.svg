@@ -29,4 +29,7 @@
       <circle cx="12" cy="9.5" r="2.25"/>
     </g>
   </symbol>
+  <symbol id="bookmark" viewBox="0 0 24 24">
+    <path d="M6.75 4.25h10.5a1 1 0 0 1 1 1v15l-6.25-4-6.25 4v-15a1 1 0 0 1 1-1z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
 </svg>

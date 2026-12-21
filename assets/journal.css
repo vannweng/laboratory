@@ -70,10 +70,7 @@ svg { width: 22px; height: 22px; display: block; }
 .work-card:nth-child(even) { border-left: 1px solid var(--rule); }
 .project-entry-link { display: block; min-width: 0; padding: 14px 58px 14px 0; }
 .work-card:nth-child(even) .project-entry-link { padding-left: 24px; padding-right: 46px; }
-.project-notes-link { position: absolute; top: 33px; right: 18px; display: grid; place-items: center; width: 44px; height: 44px; color: var(--muted); border: 1px solid transparent; border-radius: 3px; }
 .work-card:nth-child(even) .project-notes-link { right: 0; }
-.project-notes-link svg { width: 20px; height: 20px; }
-.project-notes-link:hover { color: var(--accent); border-color: var(--rule); background: var(--paper); }
 .work-card:nth-child(n+3) { border-top: 1px solid var(--rule); }
 .work-card:hover { background: var(--hover); }
 .project-entry-link:focus-visible { outline-offset: -3px; }
@@ -173,7 +170,6 @@ svg { width: 22px; height: 22px; display: block; }
   .works-grid { grid-template-columns: 1fr; }
   .work-card, .work-card:nth-child(even) { border-left: 0; }
   .project-entry-link, .work-card:nth-child(even) .project-entry-link { padding: 12px 43px 12px 0; }
-  .project-notes-link { top: 28px; right: 0; }
   .work-card:nth-child(n+2) { border-top: 1px solid var(--rule); }
   .work-title-row { gap: 10px 16px; }
   .work-title-row h2 { font-size: 22px; }
@@ -214,7 +210,6 @@ svg { width: 22px; height: 22px; display: block; }
 .work-card:nth-child(even) { border-left: 0; }
 .work-card + .work-card { border-top: 1px solid var(--rule); }
 .project-entry-link, .work-card:nth-child(even) .project-entry-link { padding: 25px 102px 24px 0; }
-.project-notes-link, .work-card:nth-child(even) .project-notes-link { top: 50%; right: 12px; transform: translateY(-50%); }
 .work-title-row { gap: 8px 12px; }
 .project-icon-frame { display: grid; place-items: center; width: 32px; height: 32px; flex: 0 0 32px; color: var(--accent); background: var(--badge); border: 1px solid var(--rule); border-radius: 3px; }
 .project-icon { width: 19px; height: 19px; }
@@ -233,8 +228,45 @@ svg { width: 22px; height: 22px; display: block; }
   .hero h1 { font-size: clamp(30px, 9vw, 38px); }
   .hero-description { margin-top: 14px; font-size: 13px; }
   .project-entry-link, .work-card:nth-child(even) .project-entry-link { padding: 19px 58px 19px 0; }
-  .project-notes-link, .work-card:nth-child(even) .project-notes-link { right: 0; }
   .project-icon-frame { width: 30px; height: 30px; flex-basis: 30px; }
   .project-icon { width: 18px; height: 18px; }
   .work-title-row h2 { font-size: 22px; }
+}
+
+
+.project-actions {
+  position: absolute;
+  inset-inline-end: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: grid;
+  gap: 2px;
+}
+
+.project-actions :is(a, button) {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  color: var(--muted);
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 3px;
+}
+
+.project-actions :is(a, button):hover {
+  color: var(--accent);
+  background: var(--paper);
+  border-color: var(--rule);
+}
+
+.project-actions :focus-visible { outline-offset: 0; }
+.project-actions svg { width: 20px; height: 20px; }
+.project-bookmark svg { fill: none; }
+.project-actions .project-bookmark[aria-pressed="true"] { color: var(--accent); }
+.project-bookmark[aria-pressed="true"] svg { fill: currentColor; }
+
+@media (max-width: 640px) {
+  .project-actions { inset-inline-end: 0; }
 }
