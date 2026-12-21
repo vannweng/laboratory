@@ -3,10 +3,25 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="refresh" content="0; url=./listening/">
+  <meta name="theme-color" content="#eceae5" data-light="#eceae5" data-dark="#1c1a17">
   <title>一天一英文｜生活實驗室</title>
+  <script>
+    const destination = new URL('./listening/', location.href);
+    destination.search = location.search;
+    destination.hash = location.hash;
+    location.replace(destination);
+  </script>
+  <noscript><meta http-equiv="refresh" content="0; url=./listening/"></noscript>
+  <script src="../assets/theme.js"></script>
+  <link rel="stylesheet" href="../assets/palette.css?v=warm-2">
+  <style>
+    :root { background: var(--day-paper, #eceae5); color: var(--day-ink, #22201d); }
+    :root[data-theme="dark"] { background: var(--night-paper, #1c1a17); color: var(--night-ink, #ece6da); }
+    body { margin: 0; padding: 24px; font: 16px/1.5 system-ui, sans-serif; }
+    a { color: inherit; }
+  </style>
 </head>
 <body>
-  <p><a href="./listening/">開啟一天一英文</a></p>
+  <main><a href="./listening/">開啟一天一英文</a></main>
 </body>
 </html>

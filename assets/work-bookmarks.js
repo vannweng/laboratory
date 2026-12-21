@@ -2,12 +2,15 @@
   const list = document.querySelector('#works .works-grid');
   const status = document.querySelector('#bookmark-status');
   const storageKey = 'life-lab-work-bookmarks-v1';
-  const works = [...list.querySelectorAll('.work-card')].map((card) => ({
-    card,
-    key: card.querySelector('.project-entry-link').getAttribute('href'),
-    name: card.querySelector('h2').textContent,
-    button: card.querySelector('.project-bookmark'),
-  }));
+  const works = [...list.querySelectorAll('.work-card')].map((card) => {
+    const link = card.querySelector('.project-entry-link');
+    return {
+      card,
+      key: link.dataset.bookmarkKey ?? link.getAttribute('href'),
+      name: card.querySelector('h2').textContent,
+      button: card.querySelector('.project-bookmark'),
+    };
+  });
   const bookmarks = new Set();
 
   try {
