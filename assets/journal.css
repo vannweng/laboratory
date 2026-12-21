@@ -20,20 +20,20 @@
 }
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --paper: #1c241f;
-  --ink: #f0f3e7;
-  --muted: #c2cebd;
-  --rule: #637663;
-  --strong-rule: #7d927c;
-  --accent: #e5a083;
-  --hover: #242f26;
-  --badge: #344035;
+  --paper: var(--night-paper);
+  --ink: var(--night-ink);
+  --muted: var(--night-muted);
+  --rule: var(--night-rule);
+  --strong-rule: var(--night-divider);
+  --accent: var(--night-accent);
+  --hover: var(--night-surface);
+  --badge: var(--night-surface);
   --available: #564135;
   --available-ink: #f3bd9c;
-  --art-page: #303f32;
-  --art-shadow: #58654a;
+  --art-page: var(--night-sheet);
+  --art-shadow: #574d40;
   --art-slip: #795744;
-  --art-sun: #9da577;
+  --art-sun: #b29971;
 }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 24px; }

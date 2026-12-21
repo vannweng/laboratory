@@ -214,10 +214,10 @@ input, select, textarea { font-size:16px; }
 
 /* Keep the calendar legible when the shared theme switches to dark. */
 :root[data-theme="dark"] {
-  --journal-paper: #1c241f;
-  --journal-ink: #f0f3e7;
-  --journal-muted: #c2cebd;
-  --journal-rule: #637663;
+  --journal-paper: var(--night-paper);
+  --journal-ink: var(--night-ink);
+  --journal-muted: var(--night-muted);
+  --journal-rule: var(--night-rule);
   --journal-action: #ffb6a7;
   --ink: var(--journal-ink);
   --muted: var(--journal-muted);
@@ -227,7 +227,7 @@ input, select, textarea { font-size:16px; }
   --tone-peak: #ffb6a7;
   --tone-high: #f0bf7f;
   --tone-wait: var(--journal-muted);
-  --fertility-field: #2d382e;
+  --fertility-field: var(--night-sheet);
 }
 :root[data-theme="dark"] #app :is(.advice-card, .month, .month-title, .day:hover, .window-day:hover, input, select, .round-button, .today-button),
 :root[data-theme="dark"] :is(.entry-dialog, .period-picker-calendar, .entry-dialog input, .entry-dialog select, .entry-dialog textarea, .close-button, .lock-card, .lock-screen, .unlock-form input) {

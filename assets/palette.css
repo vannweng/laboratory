@@ -1,0 +1,12 @@
+/* Shared dark palette from 翻頁之後. Keep form boundaries stronger than dividers. */
+:root {
+  --night-paper: #1c1a17;
+  --night-surface: #25221e;
+  --night-sheet: #27241f;
+  --night-ink: #ece6da;
+  --night-muted: #9c958a;
+  --night-rule: #3b3731;
+  --night-divider: #5a544b;
+  --night-control: #918779;
+  --night-accent: #d9776a;
+}

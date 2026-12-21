@@ -4,7 +4,7 @@
 <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<meta name="theme-color" content="#ECEAE5" data-light="#ECEAE5" data-dark="#1C1A17" />
+<meta name="theme-color" content="#ECEAE5" data-light="#ECEAE5" data-dark="#1c1a17" />
 <meta name="description" content="翻頁之後：從 Notion 同步的立體書架，收著讀過、正在讀與想讀的書、電影和影劇。" />
 <title>翻頁之後｜生活實驗室</title>
 <script src="../assets/theme.js"></script>
@@ -36,16 +36,16 @@
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --paper: #1C1A17; --paper-2: #25221E; --ink: #ECE6DA; --muted: #9C958A; --line: #3B3731;
-    --plank: #4A4036; --plank-edge: #2C251E; --accent: #D9776A; --sheet: #27241F;
+    --paper: var(--night-paper); --paper-2: var(--night-surface); --ink: var(--night-ink); --muted: var(--night-muted); --line: var(--night-rule);
+    --plank: #4A4036; --plank-edge: #2C251E; --accent: var(--night-accent); --sheet: var(--night-sheet);
     --shadow: rgba(0, 0, 0, .55); --scrim: rgba(0, 0, 0, .55); color-scheme: dark;
-    --rule: #3B3731; --strong-rule: #5A544B;
+    --rule: var(--night-rule); --strong-rule: var(--night-divider);
   }
 }
 :root[data-theme="dark"] {
-  --rule: #3B3731; --strong-rule: #5A544B;
-  --paper: #1C1A17; --paper-2: #25221E; --ink: #ECE6DA; --muted: #9C958A; --line: #3B3731;
-  --plank: #4A4036; --plank-edge: #2C251E; --accent: #D9776A; --sheet: #27241F;
+  --rule: var(--night-rule); --strong-rule: var(--night-divider);
+  --paper: var(--night-paper); --paper-2: var(--night-surface); --ink: var(--night-ink); --muted: var(--night-muted); --line: var(--night-rule);
+  --plank: #4A4036; --plank-edge: #2C251E; --accent: var(--night-accent); --sheet: var(--night-sheet);
   --shadow: rgba(0, 0, 0, .55); --scrim: rgba(0, 0, 0, .55); color-scheme: dark;
 }
 
@@ -531,6 +531,7 @@ main { max-width: 1100px; margin: 0 auto; padding-block: 24px 40px; display: fle
   *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; }
 }
 </style>
+  <link rel="stylesheet" href="../assets/palette.css">
   <link rel="stylesheet" href="../assets/site-header.css">
 </head>
 <body>

@@ -22,18 +22,18 @@
 
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --ground: #1c241f;
-  --surface: #27352b;
-  --ink: #f0f3e7;
-  --muted: #c2cebd;
-  --border: #506355;
-  --control: #869b8a;
-  --accent: #a9d8b4;
-  --tint: #34483a;
-  --track: #536d59;
-  --primary: #a9d8b4;
-  --primary-hover: #c4e9cb;
-  --primary-text: #14291b;
+  --ground: var(--night-paper);
+  --surface: var(--night-surface);
+  --ink: var(--night-ink);
+  --muted: var(--night-muted);
+  --border: var(--night-rule);
+  --control: var(--night-control);
+  --accent: var(--night-ink);
+  --tint: var(--night-rule);
+  --track: var(--night-control);
+  --primary: var(--night-ink);
+  --primary-hover: #fffaf0;
+  --primary-text: var(--night-paper);
   --error: #ffb2ac;
 }
 

@@ -19,10 +19,10 @@ small { font-size: max(10px, .875em); }
   --control-option-ink: #233e30;
 }
 :root[data-theme="dark"] {
-  --control-border: #8a9e8d;
-  --control-focus: #c3dfb6;
-  --control-option-bg: #1e3023;
-  --control-option-ink: #f0f5e9;
+  --control-border: var(--night-control);
+  --control-focus: var(--night-ink);
+  --control-option-bg: var(--night-surface);
+  --control-option-ink: var(--night-ink);
 }
 :root body select:not([multiple]):not([size]) {
   appearance: none;
@@ -35,7 +35,7 @@ small { font-size: max(10px, .875em); }
   background-size: 14px 9px;
 }
 :root[data-theme="dark"] body select:not([multiple]):not([size]) {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='m1 1.5 6 6 6-6' fill='none' stroke='%23edf5e5' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='m1 1.5 6 6 6-6' fill='none' stroke='%23ece6da' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
 }
 :root body select:focus-visible {
   outline: 2px solid var(--control-focus);

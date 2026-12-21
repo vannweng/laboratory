@@ -14,8 +14,11 @@
 }
 
 :root[data-theme="dark"] .lab-header {
-  --lab-paper: #1c241f;
-  --lab-accent: var(--accent, #e5a083);
+  --lab-paper: var(--night-paper);
+  --lab-ink: var(--night-ink);
+  --lab-muted: var(--night-muted);
+  --lab-rule: var(--night-divider);
+  --lab-accent: var(--night-accent);
 }
 
 .lab-header__top, .lab-header__nav, .lab-header__project, .lab-header__brand {

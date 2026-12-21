@@ -35,7 +35,9 @@ spacing:
 
 ## Colors
 
-紙色背景與墨綠文字是主要閱讀關係；陶土橘只用於互動焦點與細小提示。
+亮色模式使用紙色背景與墨綠文字，陶土橘用於互動焦點與細小提示。
+
+深色模式以「翻頁之後」為準。首頁、作品和筆記都在 site-header.css 前載入 assets/palette.css。背景用 --night-paper，卡片與輸入區用 --night-surface 或 --night-sheet，正文與次要文字用 --night-ink、--night-muted。一般分隔線用 --night-rule，頁首用 --night-divider，表單邊界用 --night-control。選取狀態可用米白底配暖黑字。保留圖表、警示和日曆的狀態色。瀏覽器 data-dark 與背景同步。
 
 ## Typography
 
