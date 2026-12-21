@@ -11,15 +11,33 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500;700&family=Noto+Sans+TC:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../styles.css?v=20261120-4" />
-  <link rel="stylesheet" href="../assets/home-buying-nav.css" />
   <link rel="stylesheet" href="../assets/controls.css?v=20261019-2" />
+  <link rel="stylesheet" href="../assets/home-buying-nav.css">
+  <link rel="stylesheet" href="../assets/site-header.css">
 </head>
 <body>
-  <header class="topbar">
-    <a class="brand" href="#top"><span class="brand-mark"><i></i><i></i><i></i></span>購屋紅綠燈</a>
-    <div class="top-right"><a class="lab-home-link" href="../">← 生活實驗室</a><span class="region-pill">首站 · 新北市中和區</span><a href="#method" id="topAnalysisLink" class="top-link">判讀方式 ↗</a><button id="themeToggle" data-theme-toggle class="theme-toggle" type="button" aria-label="切換深色模式" aria-pressed="false"><span data-theme-symbol aria-hidden="true">☾</span><span data-theme-label class="theme-toggle-label">暗色</span></button></div>
-  </header>
+  <!-- site-header:start -->
+<header class="lab-header">
+  <div class="lab-header__top">
+    <a class="lab-header__brand" href="../" aria-label="生活實驗室首頁">
+      <svg aria-hidden="true" focusable="false"><use href="../assets/iconoven.svg#leaf"></use></svg><span>生活實驗室</span>
+    </a>
+    <nav class="lab-header__nav" aria-label="網站導覽">
+      <a href="../#works">作品</a>
+      <button type="button" class="lab-header__theme" data-theme-toggle aria-label="切換至暗色模式" aria-pressed="false">
+        <span class="lab-header__light"><svg aria-hidden="true" focusable="false"><use href="../assets/iconoven.svg#sun"></use></svg></span>
+        <span class="lab-header__dark"><svg aria-hidden="true" focusable="false"><use href="../assets/iconoven.svg#moon"></use></svg></span>
+      </button>
+    </nav>
+  </div>
+  <nav class="lab-header__project" aria-label="作品導覽">
+    <a href="../#works"><span aria-hidden="true">←</span> 回所有作品</a>
+    <a href="notes.html">專案筆記</a>
+  </nav>
+</header>
+<!-- site-header:end -->
   <main id="top">
+    <div class="home-tool-links"><span class="region-pill">首站 · 新北市中和區</span><a href="#method" id="topAnalysisLink">判讀方式 ↗</a></div>
     <nav class="page-tabs" role="tablist" aria-label="主要功能"><button id="tabWatchlist" type="button" role="tab" aria-controls="watchlist" aria-selected="true">建案觀察</button><button id="tabAnalysis" type="button" role="tab" aria-controls="analysisPanel" aria-selected="false">開價判讀</button><button id="tabTrend" type="button" role="tab" aria-controls="trendPanel" aria-selected="false">趨勢分析</button><button id="tabNotes" type="button" role="tab" aria-controls="notesPanel" aria-selected="false">看屋筆記</button></nav>
     <div id="analysisPanel" role="tabpanel" aria-labelledby="tabAnalysis" hidden>
     <section class="hero">

@@ -61,7 +61,11 @@ spacing:
 
 ### Navigation
 
-頂端導覽使用細分隔線，主題切換維持明確按鈕尺寸與鍵盤焦點。
+共用頁首以「翻頁之後」的兩列導覽為基準。第一列左側固定使用葉片與「生活實驗室」，點擊回首頁。右側是「作品」與亮暗切換。「作品」前往首頁的 `#works`，切換按鈕使用全站共用的主題設定。第一列下方保留細分隔線。
+
+作品頁第二列左側是「← 回所有作品」，同樣連到首頁的 `#works`。右側的「專案筆記」開啟同一作品的 `notes.html`，與首頁作品列的筆記圖示目的地一致。筆記頁第二列保留返回連結，並由筆記標題區提供返回作品的入口。首頁只顯示第一列。作品內的搜尋、播放、安裝或試算操作放在各頁內容區。手機保留左右排列與至少 44px 的導覽點擊高度。
+
+新增作品時，將作品頁和筆記頁加入 [scripts/site-header.mjs](scripts/site-header.mjs)，在 HTML 加上 `site-header:start`、`site-header:end` 註解及 [共用樣式](assets/site-header.css) 和 [主題程式](assets/theme.js)，再執行 `node scripts/site-header.mjs` 產生靜態頁首。交付前用 `node scripts/site-header.mjs --check` 核對，並檢查首頁、作品與筆記的連結。
 
 ## Do's and Don'ts
 

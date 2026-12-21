@@ -10,26 +10,26 @@
   <script src="assets/theme.js"></script>
   <link rel="stylesheet" href="assets/journal.css?v=quiet-index-6" />
   <link rel="stylesheet" href="assets/controls.css?v=20261019-2" />
+  <link rel="stylesheet" href="assets/site-header.css">
 </head>
 <body>
   <a class="skip-link" href="#main">跳到主要內容</a>
-  <header class="site-header">
-    <div class="header-inner">
-      <a class="brand" href="./" aria-label="生活實驗室首頁">
-        <span class="leaf-mark" aria-hidden="true"><svg><use href="assets/iconoven.svg#leaf" /></svg></span>
-        <span>生活實驗室</span>
-      </a>
-      <nav class="header-actions" aria-label="網站導覽">
-        <a class="explore-link" href="#works">作品</a>
-        <span class="nav-divider" aria-hidden="true"></span>
-        <button class="theme-button" type="button" data-theme-toggle aria-label="切換至暗色模式" aria-pressed="false">
-          <span class="mode-icon mode-light"><svg aria-hidden="true"><use href="assets/iconoven.svg#sun" /></svg></span>
-          <span class="mode-icon mode-dark"><svg aria-hidden="true"><use href="assets/iconoven.svg#moon" /></svg></span>
-          <span class="sr-only" data-theme-label>暗色</span>
-        </button>
-      </nav>
-    </div>
-  </header>
+  <!-- site-header:start -->
+<header class="lab-header">
+  <div class="lab-header__top">
+    <a class="lab-header__brand" href="./" aria-label="生活實驗室首頁">
+      <svg aria-hidden="true" focusable="false"><use href="./assets/iconoven.svg#leaf"></use></svg><span>生活實驗室</span>
+    </a>
+    <nav class="lab-header__nav" aria-label="網站導覽">
+      <a href="#works">作品</a>
+      <button type="button" class="lab-header__theme" data-theme-toggle aria-label="切換至暗色模式" aria-pressed="false">
+        <span class="lab-header__light"><svg aria-hidden="true" focusable="false"><use href="./assets/iconoven.svg#sun"></use></svg></span>
+        <span class="lab-header__dark"><svg aria-hidden="true" focusable="false"><use href="./assets/iconoven.svg#moon"></use></svg></span>
+      </button>
+    </nav>
+  </div>
+</header>
+<!-- site-header:end -->
   <main id="main" class="site-main">
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero-copy">
@@ -81,7 +81,7 @@
           <p id="fire-description" class="work-description">算出需要多少錢、幾歲可以開始微退休。</p>
           <span class="card-link"><span>開始微退休試算</span><svg aria-hidden="true"><use href="assets/iconoven.svg#arrow-right" /></svg></span>
           </a>
-          <a class="project-notes-link" href="fire/" aria-label="編輯自由生活計畫的專案筆記" title="編輯自由生活計畫的專案筆記"><svg aria-hidden="true"><use href="assets/iconoven.svg#note" /></svg></a>
+          <a class="project-notes-link" href="fire/notes.html" aria-label="編輯自由生活計畫的專案筆記" title="編輯自由生活計畫的專案筆記"><svg aria-hidden="true"><use href="assets/iconoven.svg#note" /></svg></a>
         </article>
         <article class="work-card rebalance-card">
           <a class="project-entry-link" href="rebalance/" aria-labelledby="rebalance-title" aria-describedby="rebalance-description rebalance-status">
@@ -89,7 +89,7 @@
           <p id="rebalance-description" class="work-description">台美資產配置、正2停利與分批加碼規劃。</p>
           <span class="card-link"><span>開啟投資調節工具</span><svg aria-hidden="true"><use href="assets/iconoven.svg#arrow-right" /></svg></span>
           </a>
-          <a class="project-notes-link" href="rebalance/" aria-label="編輯投資調節室的專案筆記" title="編輯投資調節室的專案筆記"><svg aria-hidden="true"><use href="assets/iconoven.svg#note" /></svg></a>
+          <a class="project-notes-link" href="rebalance/notes.html" aria-label="編輯投資調節室的專案筆記" title="編輯投資調節室的專案筆記"><svg aria-hidden="true"><use href="assets/iconoven.svg#note" /></svg></a>
         </article>
         <article class="work-card inspiration-card">
           <a class="project-entry-link" href="inspiration/" aria-labelledby="inspiration-title" aria-describedby="inspiration-description inspiration-status">
@@ -97,7 +97,7 @@
           <p id="inspiration-description" class="work-description">穿搭與 AI 知識型 KOL 的 Instagram 更新整理。</p>
           <span class="card-link"><span>查看追蹤清單</span><svg aria-hidden="true"><use href="assets/iconoven.svg#arrow-right" /></svg></span>
           </a>
-          <a class="project-notes-link" href="inspiration/#next" aria-label="查看靈感追蹤站的下一步規劃" title="查看靈感追蹤站的下一步規劃"><svg aria-hidden="true"><use href="assets/iconoven.svg#note" /></svg></a>
+          <a class="project-notes-link" href="inspiration/notes.html" aria-label="編輯靈感追蹤站的專案筆記" title="編輯靈感追蹤站的專案筆記"><svg aria-hidden="true"><use href="assets/iconoven.svg#note" /></svg></a>
         </article>
         <article class="work-card fertility-card">
           <a class="project-entry-link" href="fertility/" aria-labelledby="fertility-title" aria-describedby="fertility-description fertility-status">
@@ -105,6 +105,7 @@
           <p id="fertility-description" class="work-description">月經週期、基礎體溫與排卵試紙的私密紀錄。</p>
           <span class="card-link"><span>開啟週期月曆</span><svg aria-hidden="true"><use href="assets/iconoven.svg#arrow-right" /></svg></span>
           </a>
+          <a class="project-notes-link" href="fertility/notes.html" aria-label="編輯好運小日子的專案筆記" title="編輯好運小日子的專案筆記"><svg aria-hidden="true"><use href="assets/iconoven.svg#note" /></svg></a>
         </article>
       </div>
     </section>

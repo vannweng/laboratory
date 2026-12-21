@@ -1,5 +1,10 @@
-.lab-home-link { color: inherit; font-size: 12px; font-weight: 700; text-decoration: none; white-space: nowrap; }
-.lab-home-link:hover { text-decoration: underline; text-underline-offset: 4px; }
-.lab-home-link:focus-visible { outline: 2px solid currentColor; outline-offset: 5px; border-radius: 2px; }
-@media (max-width: 750px) { .top-right { gap: 12px; } .top-right .region-pill { display: none; } }
-@media (max-width: 380px) { .lab-home-link { font-size: 12px; } .top-right { gap: 8px; } }
+/* The property analysis link belongs to the work, below shared navigation. */
+.home-tool-links {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.home-tool-links a { padding-block: 10px; font-size: 13px; }

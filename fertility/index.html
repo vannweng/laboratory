@@ -4,15 +4,36 @@
   <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="theme-color" content="#f6f2eb" />
+  <meta name="theme-color" content="#f6f2eb" data-light="#f6f2eb" data-dark="#1c241f" />
   <meta name="description" content="好運小日子，將月經週期、基礎體溫與排卵試紙紀錄保存在自己的裝置上。" />
   <title>好運小日子｜生活實驗室</title>
+  <script src="../assets/theme.js"></script>
   <link rel="stylesheet" href="../assets/fertility.css?v=11" />
   <script type="module" src="../assets/fertility.mjs?v=7"></script>
+  <link rel="stylesheet" href="../assets/site-header.css">
 </head>
 <body>
+<!-- site-header:start -->
+<header class="lab-header">
+  <div class="lab-header__top">
+    <a class="lab-header__brand" href="../" aria-label="生活實驗室首頁">
+      <svg aria-hidden="true" focusable="false"><use href="../assets/iconoven.svg#leaf"></use></svg><span>生活實驗室</span>
+    </a>
+    <nav class="lab-header__nav" aria-label="網站導覽">
+      <a href="../#works">作品</a>
+      <button type="button" class="lab-header__theme" data-theme-toggle aria-label="切換至暗色模式" aria-pressed="false">
+        <span class="lab-header__light"><svg aria-hidden="true" focusable="false"><use href="../assets/iconoven.svg#sun"></use></svg></span>
+        <span class="lab-header__dark"><svg aria-hidden="true" focusable="false"><use href="../assets/iconoven.svg#moon"></use></svg></span>
+      </button>
+    </nav>
+  </div>
+  <nav class="lab-header__project" aria-label="作品導覽">
+    <a href="../#works"><span aria-hidden="true">←</span> 回所有作品</a>
+    <a href="notes.html">專案筆記</a>
+  </nav>
+</header>
+<!-- site-header:end -->
   <main id="app">
-    <header class="app-header"><a class="back-link" href="../#works">← 生活實驗室</a></header>
 
     <section class="intro" aria-labelledby="pageTitle">
       <div><h1 id="pageTitle">好運小日子</h1></div>

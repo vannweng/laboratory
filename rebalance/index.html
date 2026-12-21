@@ -12,12 +12,32 @@
   <link rel="stylesheet" href="../assets/journal.css?v=quiet-index-6" />
   <link rel="stylesheet" href="../assets/controls.css?v=20261019-2" />
   <link rel="stylesheet" href="../assets/rebalance/rebalance.css?v=20261105-1" />
+  <link rel="stylesheet" href="../assets/site-header.css">
 </head>
 <body>
   <a class="skip-link" href="#main">跳到主要內容</a>
-  <header class="site-header"><div class="header-inner"><a class="brand" href="../" aria-label="生活實驗室首頁"><span class="leaf-mark" aria-hidden="true"><svg><use href="../assets/iconoven.svg#leaf" /></svg></span><span>生活實驗室</span></a><nav class="header-actions" aria-label="網站導覽"><a class="explore-link" href="../#works">作品</a><span class="nav-divider" aria-hidden="true"></span><button class="theme-button" type="button" data-theme-toggle aria-label="切換至暗色模式" aria-pressed="false"><span class="mode-icon mode-light"><svg aria-hidden="true"><use href="../assets/iconoven.svg#sun" /></svg></span><span class="mode-icon mode-dark"><svg aria-hidden="true"><use href="../assets/iconoven.svg#moon" /></svg></span><span class="sr-only" data-theme-label>暗色</span></button></nav></div></header>
+  <!-- site-header:start -->
+<header class="lab-header">
+  <div class="lab-header__top">
+    <a class="lab-header__brand" href="../" aria-label="生活實驗室首頁">
+      <svg aria-hidden="true" focusable="false"><use href="../assets/iconoven.svg#leaf"></use></svg><span>生活實驗室</span>
+    </a>
+    <nav class="lab-header__nav" aria-label="網站導覽">
+      <a href="../#works">作品</a>
+      <button type="button" class="lab-header__theme" data-theme-toggle aria-label="切換至暗色模式" aria-pressed="false">
+        <span class="lab-header__light"><svg aria-hidden="true" focusable="false"><use href="../assets/iconoven.svg#sun"></use></svg></span>
+        <span class="lab-header__dark"><svg aria-hidden="true" focusable="false"><use href="../assets/iconoven.svg#moon"></use></svg></span>
+      </button>
+    </nav>
+  </div>
+  <nav class="lab-header__project" aria-label="作品導覽">
+    <a href="../#works"><span aria-hidden="true">←</span> 回所有作品</a>
+    <a href="notes.html">專案筆記</a>
+  </nav>
+</header>
+<!-- site-header:end -->
   <main id="main" class="site-main rebalance-main">
-    <a class="breadcrumb" href="../#works">← 回到所有練習作品</a>
+
     <header class="rebalance-intro"><div><h1>投資調節室</h1><p>以手動資料檢查台美資產配置與觸發條件，讓每次交易都有規則可回看。</p></div><span class="work-status">手動資料</span></header>
     <p class="tool-disclaimer">此頁只提供情境計算與交易預覽，不會取得即時行情或送出交易。槓桿 ETF 具有每日重設與波動風險，任何條件觸發都不代表市場底部或保證報酬。</p>
     <form id="rebalanceForm" novalidate>

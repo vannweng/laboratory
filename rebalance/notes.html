@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#f5f2e9" data-light="#f5f2e9" data-dark="#1c241f" />
+  <meta name="description" content="投資調節室的專案點子本。記下方向與靈感，將零碎想法慢慢整理成作品。" />
+  <title>投資調節室・專案點子本｜生活實驗室</title>
+  <script src="../assets/theme.js"></script>
+  <script type="module" src="../assets/planner.mjs"></script>
+  <link rel="stylesheet" href="../assets/journal.css" />
+  <link rel="stylesheet" href="../assets/controls.css?v=20261019-2" />
+  <link rel="stylesheet" href="../assets/site-header.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要內容</a>
+  <!-- site-header:start -->
+<header class="lab-header">
+  <div class="lab-header__top">
+    <a class="lab-header__brand" href="../" aria-label="生活實驗室首頁">
+      <svg aria-hidden="true" focusable="false"><use href="../assets/iconoven.svg#leaf"></use></svg><span>生活實驗室</span>
+    </a>
+    <nav class="lab-header__nav" aria-label="網站導覽">
+      <a href="../#works">作品</a>
+      <button type="button" class="lab-header__theme" data-theme-toggle aria-label="切換至暗色模式" aria-pressed="false">
+        <span class="lab-header__light"><svg aria-hidden="true" focusable="false"><use href="../assets/iconoven.svg#sun"></use></svg></span>
+        <span class="lab-header__dark"><svg aria-hidden="true" focusable="false"><use href="../assets/iconoven.svg#moon"></use></svg></span>
+      </button>
+    </nav>
+  </div>
+  <nav class="lab-header__project" aria-label="作品導覽">
+    <a href="../#works"><span aria-hidden="true">←</span> 回所有作品</a>
+  </nav>
+</header>
+<!-- site-header:end -->
+  <main id="main" class="site-main notebook-main">
+
+    <article class="project-notebook" aria-labelledby="project-title">
+      <header class="notebook-intro">
+        <div class="notebook-meta"><p class="section-kicker">PROJECT NOTEBOOK</p><span class="work-status">專案筆記</span></div>
+        <h1 id="project-title">投資調節室</h1>
+        <p class="notebook-lead">記錄方向與想法。</p>
+        <a class="return-project" href="./">進入投資調節室 →</a>
+
+      </header>
+      <form class="notebook" data-project="rebalance" data-project-title="投資調節室" aria-labelledby="notebook-title">
+        <h2 id="notebook-title" class="sr-only">專案點子本</h2>
+        <section class="direction-section" aria-labelledby="direction-title">
+          <div class="notebook-section-heading"><h2 id="direction-title"><span class="field-index" aria-hidden="true">01</span><label for="planDirection">方向與目標</label></h2><p id="directionHint">想往哪裡走？這個作品想完成什麼？</p></div>
+          <textarea id="planDirection" name="direction" rows="2" aria-describedby="directionHint" placeholder="例如：希望先練習聽、說、讀、寫的哪一部分？每天想花多少時間？" disabled></textarea>
+        </section>
+        <section class="ideas-section" aria-labelledby="ideas-title">
+          <div class="notebook-section-heading"><div class="ideas-title-line"><h2 id="ideas-title"><span class="field-index" aria-hidden="true">02</span>點子與靈感</h2><span id="ideaCount" class="idea-count" aria-live="polite">0 個點子</span></div><p>勾選完成，直接編輯內容。</p></div>
+          <p class="migration-note" id="migrationNote" hidden>既有文字已依換行整理成條列，舊版原始筆記仍保留。</p>
+          <div class="idea-composer"><label class="sr-only" for="newIdea">新增點子</label><input id="newIdea" name="newIdea" type="text" placeholder="新增點子…" autocomplete="off" disabled /><button class="add-idea" type="button" id="addIdea" aria-label="新增點子" title="新增點子" disabled><span aria-hidden="true">＋</span></button></div>
+          <ul class="idea-list" id="ideaList" aria-label="點子與靈感清單"></ul>
+          <p class="idea-empty" id="ideaEmpty">還沒有點子。先寫下一句話，之後再慢慢整理。</p>
+          <div id="ideaUndo" class="idea-undo" hidden><span>已刪除一則點子。</span><button type="button" id="undoDelete">復原</button></div>
+        </section>
+        <div class="notebook-toolbar"><button class="note-button note-save" type="submit" disabled>儲存筆記</button><button class="note-button" type="button" id="downloadNotes" disabled>下載備份</button><p class="save-status" id="saveStatus" role="status" aria-live="polite">正在開啟點子本…</p></div>
+        <p class="notebook-storage">輸入後自動儲存，每個專案分開記錄。筆記只存在目前瀏覽器，不會跨裝置同步；可下載備份保留內容。</p>
+        <noscript><p>請啟用 JavaScript，才能編輯與儲存筆記。</p></noscript>
+      </form>
+    </article>
+  </main>
+  <footer class="site-footer"><a href="../">生活實驗室</a><span class="footer-divider" aria-hidden="true"></span><p>這裡的作品皆為練習作品</p></footer>
+</body>
+</html>

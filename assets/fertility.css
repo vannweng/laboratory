@@ -211,3 +211,40 @@ input, select, textarea { font-size:16px; }
   #app .window-day { grid-template-columns: 1fr auto; row-gap: 4px; }
   #app .window-marks { grid-column: 1 / -1; }
 }
+
+/* Keep the calendar legible when the shared theme switches to dark. */
+:root[data-theme="dark"] {
+  --journal-paper: #1c241f;
+  --journal-ink: #f0f3e7;
+  --journal-muted: #c2cebd;
+  --journal-rule: #637663;
+  --journal-action: #ffb6a7;
+  --ink: var(--journal-ink);
+  --muted: var(--journal-muted);
+  --cycle-predicted: #4b3439;
+  --cycle-fertile: #4b3c2a;
+  --cycle-peak: #5a3c29;
+  --tone-peak: #ffb6a7;
+  --tone-high: #f0bf7f;
+  --tone-wait: var(--journal-muted);
+  --fertility-field: #2d382e;
+}
+:root[data-theme="dark"] #app :is(.advice-card, .month, .month-title, .day:hover, .window-day:hover, input, select, .round-button, .today-button),
+:root[data-theme="dark"] :is(.entry-dialog, .period-picker-calendar, .entry-dialog input, .entry-dialog select, .entry-dialog textarea, .close-button, .lock-card, .lock-screen, .unlock-form input) {
+  background-color: var(--fertility-field);
+  color: var(--journal-ink);
+}
+:root[data-theme="dark"] #app .advice-card.tone-peak { background: var(--cycle-predicted); }
+:root[data-theme="dark"] #app :is(.advice-card.tone-high, .measure-hint, .window-day.level-high:hover) { background: var(--cycle-fertile); color: var(--journal-ink); }
+:root[data-theme="dark"] #app .window-day.level-peak:hover { background: var(--cycle-peak); }
+:root[data-theme="dark"] #app :is(.day.is-outside, .mark),
+:root[data-theme="dark"] :is(.entry-dialog label, .entry-dialog legend, .period-picker-day.is-outside, .lock-card h1, .unlock-form label) { color: var(--journal-muted); }
+:root[data-theme="dark"] #app .mark { background: var(--fertility-field); }
+:root[data-theme="dark"] #app .mark-heart { color: var(--journal-action); }
+:root[data-theme="dark"] #app :is(.primary-button, .day[aria-pressed="true"], .window-date em),
+:root[data-theme="dark"] .entry-dialog :is(.primary-button, .period-picker-day.is-range-start, .period-picker-day.is-range-end) {
+  background: var(--journal-action);
+  color: var(--journal-paper);
+}
+:root[data-theme="dark"] :is(.chart-window, .key-window) { fill: var(--cycle-fertile); background: var(--cycle-fertile); }
+:root[data-theme="dark"] .lock-screen { background: var(--journal-paper); }
