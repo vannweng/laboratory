@@ -3,12 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#f7f8f5">
+  <meta name="theme-color" content="#f7f8f5" data-light="#f7f8f5" data-dark="#1c241f">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>一天一英文｜生活實驗室</title>
   <link rel="icon" href="./icon-192.png">
   <link rel="apple-touch-icon" href="./icon-192.png">
   <link rel="manifest" href="./manifest.webmanifest">
+  <script src="./theme.js"></script>
   <link rel="stylesheet" href="./styles.css">
   <script src="./app.js" defer></script>
 </head>
@@ -18,6 +19,7 @@
       <a class="brand" href="../../"><img src="./icon-192.png" width="32" height="32" alt="">生活實驗室</a>
       <div class="header-actions">
         <a class="notes-link" href="../notes.html">專案筆記</a>
+        <button type="button" class="theme-toggle" data-theme-toggle aria-label="切換至暗色模式" aria-pressed="false"><span data-theme-symbol aria-hidden="true">☾</span></button>
         <button type="button" id="install" hidden>安裝</button>
         <button type="button" id="open-library">練習片段</button>
       </div>

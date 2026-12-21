@@ -1,7 +1,7 @@
 "use strict";
 
 const CACHE_PREFIX = "line-by-line-shell-";
-const CACHE = CACHE_PREFIX + "v8";
+const CACHE = CACHE_PREFIX + "v9";
 const SHELL = [
   "./index.html",
   "./styles.css",
@@ -9,6 +9,7 @@ const SHELL = [
   "./manifest.webmanifest",
   "./icon-192.png",
   "./icon-512.png",
+  "./theme.js",
 ];
 
 self.addEventListener("install", (event) => {
