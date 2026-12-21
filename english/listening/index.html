@@ -10,8 +10,8 @@
   <link rel="apple-touch-icon" href="./icon-192.png">
   <link rel="manifest" href="./manifest.webmanifest">
   <script src="./theme.js"></script>
-  <link rel="stylesheet" href="./styles.css?v=clip-progress-1">
-  <script src="./app.js?v=clip-progress-1" defer></script>
+  <link rel="stylesheet" href="./styles.css?v=unmemorized-1">
+  <script src="./app.js?v=unmemorized-1" defer></script>
   <link rel="stylesheet" href="../../assets/palette.css?v=warm-2">
   <link rel="stylesheet" href="../../assets/site-header.css?v=work-type-1">
 </head>
@@ -114,7 +114,10 @@
       <aside class="panel sentence-panel" aria-labelledby="sentence-heading">
         <header class="section-title">
           <h2 id="sentence-heading">逐句練習</h2>
-          <span class="muted" id="sentence-count"></span>
+          <div class="sentence-heading-options">
+            <label id="unmemorized-option" hidden><input id="only-unmemorized" type="checkbox">只練未背</label>
+            <span class="muted" id="sentence-count"></span>
+          </div>
         </header>
         <div class="empty" id="empty">
           <p>標記句尾後，就可以在這裡逐句重播。</p>

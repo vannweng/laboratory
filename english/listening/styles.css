@@ -211,6 +211,10 @@ button.primary:hover:not(:disabled) { background: var(--primary-hover); }
   font: inherit;
   font-size: 16px;
 }
+.sentence-heading-options { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 12px; }
+#sentence-count { white-space: nowrap; font-variant-numeric: tabular-nums; }
+#unmemorized-option { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; cursor: pointer; }
+#unmemorized-option input { width: 16px; height: 16px; margin: 0; accent-color: var(--accent); }
 .sentence-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
 .sentence-actions button { flex: 1; }
 dialog {

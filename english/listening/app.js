@@ -40,10 +40,14 @@ function keepTranscripts(markers, transcripts) {
   }));
 }
 
+function sentenceKey(start, markers, index) {
+  return (markers[index - 1] ?? start) + ":" + markers[index];
+}
+
 function keepCompleted(start, markers, completed) {
   if (!Array.isArray(completed)) return [];
   return markers
-    .map((end, index) => (markers[index - 1] ?? start) + ":" + end)
+    .map((_, index) => sentenceKey(start, markers, index))
     .filter((key) => completed.includes(key));
 }
 
@@ -114,6 +118,7 @@ function setCompletion(key, checked) {
     : completed.filter((item) => item !== key);
 
   clip.completed = update(clip.completed);
+  renderSentenceProgress();
   const previousSaved = saved;
   saved = saved.map((item) => item.id === clip.id && keepCompleted(item.start, item.markers, [key]).length
     ? { ...item, completed: update(item.completed) }
@@ -151,6 +156,17 @@ function renderRates() {
   }
 }
 
+function nextSentenceEnd() {
+  if (selected === null) return undefined;
+  return clip.markers.find((end, index) => end > selected &&
+    (!$("only-unmemorized").checked || !clip.completed.includes(sentenceKey(clip.start, clip.markers, index))));
+}
+
+function renderSentenceProgress() {
+  $("sentence-count").textContent = clip.completed.length + "/" + clip.markers.length + " 句";
+  $("next").disabled = !ready || nextSentenceEnd() === undefined;
+}
+
 function renderControls() {
   $("seek").disabled = !ready || !clip.markers.length;
   $("play-clip").disabled = !ready || !clip.markers.length;
@@ -164,7 +180,7 @@ function renderControls() {
   }
   $("repeat").disabled = !ready || !clip.markers.length;
   $("replay").disabled = !ready || selected === null;
-  $("next").disabled = !ready || selected === null || !clip.markers.some((end) => end > selected);
+  renderSentenceProgress();
   renderRates();
 }
 
@@ -254,7 +270,7 @@ function renderClip() {
   $("clip-level").value = clip.level;
   $("seek").min = clip.start;
   $("seek").max = clip.end;
-  $("sentence-count").textContent = clip.markers.length + " 句";
+  $("unmemorized-option").hidden = clip.markers.length === 0;
   $("empty").hidden = clip.markers.length > 0;
   $("sentence-actions").hidden = clip.markers.length === 0;
   const ticks = [];
@@ -301,7 +317,7 @@ function renderClip() {
     controls.className = "sentence-row-controls";
     const check = document.createElement("input");
     check.type = "checkbox";
-    const key = start + ":" + end;
+    const key = sentenceKey(clip.start, clip.markers, index);
     check.checked = clip.completed.includes(key);
     check.setAttribute("aria-label", "第 " + (index + 1) + " 句已背誦");
     check.addEventListener("change", () => setCompletion(key, check.checked));
@@ -721,7 +737,11 @@ $("repeat").addEventListener("click", () => {
   }
 });
 $("replay").addEventListener("click", () => playSentence(selected));
-$("next").addEventListener("click", () => playSentence(clip.markers.find((end) => end > selected)));
+$("only-unmemorized").addEventListener("change", renderSentenceProgress);
+$("next").addEventListener("click", () => {
+  const end = nextSentenceEnd();
+  if (end !== undefined) playSentence(end);
+});
 $("retry").addEventListener("click", connect);
 $("save").addEventListener("click", saveClip);
 $("open-library").addEventListener("click", openLibrary);
