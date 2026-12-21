@@ -21,7 +21,7 @@
         <a class="notes-link" href="../notes.html">專案筆記</a>
         <button type="button" class="theme-toggle" data-theme-toggle aria-label="切換至暗色模式" aria-pressed="false"><span data-theme-symbol aria-hidden="true">☾</span></button>
         <button type="button" id="install" hidden>安裝</button>
-        <button type="button" id="open-library">練習片段</button>
+        <button type="button" id="open-library">已存片段</button>
       </div>
     </div>
   </header>
@@ -61,7 +61,6 @@
             </fieldset>
             <button type="button" id="play-clip" disabled><span aria-hidden="true">▶</span> 播放片段</button>
           </div>
-          <p id="feedback" role="status" class="feedback" hidden></p>
         </section>
 
         <section class="panel clip-panel" aria-labelledby="clip-heading">
@@ -75,16 +74,18 @@
               <output class="clock" id="position">—</output>
               <span class="clock" id="timeline-range"></span>
             </div>
-            <div class="scrubber">
+            <div class="scrubber" id="clip-scrubber" hidden>
               <div class="track" aria-hidden="true"><div id="progress"></div><div id="timeline-markers"></div></div>
               <input id="seek" type="range" step="0.1" aria-label="片段內播放位置" disabled>
             </div>
           </div>
 
-          <div class="mark-actions">
+          <p class="clip-guide" id="clip-guide">播放影片，到想練的位置按「這裡開始」，聽到一句講完就標記句尾。</p>
+          <div class="mark-actions" aria-describedby="clip-guide">
             <button type="button" id="set-start" disabled>這裡開始</button>
             <button type="button" class="primary mark-button" id="mark" disabled><span aria-hidden="true">＋</span> 標記句尾</button>
           </div>
+          <p id="feedback" role="status" class="feedback"></p>
         </section>
       </div>
 
@@ -94,7 +95,7 @@
           <span class="muted" id="sentence-count"></span>
         </header>
         <div class="empty" id="empty">
-          <p>聽到一句話結束時，按「標記句尾」。點選標好的句子就能重播。</p>
+          <p>標記句尾後，就可以在這裡逐句重播。</p>
         </div>
         <ol id="sentences"></ol>
         <div class="sentence-actions" id="sentence-actions" hidden>
@@ -102,17 +103,18 @@
           <button type="button" id="replay">重播這句</button>
           <button type="button" id="next">下一句 <span aria-hidden="true">→</span></button>
         </div>
-        <button type="button" class="primary save-button" id="save">加入練習片段</button>
+        <button type="button" class="primary save-button" id="save" disabled>儲存片段</button>
+        <p id="save-status" role="status" class="feedback"></p>
       </aside>
     </div>
   </main>
 
   <dialog id="library" aria-labelledby="library-heading">
     <div class="section-title">
-      <h2 id="library-heading">練習片段</h2>
+      <h2 id="library-heading">已存片段</h2>
       <form method="dialog"><button type="submit" aria-label="返回練習">關閉</button></form>
     </div>
-    <p class="muted" id="library-empty">儲存的片段會顯示在這裡。</p>
+    <p class="muted" id="library-empty">還沒有已存片段。標記至少一句後，就可以儲存。</p>
     <ul id="saved-clips"></ul>
   </dialog>
 </body>

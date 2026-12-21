@@ -141,27 +141,12 @@ main { padding-block: 30px 44px; }
 .track { position: absolute; inset: calc(50% - 4px) 8px auto; height: 8px; border-radius: 4px; background: var(--track); }
 #progress { height: 100%; width: 0; background: var(--accent); opacity: .62; border-radius: 4px; }
 .tick { display: block; position: absolute; top: -3px; width: 2px; height: 14px; background: var(--accent); }
-.boundaries { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-.boundary {
-  display: grid;
-  grid-template-columns: auto 1fr;
-  align-items: baseline;
-  column-gap: 8px;
-  row-gap: 5px;
-  padding: 10px;
-  background: var(--ground);
-  border: 1px solid var(--border);
-  border-radius: 6px;
-}
-.boundary-label { color: var(--muted); }
-.boundary output { font-size: 1.16rem; font-weight: 650; justify-self: end; }
-.adjustments { grid-column: 1 / -1; display: flex; gap: 4px; flex-wrap: wrap; }
-.adjustments button { padding-inline: 8px; flex: 1; }
-.clip-actions { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
-
 button.primary { background: var(--primary); color: var(--primary-text); border-color: var(--primary); }
 button.primary:hover:not(:disabled) { background: var(--primary-hover); }
-.feedback { padding: 0 16px 10px; color: var(--accent); }
+.clip-guide, .feedback { margin-top: 10px; }
+.clip-guide { color: var(--muted); }
+.feedback { color: var(--accent); }
+.feedback:empty { margin-top: 0; }
 .empty { border-top: 1px solid var(--border); margin-top: 16px; padding-block: 15px 2px; color: var(--muted); }
 #sentences, #saved-clips { list-style: none; padding: 0; }
 #sentences:not(:empty), #saved-clips:not(:empty) { margin-top: 12px; }
@@ -213,7 +198,6 @@ dialog::backdrop { background: rgb(15 26 19 / .52); }
 @media (max-width: 380px) {
   .clip-panel, .sentence-panel { padding: 12px; }
   .play-controls { padding-inline: 10px; }
-  .adjustments button:last-child { flex-basis: 100%; }
 }
 
 .save-button { width: 100%; margin-top: 14px; }

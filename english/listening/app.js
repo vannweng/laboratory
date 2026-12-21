@@ -86,7 +86,6 @@ function persist() {
 }
 
 function feedback(message = "") {
-  $("feedback").hidden = !message;
   $("feedback").textContent = message;
 }
 
@@ -114,6 +113,7 @@ function renderControls() {
   $("seek").disabled = !ready || !clip.markers.length;
   $("play-clip").disabled = !ready || !clip.markers.length;
   $("save").disabled = !clip.markers.length;
+  $("save").textContent = clip.id ? "更新片段" : "儲存片段";
   $("mark").disabled = !ready || duration < MIN_SPAN;
   $("set-start").disabled = !ready || duration < MIN_SPAN;
   for (const button of $("sentences").querySelectorAll(".sentence-play")) {
@@ -147,6 +147,9 @@ function renderSelection() {
 function renderClip() {
   $("clip-duration").textContent = clip.markers.length ? round(clip.end - clip.start) + " 秒" : "尚未標記句尾";
   $("timeline-range").textContent = clip.markers.length ? rangeText(clip.start, clip.end) : timestamp(clip.start, true) + " 開始";
+  $("clip-scrubber").hidden = !clip.markers.length;
+  $("clip-guide").hidden = clip.markers.length > 0;
+  $("save-status").textContent = "";
   $("seek").min = clip.start;
   $("seek").max = clip.end;
   $("sentence-count").textContent = clip.markers.length + " 句";
@@ -445,10 +448,11 @@ function saveClip() {
   if (!persist()) {
     clip.id = previous;
     saved = previousSaved;
-    feedback("無法儲存片段。請確認瀏覽器允許此網站儲存資料。");
+    $("save-status").textContent = "無法儲存片段。請確認瀏覽器允許此網站儲存資料。";
     return;
   }
-  feedback("已加入練習片段。");
+  renderControls();
+  $("save-status").textContent = previous ? "片段已更新。" : "已儲存，可從上方「已存片段」開啟。";
 }
 
 function openLibrary() {
