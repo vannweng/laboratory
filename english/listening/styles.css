@@ -146,8 +146,9 @@ button.primary:hover:not(:disabled) { background: var(--primary-hover); }
 .empty { border-top: 1px solid var(--border); margin-top: 16px; padding-block: 15px 2px; color: var(--muted); }
 #sentences, #saved-clips { list-style: none; padding: 0; }
 #sentences:not(:empty), #saved-clips:not(:empty) { margin-top: 12px; }
-.sentence-row { display: flex; gap: 4px; align-items: stretch; padding-block: 4px; border-bottom: 1px solid var(--border); }
-.sentence-row button { border-color: transparent; }
+.sentence-row { padding-block: 4px; border-bottom: 1px solid var(--border); }
+.sentence-row-controls { display: flex; gap: 4px; }
+.sentence-row-controls button { border-color: transparent; }
 .sentence-row .sentence-play {
   display: flex;
   flex: 1;
@@ -162,6 +163,28 @@ button.primary:hover:not(:disabled) { background: var(--primary-hover); }
 .sentence-play[aria-current="true"] { color: var(--accent); background: var(--tint); }
 .sentence-play .clock { font-size: .88rem; color: var(--muted); font-weight: 500; }
 .remove { font-size: 1.15rem; color: var(--muted); min-width: 44px; }
+.sentence-transcript summary {
+  width: fit-content;
+  min-height: 44px;
+  padding: 11px 8px;
+  color: var(--accent);
+  cursor: pointer;
+}
+.transcript-body { display: grid; gap: 8px; padding: 0 8px 12px; }
+.transcript-body button { justify-self: start; }
+.transcript-text { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 1rem; line-height: 1.65; }
+.transcript-body textarea {
+  width: 100%;
+  min-width: 0;
+  padding: 8px 10px;
+  resize: vertical;
+  border: 1px solid var(--control);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: 16px;
+}
 .sentence-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
 .sentence-actions button { flex: 1; }
 dialog {

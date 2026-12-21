@@ -27,7 +27,14 @@ function videoId(input) {
 }
 
 function newClip(id) {
-  return { video: id, title: id === DEMO_ID ? "日常作息" : "", start: 0, end: 60, markers: [], rate: 1 };
+  return { video: id, title: id === DEMO_ID ? "日常作息" : "", start: 0, end: 60, markers: [], transcripts: {}, rate: 1 };
+}
+
+function keepTranscripts(markers, transcripts) {
+  return Object.fromEntries(markers.flatMap((end) => {
+    const text = transcripts?.[end];
+    return typeof text === "string" && text.trim() ? [[end, text]] : [];
+  }));
 }
 
 function restoreClip(value) {
@@ -42,6 +49,7 @@ function restoreClip(value) {
     title: typeof value.title === "string" ? value.title : "",
     rate: [0.5, 0.75, 1].includes(value.rate) ? value.rate : 1,
     markers,
+    transcripts: keepTranscripts(markers, value.transcripts),
     end: markers.at(-1) ?? value.end,
   };
 }
@@ -144,6 +152,64 @@ function renderSelection() {
   renderControls();
 }
 
+function sentenceTranscript(end, index) {
+  const details = document.createElement("details");
+  details.className = "sentence-transcript";
+
+  const summary = document.createElement("summary");
+  const field = document.createElement("textarea");
+  field.rows = 3;
+  field.lang = "en";
+  field.placeholder = "貼上或輸入英文";
+  field.setAttribute("aria-label", "第 " + (index + 1) + " 句英文逐字稿");
+
+  const text = document.createElement("p");
+  text.className = "transcript-text";
+  text.lang = "en";
+
+  const edit = document.createElement("button");
+  edit.type = "button";
+  const body = document.createElement("div");
+  body.className = "transcript-body";
+  body.append(text, field, edit);
+  details.append(summary, body);
+
+  let editing = !clip.transcripts[end]?.trim();
+
+  function update() {
+    const value = clip.transcripts[end] ?? "";
+    text.textContent = value;
+    text.hidden = editing || !value.trim();
+    field.hidden = !editing;
+    edit.textContent = editing ? "完成" : "修改";
+    summary.textContent = details.open ? "隱藏這句" : value.trim() ? "顯示這句" : "加入逐字稿";
+    summary.setAttribute("aria-label", summary.textContent + "（第 " + (index + 1) + " 句）");
+  }
+
+  field.value = clip.transcripts[end] ?? "";
+  field.addEventListener("input", () => {
+    if (field.value.trim()) clip.transcripts[end] = field.value;
+    else delete clip.transcripts[end];
+    $("save-status").textContent = persist() ? "" : "目前無法保留草稿，請確認瀏覽器允許儲存資料。";
+  });
+  edit.addEventListener("click", () => {
+    editing = !editing;
+    update();
+    if (editing) field.focus();
+  });
+  details.addEventListener("toggle", () => {
+    if (details.open) {
+      selected = end;
+      renderSelection();
+    } else {
+      editing = !clip.transcripts[end]?.trim();
+    }
+    update();
+  });
+  update();
+  return details;
+}
+
 function renderClip() {
   $("clip-duration").textContent = clip.markers.length ? round(clip.end - clip.start) + " 秒" : "尚未標記句尾";
   $("timeline-range").textContent = clip.markers.length ? rangeText(clip.start, clip.end) : timestamp(clip.start, true) + " 開始";
@@ -186,6 +252,7 @@ function renderClip() {
       if (playback) player?.pauseVideo();
       playback = null;
       clip.markers = clip.markers.filter((marker) => marker !== end);
+      delete clip.transcripts[end];
       clip.end = clip.markers.at(-1) ?? round(clip.start + MIN_SPAN);
       if (selected === end) selected = clip.markers[Math.min(index, clip.markers.length - 1)] ?? null;
       persist();
@@ -194,7 +261,10 @@ function renderClip() {
       (remaining[Math.min(index, remaining.length - 1)]?.querySelector(".remove") ?? $("mark")).focus();
       feedback("已移除句尾 " + timestamp(end, true));
     });
-    row.append(play, remove);
+    const controls = document.createElement("div");
+    controls.className = "sentence-row-controls";
+    controls.append(play, remove);
+    row.append(controls, sentenceTranscript(end, index));
     sentences.push(row);
   });
   $("timeline-markers").replaceChildren(...ticks);
@@ -244,6 +314,7 @@ function updateMedia(target) {
       clip.end = duration;
       clip.start = Math.min(clip.start, round(clip.end - MIN_SPAN));
       clip.markers = clip.markers.filter((mark) => mark > clip.start && mark <= clip.end);
+      clip.transcripts = keepTranscripts(clip.markers, clip.transcripts);
       if (!clip.markers.includes(selected)) selected = null;
       persist();
       renderClip();
@@ -395,6 +466,7 @@ function setStart() {
   clip.start = clamp(round(current), 0, round(duration - MIN_SPAN));
   const previousCount = clip.markers.length;
   clip.markers = clip.markers.filter((mark) => mark >= clip.start + MIN_SPAN);
+  clip.transcripts = keepTranscripts(clip.markers, clip.transcripts);
   clip.end = clip.markers.at(-1) ?? round(clip.start + MIN_SPAN);
   selected = null;
   playback = null;
@@ -426,7 +498,7 @@ function markSentence() {
 }
 
 function openClip(next) {
-  clip = { ...next, markers: [...next.markers] };
+  clip = { ...next, markers: [...next.markers], transcripts: { ...next.transcripts } };
   selected = clip.markers[0] ?? null;
   $("video-url").value = "https://youtu.be/" + clip.video;
   $("watch-link").href = "https://www.youtube.com/watch?v=" + clip.video;
@@ -441,7 +513,7 @@ function openClip(next) {
 function saveClip() {
   const previous = clip.id;
   const id = previous ?? globalThis.crypto.randomUUID();
-  const entry = { ...clip, id, markers: [...clip.markers] };
+  const entry = { ...clip, id, markers: [...clip.markers], transcripts: { ...clip.transcripts } };
   const previousSaved = saved;
   saved = [entry, ...saved.filter((item) => item.id !== id)];
   clip.id = id;
