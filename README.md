@@ -9,7 +9,7 @@
 - `/home-buying/notes.html`：購屋作品的方向與點子本，與看屋筆記分開。
 - `/investment/`：投資發大財，資產配置再平衡、固定報酬情境模擬與手動期權策略工具。
 - `/investment/notes.html`：投資專案點子本，沿用原筆記儲存鍵與內容。
-- `/english/listening/`：一天一英文，影片選段、逐句聆聽與手動逐字稿工具。舊入口 `/english/` 會轉往工具。
+- `/english/listening/`：一天一英文，影片選段與逐句聆聽工具。舊入口 `/english/` 會轉往工具。
 - `/reading/`：翻頁之後，從 Notion 同步的立體書架（書、電影、影劇）；點子本在 `/reading/notes.html`。
 - `/fertility/`：好運小日子，備孕用的週期、基礎體溫與排卵試紙紀錄。頁首依今天的狀態給出同房建議（最佳時機、窗口開始、等待確認、月經未到），並列出受孕窗口逐日規劃。排卵日優先採用體溫「三高於六低」確認，其次試紙陽性（隔天排卵），最後才是由下次月經往前推；已完成週期的體溫會學出個人黃體期。計算集中在 `assets/fertility-engine.mjs`，測試在 `test/fertility-engine.test.mjs`。
 - `/fire/`：自由生活計畫，微退休試算：需要多少錢、幾歲可以開始。

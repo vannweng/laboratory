@@ -3,6 +3,7 @@
 const DEMO_ID = "ri2uKTpw4lQ";
 const STORAGE_KEY = "line-by-line-v1";
 const MIN_SPAN = 0.5;
+const SHOW_TRANSCRIPTS = false;
 const $ = (id) => document.getElementById(id);
 const rateButtons = [...document.querySelectorAll("[data-rate]")];
 const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
@@ -264,7 +265,8 @@ function renderClip() {
     const controls = document.createElement("div");
     controls.className = "sentence-row-controls";
     controls.append(play, remove);
-    row.append(controls, sentenceTranscript(end, index));
+    row.append(controls);
+    if (SHOW_TRANSCRIPTS) row.append(sentenceTranscript(end, index));
     sentences.push(row);
   });
   $("timeline-markers").replaceChildren(...ticks);

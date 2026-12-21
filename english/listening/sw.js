@@ -1,11 +1,11 @@
 "use strict";
 
 const CACHE_PREFIX = "line-by-line-shell-";
-const CACHE = CACHE_PREFIX + "v16";
+const CACHE = CACHE_PREFIX + "v17";
 const SHELL = [
   "./index.html",
   "./styles.css?v=transcript-1",
-  "./app.js?v=transcript-1",
+  "./app.js?v=transcript-hidden-1",
   "./manifest.webmanifest",
   "./icon-192.png",
   "./icon-512.png",
