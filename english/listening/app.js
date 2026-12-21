@@ -4,6 +4,8 @@ const DEMO_ID = "ri2uKTpw4lQ";
 const STORAGE_KEY = "line-by-line-v1";
 const MIN_SPAN = 0.5;
 const SHOW_TRANSCRIPTS = false;
+const LEVELS = ["A0", "A1", "A2"];
+const savedDate = new Intl.DateTimeFormat("zh-TW", { dateStyle: "medium", timeStyle: "short", hour12: false });
 const $ = (id) => document.getElementById(id);
 const rateButtons = [...document.querySelectorAll("[data-rate]")];
 const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
@@ -28,7 +30,7 @@ function videoId(input) {
 }
 
 function newClip(id) {
-  return { video: id, title: id === DEMO_ID ? "日常作息" : "", start: 0, end: 60, markers: [], transcripts: {}, rate: 1 };
+  return { video: id, title: id === DEMO_ID ? "日常作息" : "", start: 0, end: 60, markers: [], transcripts: {}, completed: [], level: "", savedAt: null, rate: 1 };
 }
 
 function keepTranscripts(markers, transcripts) {
@@ -36,6 +38,13 @@ function keepTranscripts(markers, transcripts) {
     const text = transcripts?.[end];
     return typeof text === "string" && text.trim() ? [[end, text]] : [];
   }));
+}
+
+function keepCompleted(start, markers, completed) {
+  if (!Array.isArray(completed)) return [];
+  return markers
+    .map((end, index) => (markers[index - 1] ?? start) + ":" + end)
+    .filter((key) => completed.includes(key));
 }
 
 function restoreClip(value) {
@@ -51,6 +60,9 @@ function restoreClip(value) {
     rate: [0.5, 0.75, 1].includes(value.rate) ? value.rate : 1,
     markers,
     transcripts: keepTranscripts(markers, value.transcripts),
+    completed: keepCompleted(value.start, markers, value.completed),
+    level: LEVELS.includes(value.level) ? value.level : "",
+    savedAt: Number.isFinite(value.savedAt) && Math.abs(value.savedAt) <= 8.64e15 ? value.savedAt : null,
     end: markers.at(-1) ?? value.end,
   };
 }
@@ -84,13 +96,34 @@ let lastTime = 0;
 let isScrubbing = false;
 let restoreRate = true;
 let installPrompt;
+let libraryLevel = "";
 
 function persist() {
+  clip.completed = keepCompleted(clip.start, clip.markers, clip.completed);
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify({ draft: clip, saved }));
     return true;
   } catch {
     return false;
+  }
+}
+
+function setCompletion(key, checked) {
+  const update = (completed) => checked
+    ? [...new Set([...completed, key])]
+    : completed.filter((item) => item !== key);
+
+  clip.completed = update(clip.completed);
+  const previousSaved = saved;
+  saved = saved.map((item) => item.id === clip.id && keepCompleted(item.start, item.markers, [key]).length
+    ? { ...item, completed: update(item.completed) }
+    : item);
+
+  if (!persist()) {
+    saved = previousSaved;
+    $("save-status").textContent = "無法儲存背誦進度。請確認瀏覽器允許儲存資料。";
+  } else {
+    $("save-status").textContent = "";
   }
 }
 
@@ -122,6 +155,7 @@ function renderControls() {
   $("seek").disabled = !ready || !clip.markers.length;
   $("play-clip").disabled = !ready || !clip.markers.length;
   $("save").disabled = !clip.markers.length;
+  $("clip-level").disabled = !clip.markers.length;
   $("save").textContent = clip.id ? "更新片段" : "儲存片段";
   $("mark").disabled = !ready || duration < MIN_SPAN;
   $("set-start").disabled = !ready || duration < MIN_SPAN;
@@ -217,6 +251,7 @@ function renderClip() {
   $("clip-scrubber").hidden = !clip.markers.length;
   $("clip-guide").hidden = clip.markers.length > 0;
   $("save-status").textContent = "";
+  $("clip-level").value = clip.level;
   $("seek").min = clip.start;
   $("seek").max = clip.end;
   $("sentence-count").textContent = clip.markers.length + " 句";
@@ -264,7 +299,16 @@ function renderClip() {
     });
     const controls = document.createElement("div");
     controls.className = "sentence-row-controls";
-    controls.append(play, remove);
+    const check = document.createElement("input");
+    check.type = "checkbox";
+    const key = start + ":" + end;
+    check.checked = clip.completed.includes(key);
+    check.setAttribute("aria-label", "第 " + (index + 1) + " 句已背誦");
+    check.addEventListener("change", () => setCompletion(key, check.checked));
+    const checkTarget = document.createElement("label");
+    checkTarget.className = "sentence-check";
+    checkTarget.append(check);
+    controls.append(checkTarget, play, remove);
     row.append(controls);
     if (SHOW_TRANSCRIPTS) row.append(sentenceTranscript(end, index));
     sentences.push(row);
@@ -506,7 +550,7 @@ function updateVideoUrlField() {
 }
 
 function openClip(next) {
-  clip = { ...next, markers: [...next.markers], transcripts: { ...next.transcripts } };
+  clip = { ...next, markers: [...next.markers], transcripts: { ...next.transcripts }, completed: [...next.completed] };
   selected = clip.markers[0] ?? null;
   $("video-url").value = "https://youtu.be/" + clip.video;
   $("watch-link").href = "https://www.youtube.com/watch?v=" + clip.video;
@@ -519,13 +563,23 @@ function openClip(next) {
 
 function saveClip() {
   const previous = clip.id;
+  const previousSavedAt = clip.savedAt;
   const id = previous ?? globalThis.crypto.randomUUID();
-  const entry = { ...clip, id, markers: [...clip.markers], transcripts: { ...clip.transcripts } };
+  const entry = {
+    ...clip,
+    id,
+    savedAt: Date.now(),
+    markers: [...clip.markers],
+    transcripts: { ...clip.transcripts },
+    completed: [...clip.completed],
+  };
   const previousSaved = saved;
   saved = [entry, ...saved.filter((item) => item.id !== id)];
   clip.id = id;
+  clip.savedAt = entry.savedAt;
   if (!persist()) {
     clip.id = previous;
+    clip.savedAt = previousSavedAt;
     saved = previousSaved;
     $("save-status").textContent = "無法儲存片段。請確認瀏覽器允許此網站儲存資料。";
     return;
@@ -534,9 +588,16 @@ function saveClip() {
   $("save-status").textContent = previous ? "片段已更新。" : "已儲存，可從上方「已存片段」開啟。";
 }
 
-function openLibrary() {
-  $("library-empty").hidden = saved.length > 0;
-  const rows = saved.map((item) => {
+function renderLibrary() {
+  const items = libraryLevel ? saved.filter((item) => item.level === libraryLevel) : saved;
+  $("library-empty").hidden = items.length > 0;
+  $("library-empty").textContent = libraryLevel
+    ? "這個程度還沒有已存片段。"
+    : "還沒有已存片段。標記至少一句後，就可以儲存。";
+  for (const button of $("library-filters").querySelectorAll("button")) {
+    button.setAttribute("aria-pressed", String(button.dataset.level === libraryLevel));
+  }
+  const rows = items.map((item) => {
     const row = document.createElement("li");
     row.className = "saved-row";
     const button = document.createElement("button");
@@ -556,7 +617,23 @@ function openLibrary() {
     const count = document.createElement("span");
     count.className = "saved-count";
     count.textContent = item.markers.length + " 句";
-    details.append(meta, count);
+    const summary = document.createElement("span");
+    summary.className = "saved-summary";
+    summary.append(count);
+    if (item.level) {
+      const level = document.createElement("span");
+      level.className = "saved-level";
+      level.textContent = item.level;
+      summary.append(level);
+    }
+    details.append(meta, summary);
+    if (item.savedAt !== null) {
+      const time = document.createElement("time");
+      time.className = "saved-date muted";
+      time.dateTime = new Date(item.savedAt).toISOString();
+      time.textContent = "存檔 " + savedDate.format(item.savedAt);
+      details.append(time);
+    }
     button.append(thumbnail, details);
     button.addEventListener("click", () => {
       $("library").close();
@@ -566,7 +643,24 @@ function openLibrary() {
     return row;
   });
   $("saved-clips").replaceChildren(...rows);
+}
+
+function openLibrary() {
+  libraryLevel = "";
+  renderLibrary();
   $("library").showModal();
+}
+
+$("clip-level").addEventListener("change", () => {
+  clip.level = $("clip-level").value;
+  $("save-status").textContent = persist() ? "" : "目前無法保留草稿，請確認瀏覽器允許儲存資料。";
+});
+
+for (const button of $("library-filters").querySelectorAll("button")) {
+  button.addEventListener("click", () => {
+    libraryLevel = button.dataset.level;
+    renderLibrary();
+  });
 }
 
 $("video-url").addEventListener("input", updateVideoUrlField);

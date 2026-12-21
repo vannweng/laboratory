@@ -10,8 +10,8 @@
   <link rel="apple-touch-icon" href="./icon-192.png">
   <link rel="manifest" href="./manifest.webmanifest">
   <script src="./theme.js"></script>
-  <link rel="stylesheet" href="./styles.css?v=clear-url-1">
-  <script src="./app.js?v=clear-url-1" defer></script>
+  <link rel="stylesheet" href="./styles.css?v=clip-levels-1">
+  <script src="./app.js?v=clip-levels-1" defer></script>
   <link rel="stylesheet" href="../../assets/palette.css?v=warm-2">
   <link rel="stylesheet" href="../../assets/site-header.css?v=work-type-1">
 </head>
@@ -40,7 +40,10 @@
     <div class="practice-heading lab-work-intro">
       <div class="practice-title-row">
         <h1 class="lab-work-title">一天一英文</h1>
-        <button type="button" id="open-library">已存片段</button>
+        <button type="button" id="open-library">
+          <svg aria-hidden="true" focusable="false"><use href="../../assets/iconoven.svg#book-open"></use></svg>
+          已存片段
+        </button>
       </div>
       <button type="button" id="install" hidden>安裝</button>
     </div>
@@ -122,7 +125,16 @@
           <button type="button" id="replay">重播這句</button>
           <button type="button" id="next">下一句 <span aria-hidden="true">→</span></button>
         </div>
-        <button type="button" class="primary save-button" id="save" disabled>儲存片段</button>
+        <div class="save-actions">
+          <label for="clip-level">程度</label>
+          <select id="clip-level" disabled>
+            <option value="">未分類</option>
+            <option>A0</option>
+            <option>A1</option>
+            <option>A2</option>
+          </select>
+          <button type="button" class="primary save-button" id="save" disabled>儲存片段</button>
+        </div>
         <p id="save-status" role="status" class="feedback"></p>
       </aside>
     </div>
@@ -133,7 +145,13 @@
       <h2 id="library-heading">已存片段</h2>
       <form method="dialog"><button type="submit" aria-label="返回練習">關閉</button></form>
     </div>
-    <p class="muted" id="library-empty">還沒有已存片段。標記至少一句後，就可以儲存。</p>
+    <div id="library-filters" class="library-filters" role="group" aria-label="依程度篩選片段">
+      <button type="button" data-level="" aria-pressed="true">全部</button>
+      <button type="button" data-level="A0" aria-pressed="false">A0</button>
+      <button type="button" data-level="A1" aria-pressed="false">A1</button>
+      <button type="button" data-level="A2" aria-pressed="false">A2</button>
+    </div>
+    <p class="muted" id="library-empty" role="status"></p>
     <ul id="saved-clips"></ul>
   </dialog>
 </body>
