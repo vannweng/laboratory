@@ -4,7 +4,6 @@ const DEMO_ID = "ri2uKTpw4lQ";
 const STORAGE_KEY = "line-by-line-v1";
 const MIN_SPAN = 0.5;
 const $ = (id) => document.getElementById(id);
-const boundButtons = [...document.querySelectorAll("[data-bound]")];
 const rateButtons = [...document.querySelectorAll("[data-rate]")];
 const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
 const round = (seconds) => Math.round(seconds * 10) / 10;
@@ -43,6 +42,7 @@ function restoreClip(value) {
     title: typeof value.title === "string" ? value.title : "",
     rate: [0.5, 0.75, 1].includes(value.rate) ? value.rate : 1,
     markers,
+    end: markers.at(-1) ?? value.end,
   };
 }
 
@@ -110,13 +110,11 @@ function renderRates() {
 }
 
 function renderControls() {
-  $("seek").disabled = !ready || duration < MIN_SPAN;
-  $("play-clip").disabled = !ready || duration < MIN_SPAN;
-  $("save").disabled = (!ready && !clip.id) || clip.end - clip.start < MIN_SPAN;
+  $("seek").disabled = !ready || !clip.markers.length;
+  $("play-clip").disabled = !ready || !clip.markers.length;
+  $("save").disabled = !clip.markers.length;
   $("mark").disabled = !ready || duration < MIN_SPAN;
-  for (const button of boundButtons) {
-    button.disabled = !ready || duration < MIN_SPAN;
-  }
+  $("set-start").disabled = !ready || duration < MIN_SPAN;
   for (const button of $("sentences").querySelectorAll(".sentence-play")) {
     button.disabled = !ready;
   }
@@ -145,10 +143,8 @@ function renderSelection() {
 }
 
 function renderClip() {
-  $("start-time").value = timestamp(clip.start, true);
-  $("end-time").value = timestamp(clip.end, true);
-  $("clip-duration").textContent = round(clip.end - clip.start) + " 秒";
-  $("timeline-range").textContent = rangeText(clip.start, clip.end);
+  $("clip-duration").textContent = clip.markers.length ? round(clip.end - clip.start) + " 秒" : "尚未標記句尾";
+  $("timeline-range").textContent = clip.markers.length ? rangeText(clip.start, clip.end) : timestamp(clip.start, true) + " 開始";
   $("seek").min = clip.start;
   $("seek").max = clip.end;
   $("sentence-count").textContent = clip.markers.length + " 句";
@@ -185,6 +181,7 @@ function renderClip() {
       if (playback) player?.pauseVideo();
       playback = null;
       clip.markers = clip.markers.filter((marker) => marker !== end);
+      clip.end = clip.markers.at(-1) ?? round(clip.start + MIN_SPAN);
       if (selected === end) selected = clip.markers[Math.min(index, clip.markers.length - 1)] ?? null;
       persist();
       renderClip();
@@ -381,40 +378,28 @@ function watchPosition() {
   renderPosition(time);
 }
 
-function setBoundary(bound, step) {
+function setStart() {
   if (!ready) return;
-  const current = step === undefined ? player.getCurrentTime() : clip[bound] + Number(step);
+  const current = player.getCurrentTime();
   if (!Number.isFinite(current)) return;
-  const value = round(current);
-  if (bound === "start" && step === undefined) {
-    clip.start = clamp(value, 0, round(duration - MIN_SPAN));
-    clip.end = clamp(round(clip.start + 60), round(clip.start + MIN_SPAN), duration);
-  } else if (bound === "start") {
-    clip.start = clamp(value, 0, round(clip.end - MIN_SPAN));
-  } else if (value < round(clip.start + MIN_SPAN) && step === undefined) {
-    feedback("請把影片移到起點之後，再設定終點。");
-    return;
-  } else {
-    clip.end = clamp(value, round(clip.start + MIN_SPAN), duration);
-  }
-
+  clip.start = clamp(round(current), 0, round(duration - MIN_SPAN));
   const previousCount = clip.markers.length;
-  clip.markers = clip.markers.filter((mark) => mark > clip.start && mark <= clip.end);
-  if (!clip.markers.includes(selected)) selected = null;
+  clip.markers = clip.markers.filter((mark) => mark >= clip.start + MIN_SPAN);
+  clip.end = clip.markers.at(-1) ?? round(clip.start + MIN_SPAN);
+  selected = null;
   playback = null;
   persist();
   renderClip();
   const removed = previousCount - clip.markers.length;
-  const label = bound === "start" ? "起點" : "終點";
-  feedback("已設定" + label + " " + timestamp(clip[bound], true) +
-    (removed ? "。已移除片段外的 " + removed + " 個句尾。" : ""));
+  feedback("已從 " + timestamp(clip.start, true) + " 開始。" +
+    (removed ? "已移除起點之前的 " + removed + " 個句尾。" : ""));
 }
 
 function markSentence() {
   if (!ready) return;
   const time = round(player.getCurrentTime());
-  if (time <= clip.start || time > clip.end) {
-    feedback("請先播放練習片段，再在片段內標記句尾。");
+  if (time <= clip.start || time > duration) {
+    feedback("請在開始時間之後標記句尾。");
     return;
   }
   if ([clip.start, ...clip.markers].some((point) => Math.abs(point - time) < MIN_SPAN)) {
@@ -423,6 +408,7 @@ function markSentence() {
   }
   clip.markers.push(time);
   clip.markers.sort((a, b) => a - b);
+  clip.end = clip.markers.at(-1);
   selected = time;
   persist();
   renderClip();
@@ -520,9 +506,7 @@ $("seek").addEventListener("change", () => {
 });
 $("seek").addEventListener("blur", () => { isScrubbing = false; });
 
-for (const button of boundButtons) {
-  button.addEventListener("click", () => setBoundary(button.dataset.bound, button.dataset.step));
-}
+$("set-start").addEventListener("click", setStart);
 for (const button of rateButtons) {
   button.addEventListener("click", () => {
     restoreRate = false;

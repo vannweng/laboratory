@@ -78,26 +78,7 @@
             </div>
           </div>
 
-          <div class="boundaries">
-            <div class="boundary" role="group" aria-label="起點">
-              <span class="boundary-label">起點</span>
-              <output class="clock" id="start-time"></output>
-              <div class="adjustments">
-                <button type="button" data-bound="start" data-step="-1" aria-label="起點提前一秒">−1</button>
-                <button type="button" data-bound="start" data-step="1" aria-label="起點延後一秒">+1</button>
-                <button type="button" data-bound="start" aria-label="將目前時間設為起點">設為目前</button>
-              </div>
-            </div>
-            <div class="boundary" role="group" aria-label="終點">
-              <span class="boundary-label">終點</span>
-              <output class="clock" id="end-time"></output>
-              <div class="adjustments">
-                <button type="button" data-bound="end" data-step="-1" aria-label="終點提前一秒">−1</button>
-                <button type="button" data-bound="end" data-step="1" aria-label="終點延後一秒">+1</button>
-                <button type="button" data-bound="end" aria-label="將目前時間設為終點">設為目前</button>
-              </div>
-            </div>
-          </div>
+          <button type="button" id="set-start" disabled>這裡開始</button>
           <button type="button" class="primary mark-button" id="mark" disabled><span aria-hidden="true">＋</span> 標記句尾</button>
           <div class="clip-actions">
             <button type="button" id="play-clip" disabled><span aria-hidden="true">▶</span> 播放片段</button>

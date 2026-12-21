@@ -1,7 +1,7 @@
 "use strict";
 
 const CACHE_PREFIX = "line-by-line-shell-";
-const CACHE = CACHE_PREFIX + "v4";
+const CACHE = CACHE_PREFIX + "v5";
 const SHELL = [
   "./index.html",
   "./styles.css",
