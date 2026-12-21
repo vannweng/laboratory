@@ -62,8 +62,9 @@ h2 { font-size: 1.2rem; line-height: 1.35; }
 .clock { font-variant-numeric: tabular-nums; }
 
 main { width: min(920px, calc(100% - 96px)); margin-inline: auto; }
-.practice-heading, .practice-actions { display: flex; align-items: center; gap: 8px; }
-.practice-heading { justify-content: space-between; flex-wrap: wrap; }
+.practice-title-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.practice-title-row button { flex: none; }
+.practice-heading #install { margin-top: 8px; }
 main { padding-block: 30px 44px; }
 .source { display: grid; gap: 7px; margin: 18px 0 22px; }
 .source-label { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
