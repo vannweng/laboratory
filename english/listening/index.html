@@ -10,8 +10,8 @@
   <link rel="apple-touch-icon" href="./icon-192.png">
   <link rel="manifest" href="./manifest.webmanifest">
   <script src="./theme.js"></script>
-  <link rel="stylesheet" href="./styles.css?v=close-icon-1">
-  <script src="./app.js?v=unmemorized-1" defer></script>
+  <link rel="stylesheet" href="./styles.css?v=delete-clip-1">
+  <script src="./app.js?v=delete-clip-1" defer></script>
   <link rel="stylesheet" href="../../assets/palette.css?v=warm-2">
   <link rel="stylesheet" href="../../assets/site-header.css?v=work-type-1">
 </head>
@@ -160,7 +160,16 @@
       <button type="button" data-level="A2" aria-pressed="false">A2</button>
     </div>
     <p class="muted" id="library-empty" role="status"></p>
+    <p class="feedback" id="library-status" role="status"></p>
     <ul id="saved-clips"></ul>
+    <template id="delete-saved-template">
+      <button class="saved-delete" type="button" title="刪除片段">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d="M4.5 6.75h15M9 6.75V4h6v2.75m3 0-1 13H7l-1-13m4 4v5.5m4-5.5v5.5"
+                fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+    </template>
   </dialog>
 </body>
 </html>

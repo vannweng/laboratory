@@ -604,6 +604,34 @@ function saveClip() {
   $("save-status").textContent = previous ? "片段已更新。" : "已儲存，可從上方「已存片段」開啟。";
 }
 
+function deleteSavedClip(item, index) {
+  const title = item.title || "YouTube 影片";
+  if (!window.confirm("刪除「" + title + "」的已存片段（" + rangeText(item.start, item.end) + "）？")) return;
+
+  const previousSaved = saved;
+  const previousClip = clip;
+  saved = saved.filter(({ id }) => id !== item.id);
+  const active = clip.id === item.id;
+  if (active) clip = { ...clip, id: undefined, savedAt: null };
+
+  if (!persist()) {
+    saved = previousSaved;
+    clip = previousClip;
+    $("library-status").textContent = "無法刪除片段。請確認瀏覽器允許儲存資料。";
+    return;
+  }
+  if (active) {
+    renderControls();
+    $("save-status").textContent = "";
+  }
+
+  renderLibrary();
+  $("library-status").textContent = "已刪除片段。";
+  const remaining = $("saved-clips").querySelectorAll(".saved-open");
+  (remaining[Math.min(index, remaining.length - 1)] ??
+    $("library-filters").querySelector('[aria-pressed="true"]')).focus();
+}
+
 function renderLibrary() {
   const items = libraryLevel ? saved.filter((item) => item.level === libraryLevel) : saved;
   $("library-empty").hidden = items.length > 0;
@@ -613,11 +641,12 @@ function renderLibrary() {
   for (const button of $("library-filters").querySelectorAll("button")) {
     button.setAttribute("aria-pressed", String(button.dataset.level === libraryLevel));
   }
-  const rows = items.map((item) => {
+  const rows = items.map((item, index) => {
     const row = document.createElement("li");
     row.className = "saved-row";
     const button = document.createElement("button");
     button.type = "button";
+    button.className = "saved-open";
     const thumbnail = document.createElement("img");
     thumbnail.src = "https://i.ytimg.com/vi/" + item.video + "/mqdefault.jpg";
     thumbnail.alt = "";
@@ -655,7 +684,10 @@ function renderLibrary() {
       $("library").close();
       openClip(item);
     });
-    row.append(button);
+    const remove = $("delete-saved-template").content.firstElementChild.cloneNode(true);
+    remove.setAttribute("aria-label", "刪除 " + title.textContent + "（" + meta.textContent + "）");
+    remove.addEventListener("click", () => deleteSavedClip(item, index));
+    row.append(button, remove);
     return row;
   });
   $("saved-clips").replaceChildren(...rows);
@@ -663,6 +695,7 @@ function renderLibrary() {
 
 function openLibrary() {
   libraryLevel = "";
+  $("library-status").textContent = "";
   renderLibrary();
   $("library").showModal();
 }
@@ -675,6 +708,7 @@ $("clip-level").addEventListener("change", () => {
 for (const button of $("library-filters").querySelectorAll("button")) {
   button.addEventListener("click", () => {
     libraryLevel = button.dataset.level;
+    $("library-status").textContent = "";
     renderLibrary();
   });
 }
