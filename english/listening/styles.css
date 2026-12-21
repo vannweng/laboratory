@@ -251,8 +251,7 @@ dialog::backdrop { background: rgb(15 26 19 / .52); }
   .play-controls { padding-inline: 10px; }
 }
 
-.save-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 14px; }
-.save-actions label { color: var(--muted); }
+.save-actions { display: flex; align-items: stretch; gap: 8px; margin-top: 14px; }
 .save-actions select {
   min-height: 44px;
   padding-inline: 8px;
@@ -281,5 +280,5 @@ dialog::backdrop { background: rgb(15 26 19 / .52); }
 .saved-summary { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
 .saved-level { padding: 1px 6px; border-radius: 4px; background: var(--tint); color: var(--accent); }
 .saved-date { font-size: .875rem; }
-.saved-count { color: var(--accent); font-size: 1.4rem; font-weight: 700; }
+.saved-count { color: var(--accent); font-size: 1.15rem; font-weight: 700; font-variant-numeric: tabular-nums; }
 @media (max-width: 480px) { .saved-row img { width: 112px; } }

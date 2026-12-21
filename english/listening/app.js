@@ -616,7 +616,7 @@ function renderLibrary() {
     meta.textContent = rangeText(item.start, item.end);
     const count = document.createElement("span");
     count.className = "saved-count";
-    count.textContent = item.markers.length + " 句";
+    count.textContent = "已背 " + item.completed.length + "／" + item.markers.length + " 句";
     const summary = document.createElement("span");
     summary.className = "saved-summary";
     summary.append(count);
