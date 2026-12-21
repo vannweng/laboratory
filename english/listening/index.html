@@ -10,8 +10,8 @@
   <link rel="apple-touch-icon" href="./icon-192.png">
   <link rel="manifest" href="./manifest.webmanifest">
   <script src="./theme.js"></script>
-  <link rel="stylesheet" href="./styles.css?v=transcript-1">
-  <script src="./app.js?v=transcript-hidden-1" defer></script>
+  <link rel="stylesheet" href="./styles.css?v=clear-url-1">
+  <script src="./app.js?v=clear-url-1" defer></script>
   <link rel="stylesheet" href="../../assets/palette.css?v=warm-2">
   <link rel="stylesheet" href="../../assets/site-header.css?v=work-type-1">
 </head>
@@ -42,7 +42,6 @@
         <h1 class="lab-work-title">一天一英文</h1>
         <button type="button" id="open-library">已存片段</button>
       </div>
-      <p class="lab-work-description">選一段 YouTube 影片，慢放、標記句尾，再逐句重播。</p>
       <button type="button" id="install" hidden>安裝</button>
     </div>
     <form id="video-form" class="source" novalidate>
@@ -51,7 +50,10 @@
         <a id="watch-link" target="_blank" rel="noopener noreferrer">在 YouTube 開啟 ↗</a>
       </div>
       <div class="source-controls">
-        <input id="video-url" type="url" autocomplete="url" spellcheck="false" required aria-describedby="url-error">
+        <div class="video-url-field">
+          <input id="video-url" type="url" autocomplete="url" spellcheck="false" required aria-describedby="url-error">
+          <button type="button" id="clear-video-url" aria-label="清除 YouTube 連結" hidden>×</button>
+        </div>
         <button type="submit">載入影片</button>
       </div>
       <p class="error" id="url-error" role="alert" hidden></p>

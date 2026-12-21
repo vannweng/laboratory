@@ -499,13 +499,18 @@ function markSentence() {
   feedback("已標記句尾 " + timestamp(time, true));
 }
 
+function updateVideoUrlField() {
+  $("clear-video-url").hidden = !$("video-url").value;
+  $("url-error").hidden = true;
+  $("video-url").removeAttribute("aria-invalid");
+}
+
 function openClip(next) {
   clip = { ...next, markers: [...next.markers], transcripts: { ...next.transcripts } };
   selected = clip.markers[0] ?? null;
   $("video-url").value = "https://youtu.be/" + clip.video;
   $("watch-link").href = "https://www.youtube.com/watch?v=" + clip.video;
-  $("url-error").hidden = true;
-  $("video-url").removeAttribute("aria-invalid");
+  updateVideoUrlField();
   feedback();
   persist();
   connect();
@@ -563,6 +568,13 @@ function openLibrary() {
   $("saved-clips").replaceChildren(...rows);
   $("library").showModal();
 }
+
+$("video-url").addEventListener("input", updateVideoUrlField);
+$("clear-video-url").addEventListener("click", () => {
+  $("video-url").value = "";
+  $("video-url").focus();
+  updateVideoUrlField();
+});
 
 $("video-form").addEventListener("submit", (event) => {
   event.preventDefault();

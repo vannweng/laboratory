@@ -66,14 +66,14 @@ main { width: min(920px, calc(100% - 96px)); margin-inline: auto; }
 .practice-title-row button { flex: none; }
 .practice-heading #install { margin-top: 8px; }
 main { padding-block: 30px 44px; }
-.source { display: grid; gap: 7px; margin: 18px 0 22px; }
+.source { display: grid; gap: 7px; margin: 0 0 22px; }
 .source-label { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .source label { font-weight: 600; }
 .source-label a { line-height: 2.35; }
 .source-controls { display: flex; gap: 8px; }
-.source-controls input {
-  flex: 1;
-  width: 0;
+.video-url-field { position: relative; flex: 1; min-width: 0; }
+.video-url-field input {
+  width: 100%;
   min-height: 44px;
   border: 1px solid var(--control);
   border-radius: 6px;
@@ -81,6 +81,19 @@ main { padding-block: 30px 44px; }
   background: var(--surface);
   font-size: 16px;
 }
+.video-url-field:has(button:not([hidden])) input { padding-inline-end: 46px; }
+#clear-video-url {
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: 44px;
+  padding: 0;
+  background: transparent;
+  border-color: transparent;
+  color: var(--muted);
+  font-size: 1.35rem;
+}
+#clear-video-url:hover { color: var(--accent); }
+#clear-video-url:focus-visible { outline-offset: -4px; }
 .error { color: var(--error); }
 
 .workspace { display: grid; grid-template-columns: minmax(0, 2.15fr) minmax(0, 1fr); gap: 20px; align-items: start; }
