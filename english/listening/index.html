@@ -10,7 +10,7 @@
   <link rel="apple-touch-icon" href="./icon-192.png">
   <link rel="manifest" href="./manifest.webmanifest">
   <script src="./theme.js"></script>
-  <link rel="stylesheet" href="./styles.css?v=unmemorized-1">
+  <link rel="stylesheet" href="./styles.css?v=close-icon-1">
   <script src="./app.js?v=unmemorized-1" defer></script>
   <link rel="stylesheet" href="../../assets/palette.css?v=warm-2">
   <link rel="stylesheet" href="../../assets/site-header.css?v=work-type-1">
@@ -145,7 +145,13 @@
   <dialog id="library" aria-labelledby="library-heading">
     <div class="section-title">
       <h2 id="library-heading">已存片段</h2>
-      <form method="dialog"><button type="submit" aria-label="返回練習">關閉</button></form>
+      <form method="dialog">
+        <button class="library-close" type="submit" aria-label="返回練習">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="m6 6 12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </form>
     </div>
     <div id="library-filters" class="library-filters" role="group" aria-label="依程度篩選片段">
       <button type="button" data-level="" aria-pressed="true">全部</button>

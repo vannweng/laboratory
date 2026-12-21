@@ -1,10 +1,10 @@
 "use strict";
 
 const CACHE_PREFIX = "line-by-line-shell-";
-const CACHE = CACHE_PREFIX + "v21";
+const CACHE = CACHE_PREFIX + "v22";
 const SHELL = [
   "./index.html",
-  "./styles.css?v=unmemorized-1",
+  "./styles.css?v=close-icon-1",
   "./app.js?v=unmemorized-1",
   "./manifest.webmanifest",
   "./icon-192.png",
