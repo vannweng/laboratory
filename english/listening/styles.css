@@ -429,6 +429,7 @@ dialog::backdrop { background: rgb(15 26 19 / .52); }
 #root-prev svg { transform: scaleX(-1); }
 
 .daily-entry { margin-bottom: 12px; }
+.daily-shortcuts { display: flex; flex-wrap: wrap; gap: 8px; }
 #daily-notice:not(:empty), #daily-sentence { margin-top: 8px; }
 .daily-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
 #daily-exit { margin-top: 12px; border-color: transparent; background: transparent; color: var(--accent); }

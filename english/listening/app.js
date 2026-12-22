@@ -30,7 +30,7 @@ function videoId(input) {
 }
 
 function newClip(id) {
-  return { video: id, title: id === DEMO_ID ? "日常作息" : "", start: 0, end: 60, markers: [], transcripts: {}, completed: [], level: "", savedAt: null, rate: 1 };
+  return { video: id, title: id === DEMO_ID ? "日常作息" : "", start: 0, end: 60, markers: [], transcripts: {}, completed: [], reviewedDays: {}, level: "", savedAt: null, rate: 1 };
 }
 
 function keepTranscripts(markers, transcripts) {
@@ -51,6 +51,11 @@ function keepCompleted(start, markers, completed) {
     .filter((key) => completed.includes(key));
 }
 
+function keepReviewedDays(completed, days) {
+  return Object.fromEntries(completed.flatMap((key) =>
+    Number.isInteger(days?.[key]) ? [[key, days[key]]] : []));
+}
+
 function restoreClip(value) {
   if (!value || !/^[\w-]{11}$/.test(value.video ?? "") ||
       !Number.isFinite(value.start) || !Number.isFinite(value.end) ||
@@ -58,13 +63,15 @@ function restoreClip(value) {
   const markers = [...new Set(value.markers)]
     .filter((mark) => Number.isFinite(mark) && mark > value.start && mark <= value.end)
     .sort((a, b) => a - b);
+  const completed = keepCompleted(value.start, markers, value.completed);
   return {
     ...value,
     title: typeof value.title === "string" ? value.title : "",
     rate: [0.5, 0.75, 1].includes(value.rate) ? value.rate : 1,
     markers,
     transcripts: keepTranscripts(markers, value.transcripts),
-    completed: keepCompleted(value.start, markers, value.completed),
+    completed,
+    reviewedDays: keepReviewedDays(completed, value.reviewedDays),
     level: LEVELS.includes(value.level) ? value.level : "",
     savedAt: Number.isFinite(value.savedAt) && Math.abs(value.savedAt) <= 8.64e15 ? value.savedAt : null,
     end: markers.at(-1) ?? value.end,
@@ -77,6 +84,7 @@ function restore() {
     return {
       draft: restoreClip(data?.draft) ?? newClip(DEMO_ID),
       daily: data?.daily,
+      recall: data?.recall,
       saved: Array.isArray(data?.saved) ? data.saved.map(restoreClip).filter(Boolean) : [],
     };
   } catch {
@@ -88,8 +96,11 @@ const workspace = restore();
 let clip = workspace.draft;
 let saved = workspace.saved;
 let daily = workspace.daily;
+let recall = workspace.recall;
+let recalling = false;
+let recallPlayed = false;
 let practiceDraft = null;
-let dailySentence = null;
+let practiceSentence = null;
 let player;
 let connection = 0;
 let youtubeApi;
@@ -108,28 +119,36 @@ let libraryLevel = "";
 
 function persist() {
   clip.completed = keepCompleted(clip.start, clip.markers, clip.completed);
+  clip.reviewedDays = keepReviewedDays(clip.completed, clip.reviewedDays);
   try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify({ draft: practiceDraft ?? clip, saved, daily }));
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({ draft: practiceDraft ?? clip, saved, daily, recall }));
     return true;
   } catch {
     return false;
   }
 }
 
-function markCompleted(item, key) {
-  return { ...item, completed: [...new Set([...item.completed, key])] };
+function todayNumber() {
+  const now = new Date();
+  return Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / 86400000;
+}
+
+function withCompletion(item, key, checked) {
+  const completed = checked
+    ? [...new Set([...item.completed, key])]
+    : item.completed.filter((entry) => entry !== key);
+  const reviewedDays = { ...item.reviewedDays };
+  if (checked) reviewedDays[key] = todayNumber();
+  else delete reviewedDays[key];
+  return { ...item, completed, reviewedDays };
 }
 
 function setCompletion(key, checked) {
-  const update = (completed) => checked
-    ? [...new Set([...completed, key])]
-    : completed.filter((item) => item !== key);
-
-  clip.completed = update(clip.completed);
+  clip = withCompletion(clip, key, checked);
   renderSentenceProgress();
   const previousSaved = saved;
   saved = saved.map((item) => item.id === clip.id && keepCompleted(item.start, item.markers, [key]).length
-    ? { ...item, completed: update(item.completed) }
+    ? withCompletion(item, key, checked)
     : item);
 
   if (!persist()) {
@@ -178,7 +197,7 @@ function renderSentenceProgress() {
 function renderControls() {
   $("seek").disabled = !ready || !clip.markers.length;
   $("play-clip").disabled = !ready || !clip.markers.length;
-  $("daily-play").disabled = !ready || !dailySentence || duration < dailySentence.end;
+  $("daily-play").disabled = !ready || !practiceSentence || duration < practiceSentence.end;
   $("save").disabled = !clip.markers.length;
   $("clip-level").disabled = !clip.markers.length;
   $("save").textContent = clip.id ? "更新片段" : "儲存片段";
@@ -575,7 +594,7 @@ function updateVideoUrlField() {
 }
 
 function openClip(next) {
-  clip = { ...next, markers: [...next.markers], transcripts: { ...next.transcripts }, completed: [...next.completed] };
+  clip = { ...next, markers: [...next.markers], transcripts: { ...next.transcripts }, completed: [...next.completed], reviewedDays: { ...next.reviewedDays } };
   selected = clip.markers[0] ?? null;
   $("video-url").value = "https://youtu.be/" + clip.video;
   $("watch-link").href = "https://www.youtube.com/watch?v=" + clip.video;
@@ -609,20 +628,53 @@ function buildDailyPlan() {
   daily = { date, entries: plan };
 }
 
+function buildRecallPlan() {
+  const date = dailyDate();
+  if (recall?.date === date && recall.result) return;
+  const day = todayNumber();
+  const candidates = saved.flatMap((item) => item.id ? item.markers.flatMap((end, index) => {
+    const key = sentenceKey(item.start, item.markers, index);
+    const last = item.reviewedDays[key] ?? -Infinity;
+    return item.completed.includes(key) && last < day
+      ? [{ id: item.id, start: item.markers[index - 1] ?? item.start, end, last }]
+      : [];
+  }) : []);
+  const previous = recall?.date === date ? recall.entry : null;
+  const candidate = candidates.find(({ id, start, end }) =>
+    id === previous?.id && start === previous.start && end === previous.end)
+    ?? candidates.sort((left, right) => left.last === right.last ? 0 : left.last - right.last)[0];
+  recall = { date, entry: candidate ? { id: candidate.id, start: candidate.start, end: candidate.end } : null };
+}
+
 function renderDaily() {
-  const completed = daily.entries.filter((entry) => entry.done).length;
-  $("daily-progress").textContent = completed + "/" + daily.entries.length;
-  dailySentence = daily.entries.find((entry) => !entry.done) ?? null;
-  $("daily-done").hidden = !dailySentence;
-  $("daily-play").hidden = !dailySentence;
-  if (!dailySentence) {
-    $("daily-sentence").textContent = "今天練完了。";
+  if (recalling) {
+    $("daily-heading").textContent = "隔天回想 1 句";
+    $("daily-progress").textContent = recall.result ? "1/1" : "0/1";
+    practiceSentence = recall.result ? null : recall.entry;
+  } else {
+    const completed = daily.entries.filter((entry) => entry.done).length;
+    $("daily-heading").textContent = "今天練 3 句";
+    $("daily-progress").textContent = completed + "/" + daily.entries.length;
+    practiceSentence = daily.entries.find((entry) => !entry.done) ?? null;
+  }
+  $("daily-play").textContent = recalling ? "播放確認" : "重播這句";
+  $("daily-done").textContent = recalling ? "記得" : "完成這句";
+  $("daily-done").hidden = !practiceSentence || (recalling && !recallPlayed);
+  $("recall-forgot").hidden = !practiceSentence || !recalling || !recallPlayed;
+  $("daily-play").hidden = !practiceSentence;
+  if (!practiceSentence) {
+    $("daily-sentence").textContent = recalling && recall.result === "forgot"
+      ? "已標回未背，可從已存片段再練。"
+      : recalling ? "今天回想完成。" : "今天練完了。";
     return;
   }
-  const item = saved.find(({ id }) => id === dailySentence.id);
+  const item = saved.find(({ id }) => id === practiceSentence.id);
   if (clip.id !== item.id || clip === practiceDraft) openClip(item);
-  $("daily-sentence").textContent = (item.title || "YouTube 影片") + " · " +
-    rangeText(dailySentence.start, dailySentence.end);
+  const description = (item.title || "YouTube 影片") + " · " +
+    rangeText(practiceSentence.start, practiceSentence.end);
+  $("daily-sentence").textContent = recalling && !recallPlayed
+    ? "先試著唸出這一句。 " + description
+    : description;
   renderControls();
 }
 
@@ -641,6 +693,21 @@ function startDaily() {
       : "先儲存一段有標記句尾的影片。";
     return;
   }
+  enterPractice(false);
+}
+
+function startRecall() {
+  buildRecallPlan();
+  if (!recall.entry && !recall.result) {
+    $("daily-notice").textContent = "目前沒有可回想的句子，今天背完的句子明天就能回想。";
+    return;
+  }
+  enterPractice(true);
+}
+
+function enterPractice(useRecall) {
+  recalling = useRecall;
+  recallPlayed = false;
   $("daily-notice").textContent = "";
   $("daily-error").textContent = "";
   practiceDraft = clip;
@@ -652,20 +719,24 @@ function startDaily() {
   $("daily-heading").focus();
 }
 
-function finishDailySentence() {
-  if (!dailySentence) return;
-  const entry = dailySentence;
+function finishDailySentence(checked) {
+  if (!practiceSentence || (recalling && !recallPlayed)) return;
+  const entry = practiceSentence;
   const key = entry.start + ":" + entry.end;
   const previousSaved = saved;
   const previousDraft = practiceDraft;
-  saved = saved.map((item) => item.id === entry.id ? markCompleted(item, key) : item);
+  const previousRecall = recall;
+  saved = saved.map((item) => item.id === entry.id ? withCompletion(item, key, checked) : item);
   if (practiceDraft.id === entry.id &&
       keepCompleted(practiceDraft.start, practiceDraft.markers, [key]).length) {
-    practiceDraft = markCompleted(practiceDraft, key);
+    practiceDraft = withCompletion(practiceDraft, key, checked);
   }
-  entry.done = true;
+  if (recalling) recall = { ...recall, result: checked ? "remembered" : "forgot" };
+  else entry.done = true;
+
   if (!persist()) {
-    entry.done = false;
+    if (recalling) recall = previousRecall;
+    else entry.done = false;
     saved = previousSaved;
     practiceDraft = previousDraft;
     $("daily-error").textContent = "無法儲存背誦進度，請再試一次。";
@@ -675,16 +746,16 @@ function finishDailySentence() {
   playback = null;
   $("daily-error").textContent = "";
   renderDaily();
-  (dailySentence && !$("daily-play").disabled ? $("daily-play") : $("daily-heading")).focus();
+  (practiceSentence && !$("daily-play").disabled ? $("daily-play") : $("daily-heading")).focus();
 }
 
 function exitDaily() {
   const draft = practiceDraft;
   practiceDraft = null;
-  dailySentence = null;
+  practiceSentence = null;
   setDailyView(false);
   openClip(draft);
-  $("start-daily").focus();
+  $(recalling ? "start-recall" : "start-daily").focus();
 }
 
 function saveClip() {
@@ -698,6 +769,7 @@ function saveClip() {
     markers: [...clip.markers],
     transcripts: { ...clip.transcripts },
     completed: [...clip.completed],
+    reviewedDays: { ...clip.reviewedDays },
   };
   const previousSaved = saved;
   saved = [entry, ...saved.filter((item) => item.id !== id)];
@@ -888,10 +960,17 @@ $("next").addEventListener("click", () => {
 });
 $("retry").addEventListener("click", connect);
 $("start-daily").addEventListener("click", startDaily);
+$("start-recall").addEventListener("click", startRecall);
 $("daily-play").addEventListener("click", () => {
-  if (dailySentence) playRange(dailySentence.start, dailySentence.end);
+  if (!practiceSentence) return;
+  playRange(practiceSentence.start, practiceSentence.end);
+  if (recalling && !recallPlayed) {
+    recallPlayed = true;
+    renderDaily();
+  }
 });
-$("daily-done").addEventListener("click", finishDailySentence);
+$("daily-done").addEventListener("click", () => finishDailySentence(true));
+$("recall-forgot").addEventListener("click", () => finishDailySentence(false));
 $("daily-exit").addEventListener("click", exitDaily);
 $("save").addEventListener("click", saveClip);
 $("open-library").addEventListener("click", openLibrary);
