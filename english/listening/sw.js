@@ -1,14 +1,17 @@
 "use strict";
 
 const CACHE_PREFIX = "line-by-line-shell-";
-const CACHE = CACHE_PREFIX + "v35";
+const CACHE = CACHE_PREFIX + "v36";
 const SHELL = [
   "./index.html",
   "./roots.html",
-  "./roots.mjs?v=kept-word-1",
+  "./video.html",
+  "./today.mjs?v=today-1",
+  "./plan.mjs?v=today-1",
+  "./roots.mjs?v=today-1",
   "./word-families.mjs?v=root-origins-1",
-  "./styles.css?v=kept-word-1",
-  "./app.js?v=recall-one-1",
+  "./styles.css?v=today-1",
+  "./app.js?v=today-1",
   "./manifest.webmanifest",
   "./icon-192.png",
   "./icon-512.png",
@@ -38,6 +41,7 @@ self.addEventListener("activate", (event) => {
 self.addEventListener("fetch", (event) => {
   const { request } = event;
   const url = new URL(request.url);
+  url.hash = "";
   if (request.method !== "GET" || url.origin !== self.location.origin) return;
 
   const withinApp = request.url.startsWith(self.registration.scope);
@@ -50,8 +54,8 @@ self.addEventListener("fetch", (event) => {
     try {
       return await fetch(request);
     } catch {
-      const roots = new URL("./roots.html", self.registration.scope).pathname;
-      const fallback = url.pathname === roots ? "./roots.html" : "./index.html";
+      const fallback = ["./roots.html", "./video.html"].find(path =>
+        new URL(path, self.registration.scope).pathname === url.pathname) ?? "./index.html";
       return (await cache.match(isPage ? fallback : request)) ?? Response.error();
     }
   })());

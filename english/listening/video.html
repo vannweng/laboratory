@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#eceae5" data-light="#eceae5" data-dark="#1c1a17">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>一天一英文｜生活實驗室</title>
+  <link rel="icon" href="./icon-192.png">
+  <link rel="apple-touch-icon" href="./icon-192.png">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <script src="./theme.js"></script>
+  <link rel="stylesheet" href="./styles.css?v=today-1">
+  <script src="./app.js?v=today-1" type="module"></script>
+  <link rel="stylesheet" href="../../assets/palette.css?v=warm-2">
+  <link rel="stylesheet" href="../../assets/site-header.css?v=work-type-1">
+</head>
+<body>
+  <!-- site-header:start -->
+<header class="lab-header">
+  <div class="lab-header__top">
+    <a class="lab-header__brand" href="../../" aria-label="生活實驗室首頁">
+      <svg aria-hidden="true" focusable="false"><use href="../../assets/iconoven.svg#leaf"></use></svg><span>生活實驗室</span>
+    </a>
+    <div class="lab-header__nav">
+      <button type="button" class="lab-header__theme" data-theme-toggle aria-label="切換至暗色模式" aria-pressed="false">
+        <span class="lab-header__light"><svg aria-hidden="true" focusable="false"><use href="../../assets/iconoven.svg#sun"></use></svg></span>
+        <span class="lab-header__dark"><svg aria-hidden="true" focusable="false"><use href="../../assets/iconoven.svg#moon"></use></svg></span>
+      </button>
+    </div>
+  </div>
+  <nav class="lab-header__project" aria-label="作品導覽">
+    <a href="../../#works"><span aria-hidden="true">←</span> 回所有作品</a>
+    <a href="../notes.html">專案筆記</a>
+  </nav>
+</header>
+<!-- site-header:end -->
+
+  <main>
+    <div class="practice-heading lab-work-intro">
+      <div class="practice-title-row">
+        <h1 class="lab-work-title">一天一英文</h1>
+        <button type="button" id="open-library">
+          <svg aria-hidden="true" focusable="false"><use href="../../assets/iconoven.svg#book-open"></use></svg>
+          已存片段
+        </button>
+      </div>
+    </div>
+    <nav class="english-tabs" aria-label="練習方式">
+      <a href="./">今日練習</a>
+      <a href="./video.html" aria-current="page">影片練習</a>
+      <a href="./roots.html">每日字根</a>
+    </nav>
+    <button type="button" id="install" hidden>安裝</button>
+    <div class="daily-entry" id="daily-entry">
+      <div class="daily-shortcuts">
+        <button type="button" id="start-daily">今天練 3 句</button>
+        <button type="button" id="start-recall">隔天回想 1 句</button>
+      </div>
+      <p class="muted" id="daily-notice" role="status"></p>
+    </div>
+    <form id="video-form" class="source" novalidate>
+      <div class="source-label">
+        <label for="video-url">YouTube 連結</label>
+        <a id="watch-link" target="_blank" rel="noopener noreferrer">在 YouTube 開啟 ↗</a>
+      </div>
+      <div class="source-controls">
+        <div class="video-url-field">
+          <input id="video-url" type="url" autocomplete="url" spellcheck="false" required aria-describedby="url-error">
+          <button type="button" id="clear-video-url" aria-label="清除 YouTube 連結" hidden>×</button>
+        </div>
+        <button type="submit">載入影片</button>
+      </div>
+      <p class="error" id="url-error" role="alert" hidden></p>
+    </form>
+
+    <div class="workspace">
+      <div class="main-column">
+        <section class="panel player-panel" aria-label="影片播放">
+          <div class="video-frame" id="video-frame">
+            <div id="player-host"></div>
+            <div class="player-message" id="player-message">
+              <p id="player-status" role="status">正在連線至 YouTube…</p>
+              <button type="button" id="retry" hidden>重新連線</button>
+            </div>
+          </div>
+          <div class="play-controls">
+            <fieldset class="speeds">
+              <legend>播放速度</legend>
+              <div id="rates" class="segments">
+                <button type="button" data-rate="1" aria-pressed="true" disabled>1×</button>
+                <button type="button" data-rate="0.75" aria-pressed="false" disabled>0.75×</button>
+                <button type="button" data-rate="0.5" aria-pressed="false" disabled>0.5×</button>
+              </div>
+            </fieldset>
+            <button type="button" id="play-clip" disabled><span aria-hidden="true">▶</span> 播放片段</button>
+          </div>
+        </section>
+
+        <section class="panel clip-panel" id="clip-panel" aria-labelledby="clip-heading">
+          <header class="section-title">
+            <h2 id="clip-heading">練習片段</h2>
+            <span class="duration clock" id="clip-duration"></span>
+          </header>
+
+          <div class="timeline">
+            <div class="timeline-times">
+              <output class="clock" id="position">—</output>
+              <span class="clock" id="timeline-range"></span>
+            </div>
+            <div class="scrubber" id="clip-scrubber" hidden>
+              <div class="track" aria-hidden="true"><div id="progress"></div><div id="timeline-markers"></div></div>
+              <input id="seek" type="range" step="0.1" aria-label="片段內播放位置" disabled>
+            </div>
+          </div>
+
+          <p class="clip-guide" id="clip-guide">播放影片，到想練的位置按「這裡開始」，聽到一句講完就標記句尾。</p>
+          <div class="mark-actions" aria-describedby="clip-guide">
+            <button type="button" id="set-start" disabled>這裡開始</button>
+            <button type="button" class="primary mark-button" id="mark" disabled><span aria-hidden="true">＋</span> 標記句尾</button>
+          </div>
+          <p id="feedback" role="status" class="feedback"></p>
+        </section>
+      </div>
+
+      <aside class="panel sentence-panel" id="sentence-panel" aria-labelledby="sentence-heading">
+        <header class="section-title">
+          <h2 id="sentence-heading">逐句練習</h2>
+          <div class="sentence-heading-options">
+            <label id="unmemorized-option" hidden><input id="only-unmemorized" type="checkbox">只練未背</label>
+            <span class="muted" id="sentence-count"></span>
+          </div>
+        </header>
+        <div class="empty" id="empty">
+          <p>標記句尾後，就可以在這裡逐句重播。</p>
+        </div>
+        <ol id="sentences"></ol>
+        <div class="sentence-actions" id="sentence-actions" hidden>
+          <button type="button" id="repeat" aria-pressed="false">重複播放</button>
+          <button type="button" id="replay">重播這句</button>
+          <button type="button" id="next">下一句 <span aria-hidden="true">→</span></button>
+        </div>
+        <div class="save-actions">
+          <select id="clip-level" aria-label="片段程度" disabled>
+            <option value="">未分類</option>
+            <option>A0</option>
+            <option>A1</option>
+            <option>A2</option>
+          </select>
+          <button type="button" class="primary save-button" id="save" disabled>儲存片段</button>
+        </div>
+        <p id="save-status" role="status" class="feedback"></p>
+      </aside>
+
+      <aside class="panel sentence-panel" id="daily-panel" aria-labelledby="daily-heading" hidden>
+        <header class="section-title">
+          <h2 id="daily-heading" tabindex="-1">今天練 3 句</h2>
+          <span id="daily-progress" class="muted clock" role="status"></span>
+        </header>
+        <p id="daily-sentence" class="muted"></p>
+        <label id="memorized-option" hidden><input id="memorized" type="checkbox"> 已背熟</label>
+        <div class="daily-actions">
+          <button type="button" id="daily-play" disabled>重播這句</button>
+          <button type="button" class="primary" id="daily-done">完成這句</button>
+          <button type="button" id="recall-forgot" hidden>標回未背</button>
+        </div>
+        <button type="button" id="daily-exit">返回影片練習</button>
+        <p id="daily-error" class="feedback" role="status"></p>
+      </aside>
+    </div>
+  </main>
+
+  <dialog id="library" aria-labelledby="library-heading">
+    <div class="section-title">
+      <h2 id="library-heading">已存片段</h2>
+      <form method="dialog">
+        <button class="library-close" type="submit" aria-label="返回練習">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="m6 6 12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </form>
+    </div>
+    <div id="library-filters" class="library-filters" role="group" aria-label="依程度篩選片段">
+      <button type="button" data-level="" aria-pressed="true">全部</button>
+      <button type="button" data-level="A0" aria-pressed="false">A0</button>
+      <button type="button" data-level="A1" aria-pressed="false">A1</button>
+      <button type="button" data-level="A2" aria-pressed="false">A2</button>
+    </div>
+    <p class="muted" id="library-empty" role="status"></p>
+    <p class="feedback" id="library-status" role="status"></p>
+    <ul id="saved-clips"></ul>
+    <template id="delete-saved-template">
+      <button class="saved-delete" type="button" title="刪除片段">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d="M4.5 6.75h15M9 6.75V4h6v2.75m3 0-1 13H7l-1-13m4 4v5.5m4-5.5v5.5"
+                fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+    </template>
+  </dialog>
+</body>
+</html>

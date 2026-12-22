@@ -1,4 +1,5 @@
-"use strict";
+import { todayNumber, dailyDate, followPlan, recallPlan } from "./plan.mjs?v=today-1";
+const route = new URLSearchParams(location.search);
 
 const DEMO_ID = "ri2uKTpw4lQ";
 const STORAGE_KEY = "line-by-line-v1";
@@ -126,11 +127,6 @@ function persist() {
   } catch {
     return false;
   }
-}
-
-function todayNumber() {
-  const now = new Date();
-  return Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / 86400000;
 }
 
 function withCompletion(item, key, checked) {
@@ -605,47 +601,6 @@ function openClip(next) {
   renderClip();
 }
 
-function dailyDate() {
-  const now = new Date();
-  return [now.getFullYear(), now.getMonth() + 1, now.getDate()].join("-");
-}
-
-function buildDailyPlan() {
-  const date = dailyDate();
-  const entries = saved.flatMap((item) => item.id ? item.markers.map((end, index) => ({
-    id: item.id,
-    start: item.markers[index - 1] ?? item.start,
-    end,
-    done: item.completed.includes(sentenceKey(item.start, item.markers, index)),
-  })) : []);
-  const matches = (left, right) => left.id === right?.id && left.start === right.start && left.end === right.end;
-  const previous = daily?.date === date && Array.isArray(daily.entries) ? daily.entries.slice(0, 3) : [];
-  const plan = previous.map((entry) => entries.find((candidate) => matches(candidate, entry))).filter(Boolean);
-  for (const entry of entries) {
-    if (plan.length >= 3) break;
-    if (!entry.done && !plan.some((candidate) => matches(candidate, entry))) plan.push(entry);
-  }
-  daily = { date, entries: plan };
-}
-
-function buildRecallPlan() {
-  const date = dailyDate();
-  if (recall?.date === date && recall.result) return;
-  const day = todayNumber();
-  const candidates = saved.flatMap((item) => item.id ? item.markers.flatMap((end, index) => {
-    const key = sentenceKey(item.start, item.markers, index);
-    const last = item.reviewedDays[key] ?? -Infinity;
-    return item.completed.includes(key) && last < day
-      ? [{ id: item.id, start: item.markers[index - 1] ?? item.start, end, last }]
-      : [];
-  }) : []);
-  const previous = recall?.date === date ? recall.entry : null;
-  const candidate = candidates.find(({ id, start, end }) =>
-    id === previous?.id && start === previous.start && end === previous.end)
-    ?? candidates.sort((left, right) => left.last === right.last ? 0 : left.last - right.last)[0];
-  recall = { date, entry: candidate ? { id: candidate.id, start: candidate.start, end: candidate.end } : null };
-}
-
 function renderDaily() {
   if (recalling) {
     $("daily-heading").textContent = "隔天回想 1 句";
@@ -653,12 +608,14 @@ function renderDaily() {
     practiceSentence = recall.result ? null : recall.entry;
   } else {
     const completed = daily.entries.filter((entry) => entry.done).length;
-    $("daily-heading").textContent = "今天練 3 句";
+    $("daily-heading").textContent = "跟讀 " + daily.entries.length + " 句";
     $("daily-progress").textContent = completed + "/" + daily.entries.length;
     practiceSentence = daily.entries.find((entry) => !entry.done) ?? null;
   }
+  $("memorized-option").hidden = recalling || !practiceSentence;
+  $("memorized").checked = false;
   $("daily-play").textContent = recalling ? "播放確認" : "重播這句";
-  $("daily-done").textContent = recalling ? "記得" : "完成這句";
+  $("daily-done").textContent = recalling ? "記得" : "已跟讀";
   $("daily-done").hidden = !practiceSentence || (recalling && !recallPlayed);
   $("recall-forgot").hidden = !practiceSentence || !recalling || !recallPlayed;
   $("daily-play").hidden = !practiceSentence;
@@ -674,7 +631,7 @@ function renderDaily() {
     rangeText(practiceSentence.start, practiceSentence.end);
   $("daily-sentence").textContent = recalling && !recallPlayed
     ? "先試著唸出這一句。 " + description
-    : description;
+    : recalling ? "跟讀一次，再確認是否記得。 " + description : description;
   renderControls();
 }
 
@@ -686,7 +643,7 @@ function setDailyView(active) {
 }
 
 function startDaily() {
-  buildDailyPlan();
+  daily = followPlan(saved, daily);
   if (!daily.entries.length) {
     $("daily-notice").textContent = saved.length
       ? "已存片段都背完了。"
@@ -697,7 +654,7 @@ function startDaily() {
 }
 
 function startRecall() {
-  buildRecallPlan();
+  recall = recallPlan(saved, recall);
   if (!recall.entry && !recall.result) {
     $("daily-notice").textContent = "目前沒有可回想的句子，今天背完的句子明天就能回想。";
     return;
@@ -721,6 +678,10 @@ function enterPractice(useRecall) {
 
 function finishDailySentence(checked) {
   if (!practiceSentence || (recalling && !recallPlayed)) return;
+  if ((recalling ? recall : daily).date !== dailyDate()) {
+    location.replace("./");
+    return;
+  }
   const entry = practiceSentence;
   const key = entry.start + ":" + entry.end;
   const previousSaved = saved;
@@ -745,11 +706,16 @@ function finishDailySentence(checked) {
   if (ready) player.pauseVideo();
   playback = null;
   $("daily-error").textContent = "";
+  if (recalling && route.has("recall")) {
+    location.replace("./?words");
+    return;
+  }
   renderDaily();
   (practiceSentence && !$("daily-play").disabled ? $("daily-play") : $("daily-heading")).focus();
 }
 
 function exitDaily() {
+  if (route.has("recall") || route.has("extra")) { location.replace("./"); return; }
   const draft = practiceDraft;
   practiceDraft = null;
   practiceSentence = null;
@@ -969,7 +935,7 @@ $("daily-play").addEventListener("click", () => {
     renderDaily();
   }
 });
-$("daily-done").addEventListener("click", () => finishDailySentence(true));
+$("daily-done").addEventListener("click", () => finishDailySentence(recalling || $("memorized").checked));
 $("recall-forgot").addEventListener("click", () => finishDailySentence(false));
 $("daily-exit").addEventListener("click", exitDaily);
 $("save").addEventListener("click", saveClip);
@@ -990,5 +956,10 @@ if ("serviceWorker" in navigator) {
   navigator.serviceWorker.register("./sw.js").catch((error) => console.warn("PWA", error));
 }
 
-openClip(clip);
+if (route.has("recall") || route.has("extra")) {
+  $("daily-exit").textContent = "回今日練習";
+  if (route.has("recall")) startRecall();
+  else startDaily();
+  if (!practiceDraft || !practiceSentence) openClip(clip);
+} else openClip(clip);
 setInterval(watchPosition, 75);

@@ -30,9 +30,8 @@ function civilDay() {
 function readKeptWords() {
   try {
     const stored = JSON.parse(localStorage.getItem(keptKey));
-    const today = civilDay();
-    return Object.fromEntries([today - 1, today].flatMap((key) =>
-      validWords.has(stored?.[key]) ? [[key, stored[key]]] : []));
+    return Object.fromEntries(Object.entries(stored ?? {}).filter(([key, value]) =>
+      Number.isInteger(Number(key)) && validWords.has(value)));
   } catch {
     return {};
   }

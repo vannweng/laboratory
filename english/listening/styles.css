@@ -324,7 +324,7 @@ dialog::backdrop { background: rgb(15 26 19 / .52); }
 
 .english-tabs {
   display: flex;
-  gap: 24px;
+  gap: clamp(10px, 4vw, 24px);
   margin-bottom: 10px;
   border-bottom: 1px solid var(--border);
 }
@@ -457,3 +457,46 @@ dialog::backdrop { background: rgb(15 26 19 / .52); }
 #daily-notice:not(:empty), #daily-sentence { margin-top: 8px; }
 .daily-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
 #daily-exit { margin-top: 12px; border-color: transparent; background: transparent; color: var(--accent); }
+
+.today { max-width: 580px; margin: 28px auto; }
+.today .section-title { margin-bottom: 14px; font-variant-numeric: tabular-nums; }
+.today h2, .task { font-family: "Noto Serif TC", serif; }
+.today .task {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  min-height: 64px;
+  padding: 0 4px;
+  border: 0;
+  border-bottom: 1px solid var(--border);
+  border-radius: 0;
+  background: transparent;
+  color: var(--ink);
+  font-size: 1rem;
+  text-decoration: none;
+  font-weight: 500;
+}
+.task span + span { margin-left: auto; font: 14px system-ui; font-variant-numeric: tabular-nums; color: var(--muted); }
+.task::after {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border: solid var(--accent);
+  border-width: 1.5px 1.5px 0 0;
+  transform: rotate(45deg);
+}
+.more ~ a::after { margin-left: auto; }
+.today .done { opacity: 1; color: var(--muted); }
+.done::after { width: 6px; height: 12px; border-width: 0 2px 2px 0; }
+.task[href]:hover, .today button.task:enabled:hover { background: var(--tint); }
+#begin, #finished { width: 100%; margin-top: 24px; text-align: center; }
+#finished { color: var(--accent); }
+.today .more { font-size: .95rem; color: var(--muted); margin: 44px 0 4px; }
+.prompt { display: grid; justify-items: center; gap: 10px; padding: 32px 0; text-align: center; }
+#word { font: 500 clamp(28px, 7vw, 38px) Georgia, serif; margin: 0; overflow-wrap: anywhere; max-width: 100%; }
+#example { font-size: 14px; }
+.answers { display: flex; gap: 12px; }
+.answers button { flex: 1; }
+#back { display: block; margin: 16px auto; border: none; background: transparent; color: var(--accent); }
+#memorized-option { display: flex; align-items: center; gap: 6px; min-height: 44px; }

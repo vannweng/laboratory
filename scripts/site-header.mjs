@@ -8,6 +8,7 @@ const projects = ['home-buying', 'investment', 'english', 'reading', 'fire', 're
 const pages = [
   { path: 'index.html', home: true },
   { path: 'english/listening/roots.html', notes: 'english/notes.html' },
+  { path: 'english/listening/video.html', notes: 'english/notes.html' },
   ...projects.flatMap((project) => [
     { path: project === 'english' ? 'english/listening/index.html' : `${project}/index.html`, notes: `${project}/notes.html` },
     { path: `${project}/notes.html` },
