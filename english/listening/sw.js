@@ -1,10 +1,13 @@
 "use strict";
 
 const CACHE_PREFIX = "line-by-line-shell-";
-const CACHE = CACHE_PREFIX + "v23";
+const CACHE = CACHE_PREFIX + "v24";
 const SHELL = [
   "./index.html",
-  "./styles.css?v=delete-clip-1",
+  "./roots.html",
+  "./roots.mjs?v=daily-roots-1",
+  "./word-families.mjs?v=daily-roots-1",
+  "./styles.css?v=daily-roots-1",
   "./app.js?v=delete-clip-1",
   "./manifest.webmanifest",
   "./icon-192.png",
@@ -47,7 +50,9 @@ self.addEventListener("fetch", (event) => {
     try {
       return await fetch(request);
     } catch {
-      return (await cache.match(isPage ? "./index.html" : request)) ?? Response.error();
+      const roots = new URL("./roots.html", self.registration.scope).pathname;
+      const fallback = url.pathname === roots ? "./roots.html" : "./index.html";
+      return (await cache.match(isPage ? fallback : request)) ?? Response.error();
     }
   })());
 });

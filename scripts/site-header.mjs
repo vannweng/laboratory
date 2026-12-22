@@ -7,6 +7,7 @@ const root = new URL('../', import.meta.url);
 const projects = ['home-buying', 'investment', 'english', 'reading', 'fire', 'rebalance', 'inspiration', 'fertility'];
 const pages = [
   { path: 'index.html', home: true },
+  { path: 'english/listening/roots.html', notes: 'english/notes.html' },
   ...projects.flatMap((project) => [
     { path: project === 'english' ? 'english/listening/index.html' : `${project}/index.html`, notes: `${project}/notes.html` },
     { path: `${project}/notes.html` },

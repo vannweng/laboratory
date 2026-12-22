@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#eceae5" data-light="#eceae5" data-dark="#1c1a17">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>每日字根｜一天一英文｜生活實驗室</title>
+  <link rel="icon" href="./icon-192.png">
+  <link rel="apple-touch-icon" href="./icon-192.png">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <script src="./theme.js"></script>
+  <link rel="stylesheet" href="./styles.css?v=daily-roots-1">
+  <script type="module" src="./roots.mjs?v=daily-roots-1"></script>
+  <link rel="stylesheet" href="../../assets/palette.css?v=warm-2">
+  <link rel="stylesheet" href="../../assets/site-header.css?v=work-type-1">
+</head>
+<body>
+  <!-- site-header:start -->
+<header class="lab-header">
+  <div class="lab-header__top">
+    <a class="lab-header__brand" href="../../" aria-label="生活實驗室首頁">
+      <svg aria-hidden="true" focusable="false"><use href="../../assets/iconoven.svg#leaf"></use></svg><span>生活實驗室</span>
+    </a>
+    <div class="lab-header__nav">
+      <button type="button" class="lab-header__theme" data-theme-toggle aria-label="切換至暗色模式" aria-pressed="false">
+        <span class="lab-header__light"><svg aria-hidden="true" focusable="false"><use href="../../assets/iconoven.svg#sun"></use></svg></span>
+        <span class="lab-header__dark"><svg aria-hidden="true" focusable="false"><use href="../../assets/iconoven.svg#moon"></use></svg></span>
+      </button>
+    </div>
+  </div>
+  <nav class="lab-header__project" aria-label="作品導覽">
+    <a href="../../#works"><span aria-hidden="true">←</span> 回所有作品</a>
+    <a href="../notes.html">專案筆記</a>
+  </nav>
+</header>
+<!-- site-header:end -->
+
+  <main>
+    <div class="practice-heading lab-work-intro">
+      <h1 class="lab-work-title">一天一英文</h1>
+    </div>
+    <nav class="english-tabs" aria-label="練習方式">
+      <a href="./">影片練習</a>
+      <a href="./roots.html" aria-current="page">每日字根</a>
+    </nav>
+    <section class="root-lesson" aria-labelledby="root-title">
+      <header class="root-controls">
+        <time class="muted" id="root-date"></time>
+        <div class="root-options">
+          <select id="root-level" aria-label="單字程度">
+            <option value="all">全部程度</option>
+            <option value="A1">A1</option>
+            <option value="A2">A2</option>
+          </select>
+          <button type="button" id="root-reveal" aria-pressed="false">顯示中文</button>
+        </div>
+      </header>
+      <div class="root-tree">
+        <div class="root-tag">
+          <p id="root-kind" class="muted"></p>
+          <h2 id="root-title" lang="en"></h2>
+        </div>
+        <ol id="root-words" class="root-words"></ol>
+      </div>
+      <nav class="root-navigation" aria-label="字根組別">
+        <button type="button" id="root-prev">上一組</button>
+        <button type="button" id="root-today" disabled>回今天</button>
+        <button type="button" id="root-next">下一組</button>
+      </nav>
+      <p id="root-status" class="feedback" role="status"></p>
+      <noscript><p>請啟用 JavaScript 查看每日字根。</p></noscript>
+    </section>
+  </main>
+  <template id="root-speaker">
+    <button class="root-speaker" type="button">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <path d="M4 9v6h4l4 4V5L8 9H4Zm11 0a4 4 0 0 1 0 6m2-8a7 7 0 0 1 0 10"
+              fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </button>
+  </template>
+</body>
+</html>
