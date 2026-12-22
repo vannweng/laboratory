@@ -371,7 +371,7 @@ dialog::backdrop { background: rgb(15 26 19 / .52); }
 .root-tag h2 {
   margin-top: 2px;
   color: var(--root-accent);
-  font-size: clamp(1.81125rem, 6.93vw, 3.15rem);
+  font-size: clamp(1.3584rem, 5.1975vw, 2.3625rem);
   overflow-wrap: anywhere;
 }
 .root-origin { margin-top: 4px; }
@@ -390,13 +390,13 @@ dialog::backdrop { background: rgb(15 26 19 / .52); }
 .root-words li > div { min-width: 0; }
 .root-word {
   color: var(--ink);
-  font-size: clamp(1.68rem, 4.5vw, 2.325rem);
+  font-size: clamp(1.26rem, 3.375vw, 1.74375rem);
   font-weight: 700;
   overflow-wrap: anywhere;
 }
 .root-word mark { color: var(--root-accent); background: transparent; }
 .root-meaning { display: block; }
-.root-example { margin-top: 2px; font-size: 1.5rem; overflow-wrap: anywhere; }
+.root-example { margin-top: 2px; font-size: .75rem; overflow-wrap: anywhere; }
 .root-speaker { flex: 0 0 44px; padding: 0; border-color: transparent; background: transparent; }
 .root-speaker svg { display: block; width: 22px; height: 22px; margin-inline: auto; }
 .root-navigation { justify-content: space-between; }
