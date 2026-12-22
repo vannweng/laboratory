@@ -427,3 +427,8 @@ dialog::backdrop { background: rgb(15 26 19 / .52); }
 }
 .root-arrow svg { width: 20px; height: 20px; }
 #root-prev svg { transform: scaleX(-1); }
+
+.daily-entry { margin-bottom: 12px; }
+#daily-notice:not(:empty), #daily-sentence { margin-top: 8px; }
+.daily-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+#daily-exit { margin-top: 12px; border-color: transparent; background: transparent; color: var(--accent); }

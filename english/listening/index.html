@@ -10,8 +10,8 @@
   <link rel="apple-touch-icon" href="./icon-192.png">
   <link rel="manifest" href="./manifest.webmanifest">
   <script src="./theme.js"></script>
-  <link rel="stylesheet" href="./styles.css?v=root-arrows-1">
-  <script src="./app.js?v=delete-clip-1" defer></script>
+  <link rel="stylesheet" href="./styles.css?v=daily-three-1">
+  <script src="./app.js?v=daily-three-1" defer></script>
   <link rel="stylesheet" href="../../assets/palette.css?v=warm-2">
   <link rel="stylesheet" href="../../assets/site-header.css?v=work-type-1">
 </head>
@@ -51,6 +51,10 @@
       <a href="./roots.html">每日字根</a>
     </nav>
     <button type="button" id="install" hidden>安裝</button>
+    <div class="daily-entry" id="daily-entry">
+      <button type="button" id="start-daily">今天練 3 句</button>
+      <p class="muted" id="daily-notice" role="status"></p>
+    </div>
     <form id="video-form" class="source" novalidate>
       <div class="source-label">
         <label for="video-url">YouTube 連結</label>
@@ -89,7 +93,7 @@
           </div>
         </section>
 
-        <section class="panel clip-panel" aria-labelledby="clip-heading">
+        <section class="panel clip-panel" id="clip-panel" aria-labelledby="clip-heading">
           <header class="section-title">
             <h2 id="clip-heading">練習片段</h2>
             <span class="duration clock" id="clip-duration"></span>
@@ -115,7 +119,7 @@
         </section>
       </div>
 
-      <aside class="panel sentence-panel" aria-labelledby="sentence-heading">
+      <aside class="panel sentence-panel" id="sentence-panel" aria-labelledby="sentence-heading">
         <header class="section-title">
           <h2 id="sentence-heading">逐句練習</h2>
           <div class="sentence-heading-options">
@@ -142,6 +146,20 @@
           <button type="button" class="primary save-button" id="save" disabled>儲存片段</button>
         </div>
         <p id="save-status" role="status" class="feedback"></p>
+      </aside>
+
+      <aside class="panel sentence-panel" id="daily-panel" aria-labelledby="daily-heading" hidden>
+        <header class="section-title">
+          <h2 id="daily-heading" tabindex="-1">今天練 3 句</h2>
+          <span id="daily-progress" class="muted clock" role="status"></span>
+        </header>
+        <p id="daily-sentence" class="muted"></p>
+        <div class="daily-actions">
+          <button type="button" id="daily-play" disabled>重播這句</button>
+          <button type="button" class="primary" id="daily-done">完成這句</button>
+        </div>
+        <button type="button" id="daily-exit">返回影片練習</button>
+        <p id="daily-error" class="feedback" role="status"></p>
       </aside>
     </div>
   </main>

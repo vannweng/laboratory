@@ -76,6 +76,7 @@ function restore() {
     const data = JSON.parse(localStorage.getItem(STORAGE_KEY));
     return {
       draft: restoreClip(data?.draft) ?? newClip(DEMO_ID),
+      daily: data?.daily,
       saved: Array.isArray(data?.saved) ? data.saved.map(restoreClip).filter(Boolean) : [],
     };
   } catch {
@@ -86,6 +87,9 @@ function restore() {
 const workspace = restore();
 let clip = workspace.draft;
 let saved = workspace.saved;
+let daily = workspace.daily;
+let practiceDraft = null;
+let dailySentence = null;
 let player;
 let connection = 0;
 let youtubeApi;
@@ -105,11 +109,15 @@ let libraryLevel = "";
 function persist() {
   clip.completed = keepCompleted(clip.start, clip.markers, clip.completed);
   try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify({ draft: clip, saved }));
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({ draft: practiceDraft ?? clip, saved, daily }));
     return true;
   } catch {
     return false;
   }
+}
+
+function markCompleted(item, key) {
+  return { ...item, completed: [...new Set([...item.completed, key])] };
 }
 
 function setCompletion(key, checked) {
@@ -170,6 +178,7 @@ function renderSentenceProgress() {
 function renderControls() {
   $("seek").disabled = !ready || !clip.markers.length;
   $("play-clip").disabled = !ready || !clip.markers.length;
+  $("daily-play").disabled = !ready || !dailySentence || duration < dailySentence.end;
   $("save").disabled = !clip.markers.length;
   $("clip-level").disabled = !clip.markers.length;
   $("save").textContent = clip.id ? "更新片段" : "儲存片段";
@@ -577,6 +586,107 @@ function openClip(next) {
   renderClip();
 }
 
+function dailyDate() {
+  const now = new Date();
+  return [now.getFullYear(), now.getMonth() + 1, now.getDate()].join("-");
+}
+
+function buildDailyPlan() {
+  const date = dailyDate();
+  const entries = saved.flatMap((item) => item.id ? item.markers.map((end, index) => ({
+    id: item.id,
+    start: item.markers[index - 1] ?? item.start,
+    end,
+    done: item.completed.includes(sentenceKey(item.start, item.markers, index)),
+  })) : []);
+  const matches = (left, right) => left.id === right?.id && left.start === right.start && left.end === right.end;
+  const previous = daily?.date === date && Array.isArray(daily.entries) ? daily.entries.slice(0, 3) : [];
+  const plan = previous.map((entry) => entries.find((candidate) => matches(candidate, entry))).filter(Boolean);
+  for (const entry of entries) {
+    if (plan.length >= 3) break;
+    if (!entry.done && !plan.some((candidate) => matches(candidate, entry))) plan.push(entry);
+  }
+  daily = { date, entries: plan };
+}
+
+function renderDaily() {
+  const completed = daily.entries.filter((entry) => entry.done).length;
+  $("daily-progress").textContent = completed + "/" + daily.entries.length;
+  dailySentence = daily.entries.find((entry) => !entry.done) ?? null;
+  $("daily-done").hidden = !dailySentence;
+  $("daily-play").hidden = !dailySentence;
+  if (!dailySentence) {
+    $("daily-sentence").textContent = "今天練完了。";
+    return;
+  }
+  const item = saved.find(({ id }) => id === dailySentence.id);
+  if (clip.id !== item.id || clip === practiceDraft) openClip(item);
+  $("daily-sentence").textContent = (item.title || "YouTube 影片") + " · " +
+    rangeText(dailySentence.start, dailySentence.end);
+  renderControls();
+}
+
+function setDailyView(active) {
+  for (const id of ["daily-entry", "open-library", "video-form", "clip-panel", "sentence-panel", "play-clip"]) {
+    $(id).hidden = active;
+  }
+  $("daily-panel").hidden = !active;
+}
+
+function startDaily() {
+  buildDailyPlan();
+  if (!daily.entries.length) {
+    $("daily-notice").textContent = saved.length
+      ? "已存片段都背完了。"
+      : "先儲存一段有標記句尾的影片。";
+    return;
+  }
+  $("daily-notice").textContent = "";
+  $("daily-error").textContent = "";
+  practiceDraft = clip;
+  if (ready) player.pauseVideo();
+  playback = null;
+  setDailyView(true);
+  persist();
+  renderDaily();
+  $("daily-heading").focus();
+}
+
+function finishDailySentence() {
+  if (!dailySentence) return;
+  const entry = dailySentence;
+  const key = entry.start + ":" + entry.end;
+  const previousSaved = saved;
+  const previousDraft = practiceDraft;
+  saved = saved.map((item) => item.id === entry.id ? markCompleted(item, key) : item);
+  if (practiceDraft.id === entry.id &&
+      keepCompleted(practiceDraft.start, practiceDraft.markers, [key]).length) {
+    practiceDraft = markCompleted(practiceDraft, key);
+  }
+  entry.done = true;
+  if (!persist()) {
+    entry.done = false;
+    saved = previousSaved;
+    practiceDraft = previousDraft;
+    $("daily-error").textContent = "無法儲存背誦進度，請再試一次。";
+    return;
+  }
+  if (ready) player.pauseVideo();
+  playback = null;
+  $("daily-error").textContent = "";
+  renderDaily();
+  (dailySentence && !$("daily-play").disabled ? $("daily-play") : $("daily-heading")).focus();
+}
+
+function exitDaily() {
+  const draft = practiceDraft;
+  practiceDraft = null;
+  dailySentence = null;
+  setDailyView(false);
+  openClip(draft);
+  $("start-daily").focus();
+}
+
 function saveClip() {
   const previous = clip.id;
   const previousSavedAt = clip.savedAt;
@@ -777,6 +887,12 @@ $("next").addEventListener("click", () => {
   if (end !== undefined) playSentence(end);
 });
 $("retry").addEventListener("click", connect);
+$("start-daily").addEventListener("click", startDaily);
+$("daily-play").addEventListener("click", () => {
+  if (dailySentence) playRange(dailySentence.start, dailySentence.end);
+});
+$("daily-done").addEventListener("click", finishDailySentence);
+$("daily-exit").addEventListener("click", exitDaily);
 $("save").addEventListener("click", saveClip);
 $("open-library").addEventListener("click", openLibrary);
 
