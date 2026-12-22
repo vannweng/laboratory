@@ -39,6 +39,7 @@
 
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
+html { scrollbar-gutter: stable; }
 body { margin: 0; }
 button, input, select { font: inherit; color: inherit; }
 button {
@@ -62,7 +63,8 @@ h2 { font-size: 1.2rem; line-height: 1.35; }
 .clock { font-variant-numeric: tabular-nums; }
 
 main { width: min(920px, calc(100% - 96px)); margin-inline: auto; }
-.practice-title-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+:root .practice-heading.lab-work-intro { padding-block: 12px 14px; }
+.practice-title-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 44px; }
 #open-library {
   display: inline-flex;
   align-items: center;
@@ -75,8 +77,8 @@ main { width: min(920px, calc(100% - 96px)); margin-inline: auto; }
 }
 #open-library:hover { text-decoration: underline; text-underline-offset: .22em; }
 #open-library svg { width: 19px; height: 19px; }
-.practice-heading #install { margin-top: 8px; }
-main { padding-block: 30px 44px; }
+#install { margin-bottom: 12px; }
+main { padding-block: 15px 44px; }
 .source { display: grid; gap: 7px; margin: 0 0 22px; }
 .source-label { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .source label { font-weight: 600; }
@@ -235,10 +237,11 @@ dialog::backdrop { background: rgb(15 26 19 / .52); }
 
 @media (max-width: 640px) {
   main { width: calc(100% - 32px); }
+  :root .practice-heading.lab-work-intro { padding-block: 10px 12px; }
 }
 
 @media (max-width: 790px) {
-  main { padding-top: 20px; }
+  main { padding-top: 10px; }
   .workspace { grid-template-columns: minmax(0, 1fr); gap: 16px; }
 }
 
@@ -322,7 +325,7 @@ dialog::backdrop { background: rgb(15 26 19 / .52); }
 .english-tabs {
   display: flex;
   gap: 24px;
-  margin-bottom: 20px;
+  margin-bottom: 10px;
   border-bottom: 1px solid var(--border);
 }
 .english-tabs a {
@@ -334,11 +337,11 @@ dialog::backdrop { background: rgb(15 26 19 / .52); }
   border-bottom: 2px solid transparent;
   color: var(--muted);
   text-decoration: none;
+  font-weight: 600;
 }
 .english-tabs a[aria-current="page"] {
   border-color: var(--root-accent, var(--accent));
   color: var(--ink);
-  font-weight: 600;
 }
 
 :root { --root-accent: var(--day-accent); }
@@ -368,7 +371,7 @@ dialog::backdrop { background: rgb(15 26 19 / .52); }
 .root-tag h2 {
   margin-top: 2px;
   color: var(--root-accent);
-  font-size: clamp(1.2075rem, 4.62vw, 2.1rem);
+  font-size: clamp(1.81125rem, 6.93vw, 3.15rem);
   overflow-wrap: anywhere;
 }
 .root-origin { margin-top: 4px; }
@@ -387,13 +390,13 @@ dialog::backdrop { background: rgb(15 26 19 / .52); }
 .root-words li > div { min-width: 0; }
 .root-word {
   color: var(--ink);
-  font-size: clamp(1.12rem, 3vw, 1.55rem);
+  font-size: clamp(1.68rem, 4.5vw, 2.325rem);
   font-weight: 700;
   overflow-wrap: anywhere;
 }
 .root-word mark { color: var(--root-accent); background: transparent; }
 .root-meaning { display: block; }
-.root-example { margin-top: 2px; overflow-wrap: anywhere; }
+.root-example { margin-top: 2px; font-size: 1.5rem; overflow-wrap: anywhere; }
 .root-speaker { flex: 0 0 44px; padding: 0; border-color: transparent; background: transparent; }
 .root-speaker svg { display: block; width: 22px; height: 22px; margin-inline: auto; }
 .root-navigation { justify-content: space-between; }
