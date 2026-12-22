@@ -10,8 +10,8 @@
   <link rel="apple-touch-icon" href="./icon-192.png">
   <link rel="manifest" href="./manifest.webmanifest">
   <script src="./theme.js"></script>
-  <link rel="stylesheet" href="./styles.css?v=title-gap-2">
-  <script type="module" src="./roots.mjs?v=root-origins-1"></script>
+  <link rel="stylesheet" href="./styles.css?v=reveal-icon-1">
+  <script type="module" src="./roots.mjs?v=reveal-icon-1"></script>
   <link rel="stylesheet" href="../../assets/palette.css?v=warm-2">
   <link rel="stylesheet" href="../../assets/site-header.css?v=work-type-1">
 </head>
@@ -55,7 +55,13 @@
             <option value="A1">A1</option>
             <option value="A2">A2</option>
           </select>
-          <button type="button" id="root-reveal" aria-pressed="false">顯示中文</button>
+          <button type="button" id="root-reveal" aria-pressed="false" aria-label="顯示中文" title="顯示中文">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6Z"/>
+              <circle cx="12" cy="12" r="2.7"/>
+              <path class="root-reveal-slash" d="m4 4 16 16"/>
+            </svg>
+          </button>
         </div>
       </header>
       <div class="root-content">

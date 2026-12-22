@@ -91,7 +91,9 @@ function render() {
   originLink.setAttribute("aria-label", origin + "。查看詞源");
   $("root-words").replaceChildren(...words.map((word) => wordNode(word, base, kind)));
   $("root-reveal").setAttribute("aria-pressed", String(reveal));
-  $("root-reveal").textContent = reveal ? "隱藏中文" : "顯示中文";
+  const revealLabel = reveal ? "隱藏中文" : "顯示中文";
+  $("root-reveal").setAttribute("aria-label", revealLabel);
+  $("root-reveal").title = revealLabel;
   $("root-today").disabled = offset === 0;
 }
 
