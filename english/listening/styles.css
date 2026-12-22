@@ -63,7 +63,7 @@ h2 { font-size: 1.2rem; line-height: 1.35; }
 .clock { font-variant-numeric: tabular-nums; }
 
 main { width: min(920px, calc(100% - 96px)); margin-inline: auto; }
-:root .practice-heading.lab-work-intro { padding-block: 12px 14px; }
+:root .practice-heading.lab-work-intro { padding-block: 6px 14px; }
 .practice-title-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 44px; }
 #open-library {
   display: inline-flex;
@@ -78,7 +78,7 @@ main { width: min(920px, calc(100% - 96px)); margin-inline: auto; }
 #open-library:hover { text-decoration: underline; text-underline-offset: .22em; }
 #open-library svg { width: 19px; height: 19px; }
 #install { margin-bottom: 12px; }
-main { padding-block: 15px 44px; }
+main { padding-block: 7.5px 44px; }
 .source { display: grid; gap: 7px; margin: 0 0 22px; }
 .source-label { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .source label { font-weight: 600; }
@@ -237,11 +237,11 @@ dialog::backdrop { background: rgb(15 26 19 / .52); }
 
 @media (max-width: 640px) {
   main { width: calc(100% - 32px); }
-  :root .practice-heading.lab-work-intro { padding-block: 10px 12px; }
+  :root .practice-heading.lab-work-intro { padding-block: 5px 12px; }
 }
 
 @media (max-width: 790px) {
-  main { padding-top: 10px; }
+  main { padding-top: 5px; }
   .workspace { grid-template-columns: minmax(0, 1fr); gap: 16px; }
 }
 
