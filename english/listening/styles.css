@@ -456,6 +456,20 @@ dialog::backdrop { background: rgb(15 26 19 / .52); }
 .daily-entry { margin-bottom: 12px; }
 .daily-shortcuts { display: flex; flex-wrap: wrap; gap: 8px; }
 #daily-notice:not(:empty), #daily-sentence { margin-top: 8px; }
+.recall-answer { display: grid; gap: 6px; margin-top: 14px; }
+.recall-answer label { color: var(--muted); font-size: .9rem; }
+.recall-answer textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 10px 12px;
+  resize: vertical;
+  font: inherit;
+  font-size: 16px;
+  color: var(--ink);
+  background: var(--ground);
+  border: 1px solid var(--control);
+  border-radius: 6px;
+}
 .daily-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
 #daily-exit { margin-top: 12px; border-color: transparent; background: transparent; color: var(--accent); }
 

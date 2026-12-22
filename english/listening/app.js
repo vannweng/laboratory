@@ -1,4 +1,4 @@
-import { todayNumber, dailyDate, followPlan, recallPlan } from "./plan.mjs?v=review-1";
+import { todayNumber, dailyDate, followPlan, recallPlan } from "./plan.mjs?v=recall-text-1";
 const route = new URLSearchParams(location.search);
 
 const DEMO_ID = "ri2uKTpw4lQ";
@@ -612,6 +612,7 @@ function renderDaily() {
     $("daily-progress").textContent = completed + "/" + daily.entries.length;
     practiceSentence = daily.entries.find((entry) => !entry.done) ?? null;
   }
+  $("recall-answer").hidden = !recalling || !practiceSentence;
   $("memorized-option").hidden = recalling || !practiceSentence;
   $("memorized").checked = false;
   $("daily-play").textContent = recalling ? "播放確認" : "重播這句";
@@ -633,7 +634,7 @@ function renderDaily() {
   const description = (item.title || "YouTube 影片") + " · " +
     rangeText(practiceSentence.start, practiceSentence.end);
   $("daily-sentence").textContent = recalling && !recallPlayed
-    ? "先試著唸出這一句。 " + description
+    ? "先試著唸出或寫下這一句。 " + description
     : recalling ? "跟讀一次，再確認是否記得。 " + description : description;
   renderControls();
 }
@@ -668,6 +669,7 @@ function startRecall() {
 function enterPractice(useRecall) {
   recalling = useRecall;
   recallPlayed = false;
+  $("recall-text").value = useRecall ? recall.text ?? "" : "";
   $("daily-notice").textContent = "";
   $("daily-error").textContent = "";
   practiceDraft = clip;
@@ -932,6 +934,11 @@ $("next").addEventListener("click", () => {
 $("retry").addEventListener("click", connect);
 $("start-daily").addEventListener("click", startDaily);
 $("start-recall").addEventListener("click", startRecall);
+$("recall-text").addEventListener("input", (event) => {
+  if (!recalling || !practiceSentence || recall.date !== dailyDate()) return;
+  recall = { ...recall, text: event.target.value };
+  $("daily-error").textContent = persist() ? "" : "這次輸入無法儲存，請確認瀏覽器允許儲存。";
+});
 $("daily-play").addEventListener("click", () => {
   if (!practiceSentence) return;
   playRange(practiceSentence.start, practiceSentence.end);

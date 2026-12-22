@@ -45,9 +45,10 @@ export function recallPlan(saved, recall) {
     return { id: item.id, start, end, last, priority };
   }) : []);
   const previous = recall?.date === date ? recall.entry : null;
-  const candidate = candidates.find(({ id, start, end }) =>
-    id === previous?.id && start === previous.start && end === previous.end)
-    ?? candidates.sort((left, right) => left.priority - right.priority ||
+  const existing = candidates.find(({ id, start, end }) =>
+    id === previous?.id && start === previous.start && end === previous.end);
+  if (existing) return recall;
+  const candidate = candidates.sort((left, right) => left.priority - right.priority ||
       (left.last === right.last ? 0 : left.last - right.last))[0];
   return { date, entry: candidate ? { id: candidate.id, start: candidate.start, end: candidate.end } : null };
 }

@@ -10,8 +10,8 @@
   <link rel="apple-touch-icon" href="./icon-192.png">
   <link rel="manifest" href="./manifest.webmanifest">
   <script src="./theme.js"></script>
-  <link rel="stylesheet" href="./styles.css?v=compact-root-1">
-  <script src="./app.js?v=review-1" type="module"></script>
+  <link rel="stylesheet" href="./styles.css?v=recall-text-1">
+  <script src="./app.js?v=recall-text-1" type="module"></script>
   <link rel="stylesheet" href="../../assets/palette.css?v=warm-2">
   <link rel="stylesheet" href="../../assets/site-header.css?v=work-type-1">
 </head>
@@ -158,6 +158,10 @@
           <span id="daily-progress" class="muted clock" role="status"></span>
         </header>
         <p id="daily-sentence" class="muted"></p>
+        <div id="recall-answer" class="recall-answer" hidden>
+          <label for="recall-text">回想的英文（選填）</label>
+          <textarea id="recall-text" rows="3" lang="en" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>
+        </div>
         <label id="memorized-option" hidden><input id="memorized" type="checkbox"> 已背熟</label>
         <div class="daily-actions">
           <button type="button" id="daily-play" disabled>重播這句</button>

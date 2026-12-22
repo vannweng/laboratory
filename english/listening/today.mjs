@@ -1,4 +1,4 @@
-import { todayNumber, wordPlan, followPlan, recallPlan } from "./plan.mjs?v=review-1";
+import { todayNumber, wordPlan, followPlan, recallPlan } from "./plan.mjs?v=recall-text-1";
 
 const $ = id => document.getElementById(id);
 const day = todayNumber();
