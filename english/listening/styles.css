@@ -364,10 +364,10 @@ dialog::backdrop { background: rgb(15 26 19 / .52); }
 }
 .root-options [aria-pressed="true"] { color: var(--root-accent); background: var(--tint); }
 .root-content {
-  margin-block: 16px;
-  border-block: 1px solid var(--border);
+  margin-bottom: 16px;
+  border-bottom: 1px solid var(--border);
 }
-.root-tag { padding-block: 16px; }
+.root-tag { padding-bottom: 16px; }
 .root-tag h2 {
   margin-top: 2px;
   color: var(--root-accent);
