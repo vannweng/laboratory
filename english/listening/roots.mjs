@@ -38,9 +38,10 @@ function readKeptWords() {
 }
 
 let keptWords = readKeptWords();
-$("word-recall-eye").append($("root-reveal").querySelector("svg").cloneNode(true));
+$("word-recall-eye")?.append($("root-reveal").querySelector("svg").cloneNode(true));
 
 function renderWordRecall() {
+  if (!$("word-recall")) return;
   const value = keptWords[civilDay() - 1];
   $("word-recall").hidden = !value;
   if (!value) return;
@@ -77,6 +78,7 @@ function toggleKeptWord(value, word) {
   }
 
   keptWords = next;
+  document.dispatchEvent(new Event("kept-words-changed"));
   updateWordBookmarks();
   $("root-status").textContent = removing ? "已取消保留。" : "已留下 " + word + "，明天回想。";
 }
@@ -166,7 +168,7 @@ function render() {
   const revealLabel = reveal ? "隱藏中文" : "顯示中文";
   $("root-reveal").setAttribute("aria-label", revealLabel);
   $("root-reveal").title = revealLabel;
-  $("root-today").disabled = offset === 0;
+  if ($("root-today")) $("root-today").disabled = offset === 0;
 }
 
 function showGroup(next) {
@@ -190,7 +192,7 @@ function watchDate() {
   midnightTimer = setTimeout(watchDate, nextMidnight - now + 50);
 }
 
-$("word-recall-eye").addEventListener("click", () => {
+$("word-recall-eye")?.addEventListener("click", () => {
   recallReveal = !recallReveal;
   renderWordRecall();
 });
@@ -201,9 +203,9 @@ window.addEventListener("storage", (event) => {
   renderWordRecall();
 });
 
-$("root-prev").addEventListener("click", () => showGroup(offset - 1));
-$("root-next").addEventListener("click", () => showGroup(offset + 1));
-$("root-today").addEventListener("click", () => {
+$("root-prev")?.addEventListener("click", () => showGroup(offset - 1));
+$("root-next")?.addEventListener("click", () => showGroup(offset + 1));
+$("root-today")?.addEventListener("click", () => {
   showGroup(0);
   $("root-next").focus();
 });

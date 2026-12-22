@@ -1,4 +1,4 @@
-import { todayNumber, dailyDate, followPlan, recallPlan } from "./plan.mjs?v=today-1";
+import { todayNumber, dailyDate, followPlan, recallPlan } from "./plan.mjs?v=review-1";
 const route = new URLSearchParams(location.search);
 
 const DEMO_ID = "ri2uKTpw4lQ";
@@ -603,7 +603,7 @@ function openClip(next) {
 
 function renderDaily() {
   if (recalling) {
-    $("daily-heading").textContent = "隔天回想 1 句";
+    $("daily-heading").textContent = "回想 1 句";
     $("daily-progress").textContent = recall.result ? "1/1" : "0/1";
     practiceSentence = recall.result ? null : recall.entry;
   } else {
@@ -617,11 +617,14 @@ function renderDaily() {
   $("daily-play").textContent = recalling ? "播放確認" : "重播這句";
   $("daily-done").textContent = recalling ? "記得" : "已跟讀";
   $("daily-done").hidden = !practiceSentence || (recalling && !recallPlayed);
+  const sentenceKey = practiceSentence && practiceSentence.start + ":" + practiceSentence.end;
+  const memorized = saved.find(item => item.id === practiceSentence?.id)?.completed.includes(sentenceKey);
+  $("recall-forgot").textContent = memorized ? "標回未背" : "下次再練";
   $("recall-forgot").hidden = !practiceSentence || !recalling || !recallPlayed;
   $("daily-play").hidden = !practiceSentence;
   if (!practiceSentence) {
     $("daily-sentence").textContent = recalling && recall.result === "forgot"
-      ? "已標回未背，可從已存片段再練。"
+      ? "可以從已存片段再練。"
       : recalling ? "今天回想完成。" : "今天練完了。";
     return;
   }
@@ -656,7 +659,7 @@ function startDaily() {
 function startRecall() {
   recall = recallPlan(saved, recall);
   if (!recall.entry && !recall.result) {
-    $("daily-notice").textContent = "目前沒有可回想的句子，今天背完的句子明天就能回想。";
+    $("daily-notice").textContent = "先儲存一段有標記句尾的影片，就能回想一句。";
     return;
   }
   enterPractice(true);
@@ -687,10 +690,12 @@ function finishDailySentence(checked) {
   const previousSaved = saved;
   const previousDraft = practiceDraft;
   const previousRecall = recall;
-  saved = saved.map((item) => item.id === entry.id ? withCompletion(item, key, checked) : item);
+  const wasMemorized = saved.find(item => item.id === entry.id)?.completed.includes(key);
+  const keepMemorized = checked && (!recalling || wasMemorized);
+  saved = saved.map((item) => item.id === entry.id ? withCompletion(item, key, keepMemorized) : item);
   if (practiceDraft.id === entry.id &&
       keepCompleted(practiceDraft.start, practiceDraft.markers, [key]).length) {
-    practiceDraft = withCompletion(practiceDraft, key, checked);
+    practiceDraft = withCompletion(practiceDraft, key, keepMemorized);
   }
   if (recalling) recall = { ...recall, result: checked ? "remembered" : "forgot" };
   else entry.done = true;
@@ -957,7 +962,7 @@ if ("serviceWorker" in navigator) {
 }
 
 if (route.has("recall") || route.has("extra")) {
-  $("daily-exit").textContent = "回今日練習";
+  $("daily-exit").textContent = "回今日複習";
   if (route.has("recall")) startRecall();
   else startDaily();
   if (!practiceDraft || !practiceSentence) openClip(clip);

@@ -501,3 +501,11 @@ dialog::backdrop { background: rgb(15 26 19 / .52); }
 .answers button { flex: 1; }
 #back { display: block; margin: 16px auto; border: none; background: transparent; color: var(--accent); }
 #memorized-option { display: flex; align-items: center; gap: 6px; min-height: 44px; }
+
+#today-root { max-width: 580px; margin: 32px auto 0; }
+.today-root-heading {
+  font: 500 1.15rem "Noto Serif TC", serif;
+  padding-top: 24px;
+  margin-bottom: 12px;
+  border-top: 1px solid var(--border);
+}

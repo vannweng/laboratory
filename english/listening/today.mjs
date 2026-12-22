@@ -1,4 +1,4 @@
-import { todayNumber, wordPlan, followPlan, recallPlan } from "./plan.mjs?v=today-1";
+import { todayNumber, wordPlan, followPlan, recallPlan } from "./plan.mjs?v=review-1";
 
 const $ = id => document.getElementById(id);
 const day = todayNumber();
@@ -12,12 +12,26 @@ const clips = read("line-by-line-v1");
 const saved = Array.isArray(clips.saved) ? clips.saved.filter(c => Array.isArray(c?.markers)) : [];
 const recall = recallPlan(saved, clips.recall);
 const state = read(key);
-const kept = read("life-lab-kept-root-words");
-let level;
-try { level = localStorage.getItem("life-lab-word-family-level"); } catch {}
 const history = state.history ?? {};
-const plan = state.day === day && state.plan?.length === 3 ? state.plan : wordPlan(day, kept, history, level);
-let index = state.day === day ? state.index || 0 : 0;
+const savedPlan = state.day === day && Array.isArray(state.plan) ? state.plan : [];
+const completed = savedPlan.slice(0, state.index || 0);
+let index = completed.length;
+let plan;
+
+function refreshPlan(previous) {
+  const known = wordPlan(day, read("life-lab-kept-root-words"), history);
+  const knownByName = new Map(known.map(word => [word.name, word]));
+  const words = new Map(completed.map(word => [word.name, word]));
+  for (const word of [...previous, ...known]) {
+    if (words.size >= 3) break;
+    if (knownByName.has(word.name) && !words.has(word.name)) {
+      words.set(word.name, knownByName.get(word.name));
+    }
+  }
+  plan = [...words.values()];
+}
+refreshPlan(savedPlan.slice(index));
+
 function save() {
   try {
     localStorage.setItem(key, JSON.stringify({ day, plan, index, history }));
@@ -29,8 +43,8 @@ function save() {
 const hasSentence = !!(recall.entry || recall.result);
 const pending = hasSentence && !recall.result;
 $("today-date").textContent = new Intl.DateTimeFormat("zh-TW", { month:"long", day:"numeric" }).format(new Date());
-$("sentence-task").hidden = !hasSentence;
-$("sentence-score").textContent = pending ? "0 / 1" : "1 / 1";
+$("sentence-score").textContent = hasSentence ? (pending ? "0 / 1" : "1 / 1") : "先存片段";
+if (!hasSentence) $("sentence-task").href = "./video.html";
 if (recall.result) {
   $("sentence-task").removeAttribute("href");
   $("sentence-task").classList.add("done");
@@ -42,17 +56,20 @@ if (!extra.length || extra.every(entry => entry.done)) {
 } else $("extra").textContent = "跟讀 " + extra.length + " 句";
 
 function overview() {
-  const wordsDone = index === plan.length;
-  const finished = !pending && wordsDone;
+  const hasWords = plan.length > 0;
+  const wordsDone = hasWords && index === plan.length;
+  const total = Number(hasSentence) + Number(hasWords);
+  const finished = total > 0 && !pending && (!hasWords || wordsDone);
   $("overview").hidden = false;
   $("quiz").hidden = true;
-  $("word-task").disabled = wordsDone;
+  $("today-root").hidden = false;
+  $("word-task").disabled = !hasWords || wordsDone;
   $("word-task").classList.toggle("done", wordsDone);
-  $("word-score").textContent = index + " / 3";
-  $("total").textContent = (Number(!!recall.result) + Number(wordsDone)) + " / " + (1 + Number(hasSentence));
+  $("word-score").textContent = hasWords ? index + " / " + plan.length : "尚無舊單字";
+  $("total").textContent = total ? (Number(!!recall.result) + Number(wordsDone)) + " / " + total : "";
   $("finished").hidden = !finished;
-  $("begin").hidden = finished;
-  $("begin").textContent = index || recall.result ? "繼續練習" : "開始練習";
+  $("begin").hidden = !pending && (!hasWords || wordsDone);
+  $("begin").textContent = index || recall.result ? "繼續複習" : "開始複習";
 }
 
 function reveal(show) {
@@ -69,8 +86,8 @@ function practice() {
   save();
   $("overview").hidden = true;
   $("quiz").hidden = false;
-  $("kind").textContent = plan[index].fresh ? "新單字" : "回想單字";
-  $("count").textContent = (index + 1) + " / 3";
+  $("today-root").hidden = true;
+  $("count").textContent = (index + 1) + " / " + plan.length;
   $("word").textContent = plan[index].value.split("|")[0];
   reveal(false);
   $("word").focus();
@@ -79,6 +96,7 @@ function practice() {
 function answer(forgot) {
   if (todayNumber() !== day) return location.replace("./");
   history[plan[index].name] = { day, forgot };
+  completed.push(plan[index]);
   index++;
   save();
   if (index < plan.length) return practice();
@@ -91,6 +109,10 @@ $("again").onclick = () => answer(true);
 $("got").onclick = () => answer(false);
 $("back").onclick = () => { overview(); $("word-task").focus(); };
 $("word-task").onclick = practice;
+document.addEventListener("kept-words-changed", () => {
+  refreshPlan(plan.slice(index));
+  overview();
+});
 $("begin").onclick = () => pending ? $("sentence-task").click() : practice();
 overview();
 if (new URLSearchParams(location.search).has("words")) {
