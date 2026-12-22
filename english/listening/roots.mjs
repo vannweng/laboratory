@@ -2,6 +2,8 @@ import { wordFamilies } from "./word-families.mjs?v=root-origins-1";
 
 const $ = (id) => document.getElementById(id);
 const levelKey = "life-lab-word-family-level";
+const keptKey = "life-lab-kept-root-words";
+const validWords = new Set(wordFamilies.flatMap((entry) => entry.slice(4)));
 const levels = ["all", "A1", "A2"];
 const prefixEntries = new Set(["un", "re", "dis", "inter", "tele", "super"]);
 const kindLabels = { r: "字根", p: "字首", s: "字尾" };
@@ -11,6 +13,7 @@ const speech = window.speechSynthesis;
 let date = new Date();
 let offset = 0;
 let reveal = false;
+let recallReveal = false;
 let midnightTimer;
 
 try {
@@ -18,6 +21,65 @@ try {
   if (levels.includes(level)) $("root-level").value = level;
 } catch {
   // The level picker still works for this visit.
+}
+
+function civilDay() {
+  return Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()) / day;
+}
+
+function readKeptWords() {
+  try {
+    const stored = JSON.parse(localStorage.getItem(keptKey));
+    const today = civilDay();
+    return Object.fromEntries([today - 1, today].flatMap((key) =>
+      validWords.has(stored?.[key]) ? [[key, stored[key]]] : []));
+  } catch {
+    return {};
+  }
+}
+
+let keptWords = readKeptWords();
+$("word-recall-eye").append($("root-reveal").querySelector("svg").cloneNode(true));
+
+function renderWordRecall() {
+  const value = keptWords[civilDay() - 1];
+  $("word-recall").hidden = !value;
+  if (!value) return;
+  const [word, meaning] = value.split("|");
+  $("word-recall-word").textContent = word;
+  $("word-recall-meaning").textContent = recallReveal ? meaning : "";
+  $("word-recall-meaning").hidden = !recallReveal;
+  const eye = $("word-recall-eye");
+  eye.setAttribute("aria-pressed", String(recallReveal));
+  const label = recallReveal ? "隱藏昨天單字的中文" : "顯示昨天單字的中文";
+  eye.setAttribute("aria-label", label);
+  eye.title = label;
+}
+
+function updateWordBookmarks() {
+  const selected = keptWords[civilDay()];
+  for (const button of $("root-words").querySelectorAll(".root-keep-word")) {
+    button.setAttribute("aria-pressed", String(button.dataset.value === selected));
+  }
+}
+
+function toggleKeptWord(value, word) {
+  const today = civilDay();
+  const next = readKeptWords();
+  const removing = next[today] === value;
+  if (removing) delete next[today];
+  else next[today] = value;
+
+  try {
+    localStorage.setItem(keptKey, JSON.stringify(next));
+  } catch {
+    $("root-status").textContent = "無法儲存單字，請確認瀏覽器允許儲存。";
+    return;
+  }
+
+  keptWords = next;
+  updateWordBookmarks();
+  $("root-status").textContent = removing ? "已取消保留。" : "已留下 " + word + "，明天回想。";
 }
 
 function wordNode(value, base, kind) {
@@ -69,14 +131,24 @@ function wordNode(value, base, kind) {
     };
     speech.speak(utterance);
   });
-  row.append(info, speak);
+  const actions = document.createElement("div");
+  actions.className = "root-word-actions";
+  if (offset === 0) {
+    const keep = $("root-keep-word").content.firstElementChild.cloneNode(true);
+    keep.dataset.value = value;
+    keep.setAttribute("aria-label", "留下 " + word);
+    keep.addEventListener("click", () => toggleKeptWord(value, word));
+    actions.append(keep);
+  }
+  actions.append(speak);
+  row.append(info, actions);
   return row;
 }
 
 function render() {
   const level = $("root-level").value;
   const pool = level === "all" ? wordFamilies : wordFamilies.filter((item) => item[2] === level);
-  const localDay = Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()) / day + offset;
+  const localDay = civilDay() + offset;
   const shownDate = new Date(localDay * day);
   const [base, kind, , origin, ...words] = pool[((localDay % pool.length) + pool.length) % pool.length];
 
@@ -90,6 +162,7 @@ function render() {
   originLink.href = "https://www.etymonline.com/word/" + encodeURIComponent(entry);
   originLink.setAttribute("aria-label", origin + "。查看詞源");
   $("root-words").replaceChildren(...words.map((word) => wordNode(word, base, kind)));
+  updateWordBookmarks();
   $("root-reveal").setAttribute("aria-pressed", String(reveal));
   const revealLabel = reveal ? "隱藏中文" : "顯示中文";
   $("root-reveal").setAttribute("aria-label", revealLabel);
@@ -108,12 +181,26 @@ function watchDate() {
   const now = new Date();
   if (date.toDateString() !== now.toDateString()) {
     date = now;
+    keptWords = readKeptWords();
+    recallReveal = false;
+    renderWordRecall();
     showGroup(0);
   }
   clearTimeout(midnightTimer);
   const nextMidnight = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
   midnightTimer = setTimeout(watchDate, nextMidnight - now + 50);
 }
+
+$("word-recall-eye").addEventListener("click", () => {
+  recallReveal = !recallReveal;
+  renderWordRecall();
+});
+window.addEventListener("storage", (event) => {
+  if (event.key !== keptKey && event.key !== null) return;
+  keptWords = readKeptWords();
+  updateWordBookmarks();
+  renderWordRecall();
+});
 
 $("root-prev").addEventListener("click", () => showGroup(offset - 1));
 $("root-next").addEventListener("click", () => showGroup(offset + 1));
@@ -145,4 +232,5 @@ if ("serviceWorker" in navigator) {
   navigator.serviceWorker.register("./sw.js").catch((error) => console.warn("PWA", error));
 }
 render();
+renderWordRecall();
 watchDate();

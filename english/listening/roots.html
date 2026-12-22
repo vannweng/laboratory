@@ -10,8 +10,8 @@
   <link rel="apple-touch-icon" href="./icon-192.png">
   <link rel="manifest" href="./manifest.webmanifest">
   <script src="./theme.js"></script>
-  <link rel="stylesheet" href="./styles.css?v=recall-one-1">
-  <script type="module" src="./roots.mjs?v=reveal-icon-1"></script>
+  <link rel="stylesheet" href="./styles.css?v=kept-word-1">
+  <script type="module" src="./roots.mjs?v=kept-word-1"></script>
   <link rel="stylesheet" href="../../assets/palette.css?v=warm-2">
   <link rel="stylesheet" href="../../assets/site-header.css?v=work-type-1">
 </head>
@@ -46,6 +46,15 @@
       <a href="./">影片練習</a>
       <a href="./roots.html" aria-current="page">每日字根</a>
     </nav>
+    <section class="word-recall" id="word-recall" aria-labelledby="word-recall-heading" hidden>
+      <div>
+        <h2 id="word-recall-heading">回想昨天的單字</h2>
+        <p class="word-recall-word" id="word-recall-word" lang="en"></p>
+        <p class="muted" id="word-recall-meaning" hidden></p>
+      </div>
+      <button type="button" id="word-recall-eye" class="root-eye" aria-controls="word-recall-meaning"
+              aria-pressed="false" aria-label="顯示昨天單字的中文" title="顯示昨天單字的中文"></button>
+    </section>
     <section class="root-lesson" aria-labelledby="root-title">
       <header class="root-controls">
         <time class="muted" id="root-date"></time>
@@ -55,7 +64,7 @@
             <option value="A1">A1</option>
             <option value="A2">A2</option>
           </select>
-          <button type="button" id="root-reveal" aria-pressed="false" aria-label="顯示中文" title="顯示中文">
+          <button type="button" id="root-reveal" class="root-eye" aria-pressed="false" aria-label="顯示中文" title="顯示中文">
             <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
               <path d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6Z"/>
               <circle cx="12" cy="12" r="2.7"/>
@@ -85,6 +94,14 @@
       <noscript><p>請啟用 JavaScript 查看每日字根。</p></noscript>
     </section>
   </main>
+  <template id="root-keep-word">
+    <button class="root-keep-word" type="button" aria-pressed="false" title="留 1 個單字">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <path d="M6.75 4.25h10.5a1 1 0 0 1 1 1v15l-6.25-4-6.25 4v-15a1 1 0 0 1 1-1z"
+              stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </button>
+  </template>
   <template id="root-speaker">
     <button class="root-speaker" type="button">
       <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
