@@ -419,3 +419,11 @@ dialog::backdrop { background: rgb(15 26 19 / .52); }
 .root-speaker { flex: 0 0 44px; padding: 0; border-color: transparent; background: transparent; }
 .root-speaker svg { display: block; width: 22px; height: 22px; margin-inline: auto; }
 .root-navigation { justify-content: space-between; }
+.root-arrow {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  padding: 0;
+}
+.root-arrow svg { width: 20px; height: 20px; }
+#root-prev svg { transform: scaleX(-1); }
