@@ -186,7 +186,8 @@ function monthView(date) {
     button.dataset.date = value;
     button.textContent = current.getDate();
     const description = info.ovulation ? (info.source === 'calendar' ? '預估排卵日' : '排卵日') : info.level === 'peak' ? '最佳受孕日' : info.level === 'high' ? '受孕窗口' : info.period ? `${info.period === 'actual' ? '實際' : '預估'}月經` : '一般日期';
-    button.setAttribute('aria-label', `${formatDate(value)}，${description}${record?.intercourse ? '，有同房' : ''}${record?.ovulationTest === 'positive' ? '，試紙陽性' : ''}，${record ? '已有紀錄' : '尚未記錄'}`);
+    const overlappingPeriod = info.period && (info.ovulation || info.level !== 'none') ? `，${info.period === 'actual' ? '實際' : '預估'}月經` : '';
+    button.setAttribute('aria-label', `${formatDate(value)}，${description}${overlappingPeriod}${record?.intercourse ? '，有同房' : ''}${record?.ovulationTest === 'positive' ? '，試紙陽性' : ''}，${record ? '已有紀錄' : '尚未記錄'}`);
     days.append(button);
   }
   days.querySelector(`[data-date="${today()}"]`)?.setAttribute('aria-current', 'date');

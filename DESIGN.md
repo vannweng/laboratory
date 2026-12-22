@@ -27,6 +27,10 @@ spacing:
 
 # Design System: 生活實驗室
 
+## 適用範圍
+
+本文件定義首頁及全站共用視覺方向。作品專屬規範見各子專案 `DESIGN.md`，共用表單與驗收見 `DESIGN_SYSTEM.md`，閱讀順序與權重見 `AGENTS.md`。
+
 ## Overview
 
 **Creative North Star: "The Quiet Index"**

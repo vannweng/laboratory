@@ -228,7 +228,7 @@ input, select, textarea { font-size:16px; }
   --tone-wait: var(--journal-muted);
   --fertility-field: var(--night-sheet);
 }
-:root[data-theme="dark"] #app :is(.advice-card, .month, .month-title, .day:hover, .window-day:hover, input, select, .round-button, .today-button),
+:root[data-theme="dark"] #app :is(.advice-card, .month, .month-title, .day:not(.fertile,.actual-period,.predicted-period):hover, .window-day:not(.level-peak,.level-high):hover, input, select, .round-button, .today-button),
 :root[data-theme="dark"] :is(.entry-dialog, .period-picker-calendar, .entry-dialog input, .entry-dialog select, .entry-dialog textarea, .close-button, .lock-card, .lock-screen, .unlock-form input) {
   background-color: var(--fertility-field);
   color: var(--journal-ink);
@@ -247,3 +247,55 @@ input, select, textarea { font-size:16px; }
 }
 :root[data-theme="dark"] :is(.chart-window, .key-window) { fill: var(--cycle-fertile); background: var(--cycle-fertile); }
 :root[data-theme="dark"] .lock-screen { background: var(--journal-paper); }
+
+/* Keep overlapping calendar signals and dark-mode labels legible. */
+#app .day.fertile.peak.ovulation {
+  background-image: radial-gradient(circle, var(--cycle-ovulation) 0 15px, transparent 16px);
+  background-repeat: no-repeat;
+  background-position: center;
+}
+#app .day.fertile.peak.ovulation.lh-positive {
+  background-image: radial-gradient(circle, var(--cycle-ovulation) 0 15px, transparent 16px), linear-gradient(var(--cycle-ovulation), var(--cycle-ovulation));
+  background-size: 100% 100%, 55% 3px;
+  background-position: center, 50% calc(100% - 3px);
+  background-repeat: no-repeat;
+}
+:root[data-theme="dark"] #app .day.is-outside:is(.fertile,.actual-period,.predicted-period) { color: #ECE6DA; }
+:root[data-theme="dark"] #app .window-day.level-peak .window-level { color: #FFBDB2; }
+:root[data-theme="dark"] #app .period-list li { background: #302C27; }
+:root[data-theme="dark"] #app .period-list button { color: #FFBDB2; min-width: 44px; min-height: 44px; }
+:root[data-theme="dark"] #app .day.has-intercourse::after { color: #FFBDB2; }
+:root[data-theme="dark"] #app .day.has-record::before { background-color: #FFBDB2; }
+
+/* When periods and a fertile window overlap, retain a distinct top marker. */
+#app .day.actual-period.fertile { border-top: 4px solid #C77979; }
+#app .day.predicted-period.fertile { border-top: 4px dashed #C77979; }
+:root[data-theme="dark"] #app .day.actual-period.fertile { border-top-color: #FFBDB2; }
+:root[data-theme="dark"] #app .day.predicted-period.fertile { border-top-color: #FFBDB2; }
+:root[data-theme="dark"] .period-picker-day:is(.is-range-start,.is-range-end):hover { background: var(--journal-ink); color: #1C1A17; }
+:root[data-theme="dark"] .period-picker-day.is-selected-range:not(.is-range-start,.is-range-end):hover { background: var(--cycle-fertile); color: var(--journal-ink); }
+#app .day.fertile.peak.lh-positive:not(.ovulation) {
+  background-image: linear-gradient(var(--cycle-ovulation), var(--cycle-ovulation));
+  background-size: 55% 3px;
+  background-repeat: no-repeat;
+  background-position: 50% calc(100% - 3px);
+}
+
+#app .legend-overlap { background: var(--cycle-fertile); border-top: 4px solid #C77979; }
+:root[data-theme="dark"] #app .legend-overlap { border-top-color: #FFBDB2; }
+
+/* The shared field dimensions also apply to the standalone cycle forms. */
+#app :is(.quick-temperature-form, .settings-form) input:not([type="checkbox"]),
+#app :is(.quick-temperature-form, .settings-form) select,
+.entry-dialog .record-grid :is(input, select) {
+  box-sizing: border-box; min-width: 0; max-width: 100%; min-height: 44px;
+  font: 400 16px/24px 'Noto Sans TC', system-ui, sans-serif;
+}
+.entry-dialog .note-field textarea { min-height: 92px; font: 400 16px/24px 'Noto Sans TC', system-ui, sans-serif; }
+
+:root[data-theme="dark"] #app .day.actual-period { color: #FFF5EE; background-color: #9E5754; }
+:root[data-theme="dark"] #app .day.ovulation { color: #1C1A17; }
+:root[data-theme="dark"] #app .period-list li { background: #302C27; }
+:root[data-theme="dark"] .entry-dialog .symptom-field legend { color: var(--night-muted); }
+:root[data-theme="dark"] .period-picker-day.is-selected-range:not(.is-range-start,.is-range-end):hover { background: var(--cycle-fertile); color: var(--journal-ink); }
+:root[data-theme="dark"] #app .day.is-outside.ovulation { color: #1C1A17; }
