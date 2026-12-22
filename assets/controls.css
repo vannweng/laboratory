@@ -13,29 +13,29 @@ small { font-size: max(10px, .875em); }
   --field-label-gap: 6px;
   --field-row-gap: 12px;
   --field-textarea-height: 92px;
-  --control-border: #768878;
-  --control-focus: #385d45;
-  --control-option-bg: #fffdf5;
-  --control-option-ink: #233e30;
+  --control-border: #8A8277;
+  --control-focus: #8B2F2A;
+  --control-option-bg: #F7F6F2;
+  --control-option-ink: #22201D;
 }
 :root[data-theme="dark"] {
-  --control-border: #8a9e8d;
-  --control-focus: #c3dfb6;
-  --control-option-bg: #1e3023;
-  --control-option-ink: #f0f5e9;
+  --control-border: #A49B8E;
+  --control-focus: #E9988D;
+  --control-option-bg: #27241F;
+  --control-option-ink: #ECE6DA;
 }
 :root body select:not([multiple]):not([size]) {
   appearance: none;
   -webkit-appearance: none;
   padding-inline: 12px 44px;
   border-color: var(--control-border);
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='m1 1.5 6 6 6-6' fill='none' stroke='%23334f3b' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='m1 1.5 6 6 6-6' fill='none' stroke='%2322201D' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
   background-repeat: no-repeat;
   background-position: right 15px center;
   background-size: 14px 9px;
 }
 :root[data-theme="dark"] body select:not([multiple]):not([size]) {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='m1 1.5 6 6 6-6' fill='none' stroke='%23edf5e5' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='m1 1.5 6 6 6-6' fill='none' stroke='%23ECE6DA' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
 }
 :root body select:focus-visible {
   outline: 2px solid var(--control-focus);

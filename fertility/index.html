@@ -4,15 +4,19 @@
   <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="theme-color" content="#f6f2eb" />
+  <meta name="theme-color" content="#ECEAE5" data-light="#ECEAE5" data-dark="#1C1A17" />
+  <script src="../assets/theme.js"></script>
   <meta name="description" content="好運小日子，將月經週期、基礎體溫與排卵試紙紀錄保存在自己的裝置上。" />
   <title>好運小日子｜生活實驗室</title>
-  <link rel="stylesheet" href="../assets/fertility.css?v=11" />
-  <script type="module" src="../assets/fertility.mjs?v=7"></script>
+  <link rel="stylesheet" href="../assets/fertility.css?v=20261222-fields" />
+  <script type="module" src="../assets/fertility.mjs?v=8"></script>
 </head>
 <body>
   <main id="app">
-    <header class="app-header"><a class="back-link" href="../#works">← 生活實驗室</a></header>
+    <header class="app-header">
+      <a class="back-link" href="../#works">← 生活實驗室</a>
+      <button class="theme-toggle" type="button" data-theme-toggle aria-label="切換至暗色模式" aria-pressed="false"><span data-theme-symbol aria-hidden="true">☾</span><span data-theme-label>暗色</span></button>
+    </header>
 
     <section class="intro" aria-labelledby="pageTitle">
       <div><h1 id="pageTitle">好運小日子</h1></div>
@@ -57,7 +61,7 @@
       </header>
       <div id="calendarGrid" class="calendar-grid"></div>
       <ul class="legend" aria-label="月曆圖例">
-        <li><i class="legend-period actual"></i>實際月經</li><li><i class="legend-period predicted"></i>預估月經</li><li><i class="legend-fertile"></i>受孕窗口</li><li><i class="legend-peak"></i>最佳受孕日</li><li><i class="legend-ovulation"></i>排卵日</li><li><i class="legend-lh"></i>試紙陽性</li><li><span class="legend-heart" aria-hidden="true">♥</span>同房</li><li><i class="legend-record"></i>已有紀錄</li>
+        <li><i class="legend-period actual"></i>實際月經</li><li><i class="legend-period predicted"></i>預估月經</li><li><i class="legend-fertile"></i>受孕窗口</li><li><i class="legend-overlap"></i>月經與窗口重疊</li><li><i class="legend-peak"></i>最佳受孕日</li><li><i class="legend-ovulation"></i>排卵日</li><li><i class="legend-lh"></i>試紙陽性</li><li><span class="legend-heart" aria-hidden="true">♥</span>同房</li><li><i class="legend-record"></i>已有紀錄</li>
       </ul>
       <p class="disclaimer">排卵日預設由下次月經往前推算；有試紙陽性或體溫上升紀錄後，會改用實際訊號修正。這些是推估，不取代醫療診斷。若備孕超過一年（35 歲以上半年）仍未受孕，建議就醫評估。</p>
     </section>

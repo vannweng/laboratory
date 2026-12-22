@@ -32,12 +32,12 @@ input, select, textarea { font-size:16px; }
 @media (max-width:850px) { .quick-temperature-form { grid-template-columns:minmax(0,1fr) minmax(0,1fr); } .quick-temperature-form .primary-button { grid-column:1 / -1; } .quick-temperature-status { grid-column:auto; } }
 @media (max-width:600px) { .quick-temperature-form { grid-template-columns:1fr; } .quick-temperature-form .primary-button { grid-column:auto; } .quick-temperature-card { overflow:hidden; } .settings-form { grid-template-columns:1fr; } .settings-form .wide, .settings-form .primary-button { grid-column:auto; } }
 :root {
-  --journal-paper: #f6f2eb;
-  --journal-ink: #1f3a46;
-  --journal-muted: #52636a;
-  --journal-rule: #ece6db;
+  --journal-paper: #ECEAE5;
+  --journal-ink: #22201D;
+  --journal-muted: #68635C;
+  --journal-rule: #CBC6BC;
   --line: var(--journal-rule);
-  --journal-action: #a83d32;
+  --journal-action: #8B2F2A;
   --cycle-actual: #C77979;
   --cycle-predicted: #FAECE7;
   --cycle-fertile: #FBEDDF;
@@ -211,3 +211,99 @@ input, select, textarea { font-size:16px; }
   #app .window-day { grid-template-columns: 1fr auto; row-gap: 4px; }
   #app .window-marks { grid-column: 1 / -1; }
 }
+
+/* Shared theme preference and the reading project's dark palette. */
+#app .theme-toggle { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-width: 64px; min-height: 44px; padding: 8px 10px; border: 1px solid var(--journal-rule); border-radius: 8px; color: var(--journal-ink); background: transparent; font-size: 13px; }
+#app .theme-toggle:hover { border-color: var(--journal-action); }
+:root[data-theme="dark"] {
+  --journal-paper: #1C1A17;
+  --journal-ink: #ECE6DA;
+  --journal-muted: #B8B0A5;
+  --journal-rule: #5A544B;
+  --journal-action: #D9776A;
+  --tone-peak: #F0A99F;
+  --tone-high: #E8B976;
+  --tone-wait: #C5BCB0;
+  --cycle-actual: #9E5754;
+  --cycle-predicted: #513733;
+  --cycle-fertile: #4B3B2E;
+  --cycle-peak: #664537;
+  --cycle-ovulation: #F4AC60;
+  --cycle-record: #F0A99F;
+}
+:root[data-theme="dark"], :root[data-theme="dark"] body { color-scheme: dark; background: var(--journal-paper); color: var(--journal-ink); }
+:root[data-theme="dark"] #app .advice-card { background: #27241F; }
+:root[data-theme="dark"] #app .advice-card.tone-peak { background: #3D2C29; }
+:root[data-theme="dark"] #app .advice-card.tone-high { background: #3A3025; }
+:root[data-theme="dark"] #app .quick-temperature-card { background: transparent; }
+:root[data-theme="dark"] #app :is(input:not([type="checkbox"]), select),
+:root[data-theme="dark"] .entry-dialog :is(input:not([type="checkbox"]), select, textarea) { background: #27241F; color: var(--journal-ink); border-color: #8A8174; }
+:root[data-theme="dark"] #app input::placeholder, :root[data-theme="dark"] .entry-dialog textarea::placeholder { color: #B8B0A5; opacity: 1; }
+:root[data-theme="dark"] #app .primary-button, :root[data-theme="dark"] .entry-dialog .primary-button { background: #D9776A; color: #1C1A17; }
+:root[data-theme="dark"] #app .primary-button:hover, :root[data-theme="dark"] .entry-dialog .primary-button:hover { background: #E9988D; }
+:root[data-theme="dark"] .entry-dialog .primary-button:disabled { background: #514A42; color: #C7BFB4; }
+:root[data-theme="dark"] #app .month, :root[data-theme="dark"] .period-picker-calendar, :root[data-theme="dark"] .entry-dialog { background: #27241F; }
+:root[data-theme="dark"] #app .month-title { background: #38332D; }
+:root[data-theme="dark"] #app .day.is-outside, :root[data-theme="dark"] .period-picker-day.is-outside { color: #B3A99D; }
+:root[data-theme="dark"] #app .day.actual-period { color: #FFF5EE; }
+:root[data-theme="dark"] #app .day.ovulation { color: #1C1A17; }
+:root[data-theme="dark"] #app .day[aria-pressed="true"], :root[data-theme="dark"] .period-picker-day:is(.is-range-start,.is-range-end) { color: #1C1A17; }
+:root[data-theme="dark"] #app .window-date em { color: #1C1A17; }
+:root[data-theme="dark"] #app .window-day:not(.level-peak,.level-high):hover, :root[data-theme="dark"] #app .day:not(.fertile,.actual-period,.predicted-period):hover, :root[data-theme="dark"] .period-picker-day:not(.is-selected-range):hover { background-color: #3B3731; }
+:root[data-theme="dark"] #app .mark { background: #2D2823; color: #ECE6DA; }
+:root[data-theme="dark"] #app .mark-heart { color: #F0A99F; }
+:root[data-theme="dark"] #app .mark-lh { background: #664537; color: #FFE1BD; }
+:root[data-theme="dark"] #app .measure-hint { background: #3A3025; color: #F5DDC0; }
+:root[data-theme="dark"] :is(.round-button,.today-button,.close-button) { background: #38332D; color: #ECE6DA; border-color: #776D61; }
+:root[data-theme="dark"] .period-picker-toolbar strong { color: #ECE6DA; }
+:root[data-theme="dark"] .entry-dialog::backdrop { background: #000a; }
+:root[data-theme="dark"] .entry-dialog :is(.intercourse-field,.symptom-field) { color: #ECE6DA; }
+:root[data-theme="dark"] .chart-window, :root[data-theme="dark"] .key-window { fill: #4B3B2E; background: #4B3B2E; border-color: #A1856F; }
+:root[data-theme="dark"] .chart-dot.is-disturbed, :root[data-theme="dark"] .key-dot.is-disturbed { fill: #27241F; background: #27241F; }
+:root[data-theme="dark"] #app :focus-visible, :root[data-theme="dark"] .entry-dialog :focus-visible { outline-color: #E9988D; }
+:root[data-theme="dark"] .entry-dialog .symptom-field legend { color: #B8B0A5; }
+
+/* Keep overlapping calendar signals and dark-mode labels legible. */
+#app .day.fertile.peak.ovulation {
+  background-image: radial-gradient(circle, var(--cycle-ovulation) 0 15px, transparent 16px);
+  background-repeat: no-repeat;
+  background-position: center;
+}
+#app .day.fertile.peak.ovulation.lh-positive {
+  background-image: radial-gradient(circle, var(--cycle-ovulation) 0 15px, transparent 16px), linear-gradient(var(--cycle-ovulation), var(--cycle-ovulation));
+  background-size: 100% 100%, 55% 3px;
+  background-position: center, 50% calc(100% - 3px);
+  background-repeat: no-repeat;
+}
+:root[data-theme="dark"] #app .day.is-outside:is(.fertile,.actual-period,.predicted-period) { color: #ECE6DA; }
+:root[data-theme="dark"] #app .window-day.level-peak .window-level { color: #FFBDB2; }
+:root[data-theme="dark"] #app .period-list li { background: #302C27; }
+:root[data-theme="dark"] #app .period-list button { color: #FFBDB2; min-width: 44px; min-height: 44px; }
+:root[data-theme="dark"] #app .day.has-intercourse::after { color: #FFBDB2; }
+:root[data-theme="dark"] #app .day.has-record::before { background-color: #FFBDB2; }
+
+/* When periods and a fertile window overlap, retain a distinct top marker. */
+#app .day.actual-period.fertile { border-top: 4px solid #C77979; }
+#app .day.predicted-period.fertile { border-top: 4px dashed #C77979; }
+:root[data-theme="dark"] #app .day.actual-period.fertile { border-top-color: #FFBDB2; }
+:root[data-theme="dark"] #app .day.predicted-period.fertile { border-top-color: #FFBDB2; }
+:root[data-theme="dark"] .period-picker-day:is(.is-range-start,.is-range-end):hover { background: var(--journal-ink); color: #1C1A17; }
+:root[data-theme="dark"] .period-picker-day.is-selected-range:not(.is-range-start,.is-range-end):hover { background: var(--cycle-fertile); color: var(--journal-ink); }
+#app .day.fertile.peak.lh-positive:not(.ovulation) {
+  background-image: linear-gradient(var(--cycle-ovulation), var(--cycle-ovulation));
+  background-size: 55% 3px;
+  background-repeat: no-repeat;
+  background-position: 50% calc(100% - 3px);
+}
+
+#app .legend-overlap { background: var(--cycle-fertile); border-top: 4px solid #C77979; }
+:root[data-theme="dark"] #app .legend-overlap { border-top-color: #FFBDB2; }
+
+/* The shared field dimensions also apply to the standalone cycle forms. */
+#app :is(.quick-temperature-form, .settings-form) input:not([type="checkbox"]),
+#app :is(.quick-temperature-form, .settings-form) select,
+.entry-dialog .record-grid :is(input, select) {
+  box-sizing: border-box; min-width: 0; max-width: 100%; min-height: 44px;
+  font: 400 16px/24px 'Noto Sans TC', system-ui, sans-serif;
+}
+.entry-dialog .note-field textarea { min-height: 92px; font: 400 16px/24px 'Noto Sans TC', system-ui, sans-serif; }

@@ -2,14 +2,14 @@
 name: 生活實驗室
 description: 個人生活練習作品的簡約目錄
 colors:
-  paper: "#f1f3ef"
-  ink: "#253f34"
-  muted: "#465c4c"
-  rule: "#bfc5b8"
-  strong-rule: "#6e8172"
-  accent: "#a54b30"
-  field: "#fbf8ee"
-  badge: "#e8e5dc"
+  paper: "#ECEAE5"
+  ink: "#22201D"
+  muted: "#68635C"
+  rule: "#CBC6BC"
+  strong-rule: "#A39D91"
+  accent: "#8B2F2A"
+  field: "#F7F6F2"
+  badge: "#E2DFD8"
 typography:
   display:
     fontFamily: "Noto Serif TC, Songti TC, PMingLiU, serif"
@@ -27,45 +27,36 @@ spacing:
 
 # Design System: 生活實驗室
 
-## Overview
+<!-- impeccable:design-map -->
+Name: 生活實驗室
+Colors: paper #ECEAE5, ink #22201D, muted #68635C, rule #CBC6BC, strong-rule #A39D91, accent #8B2F2A, field #F7F6F2, badge #E2DFD8
+Fonts: Noto Serif TC (display); Noto Sans TC (body)
+Spacing: compact 12px, section 48px
+Radius: compact 2px, icon 3px, pill 30px
+North Star: "The Quiet Index"
+Components (2): Project rows, Navigation
+Full: .impeccable/design-full.md (read a section when you need its detail)
 
-**Creative North Star: "The Quiet Index"**
+## 適用範圍
 
-首頁像一本持續更新的生活索引：溫暖紙面、深綠文字與細緻分隔線，讓每個作品以一列清楚的資料被閱讀。介面以排版和間距建立層次，沒有照片或裝飾性插畫。
+本文件及 `.impeccable/design-full.md` 定義首頁視覺與作品目錄，並以「翻頁之後」的米白、深灰咖與橘紅色作為全站共用配色方向。暗色使用深灰咖背景、米白文字與橘紅色重點。全站共用表單、控制元件與驗收規格見 `DESIGN_SYSTEM.md`。各子專案可保有專屬版面與風格，參考檔案與現況見 `ARCHITECTURE.md`。
 
-## Colors
+## 亮暗色票
 
-紙色背景與墨綠文字是主要閱讀關係；陶土橘只用於互動焦點與細小提示。
+| 用途 | 亮色 | 暗色 |
+| --- | --- | --- |
+| 背景 | `#ECEAE5` | `#1C1A17` |
+| 主要文字 | `#22201D` | `#ECE6DA` |
+| 次要文字 | `#68635C` | `#B8B0A5` |
+| 分隔線 | `#CBC6BC` | `#3B3731` |
+| 強調色 | `#8B2F2A` | `#D9776A` |
+| 輸入與內層表面 | `#F7F6F2` | `#27241F` |
 
-## Typography
-
-標題使用 Noto Serif TC，正文使用 Noto Sans TC。標題有清楚而克制的尺寸階級，正文保持舒適的行高與對比。
-
-## Layout
-
-內容寬度上限為 920px，首頁由短介紹與單欄作品索引組成。桌面與手機皆保留單欄作品清單；手機只縮小邊距與字級，不改變閱讀順序。
-
-## Elevation & Depth
-
-維持扁平表面。層次由分隔線、背景色和懸停狀態表達，不使用常態陰影。
-
-## Shapes
-
-以直線與 1px 細線為主；狀態標籤可使用極小圓角。控制元件保留既有可辨識的圓角和焦點外框。
+各作品可保留資料、圖表與狀態所需的語意色。配色與焦點必須保持足夠對比。色票以「翻頁之後」為基礎，次要文字依共用頁面閱讀需求調整。
 
 ## Components
 
-### Project rows
+- **Project rows（作品列）**：依序呈現圖示、名稱、狀態、簡介、作品連結與筆記或規劃入口。各作品入口的現況見 `ARCHITECTURE.md`。滑鼠移入時只變更背景。
+- **Navigation（導覽）**：頂端使用細分隔線。主題切換按鈕保有足夠尺寸與清楚的鍵盤焦點。
 
-每一列依序呈現圖示、作品名稱、狀態、簡短說明、進入連結與筆記按鈕。整列懸停時只改變背景，保留乾淨的目錄感。
-
-### Navigation
-
-頂端導覽使用細分隔線，主題切換維持明確按鈕尺寸與鍵盤焦點。
-
-## Do's and Don'ts
-
-- Do：以留白、細線和字級建立層次。
-- Do：在亮暗模式中維持足夠的文字與邊界對比。
-- Don't：在首頁使用照片、插畫或大面積色塊。
-- Don't：把作品清單重新包裝成卡片格狀版面。
+詳見[完整元件規則](.impeccable/design-full.md#components)。
