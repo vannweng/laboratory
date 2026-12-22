@@ -114,6 +114,7 @@ main { padding-block: 7.5px 44px; }
 .panel { border: 1px solid var(--border); background: var(--surface); border-radius: 9px; }
 .player-panel { overflow: hidden; }
 .video-frame {
+  width: 100%;
   position: relative;
   aspect-ratio: 16 / 9;
   min-height: 200px;
