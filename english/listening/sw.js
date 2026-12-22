@@ -1,13 +1,13 @@
 "use strict";
 
 const CACHE_PREFIX = "line-by-line-shell-";
-const CACHE = CACHE_PREFIX + "v24";
+const CACHE = CACHE_PREFIX + "v25";
 const SHELL = [
   "./index.html",
   "./roots.html",
-  "./roots.mjs?v=daily-roots-1",
-  "./word-families.mjs?v=daily-roots-1",
-  "./styles.css?v=daily-roots-1",
+  "./roots.mjs?v=root-origins-1",
+  "./word-families.mjs?v=root-origins-1",
+  "./styles.css?v=root-origins-1",
   "./app.js?v=delete-clip-1",
   "./manifest.webmanifest",
   "./icon-192.png",

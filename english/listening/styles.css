@@ -360,50 +360,31 @@ dialog::backdrop { background: rgb(15 26 19 / .52); }
   font-size: 16px;
 }
 .root-options [aria-pressed="true"] { color: var(--root-accent); background: var(--tint); }
-.root-tree {
-  display: grid;
-  grid-template-columns: minmax(66px, 1fr) minmax(0, 4fr);
-  gap: 16px;
-  align-items: center;
+.root-content {
   margin-block: 16px;
-  padding: clamp(10px, 3vw, 24px);
   border-block: 1px solid var(--border);
 }
-.root-tag { padding: 8px 4px; }
+.root-tag { padding-block: 16px; }
 .root-tag h2 {
   margin-top: 2px;
   color: var(--root-accent);
-  font-size: clamp(1.15rem, 4.4vw, 2rem);
+  font-size: clamp(1.2075rem, 4.62vw, 2.1rem);
   overflow-wrap: anywhere;
 }
-.root-words { position: relative; list-style: none; padding: 0; }
+.root-origin { margin-top: 4px; }
+.root-origin a { color: inherit; text-decoration: underline dotted; text-underline-offset: 3px; }
+.root-origin a:hover { color: var(--root-accent); }
+.root-words { list-style: none; padding: 0; }
 .root-words li {
-  position: relative;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 4px;
+  gap: 8px;
   min-height: 82px;
-  padding: 8px 0 8px 12px;
+  padding: 10px 0;
+  border-top: 1px solid var(--border);
 }
 .root-words li > div { min-width: 0; }
-.root-words li::before {
-  content: "";
-  position: absolute;
-  inset-inline-start: -8px;
-  top: 50%;
-  width: 12px;
-  border-top: 1px solid var(--track);
-}
-.root-words li::after {
-  content: "";
-  position: absolute;
-  inset-inline-start: -8px;
-  inset-block: 0;
-  border-left: 1px solid var(--track);
-}
-.root-words li:first-child::after { top: 50%; }
-.root-words li:last-child::after { bottom: 50%; }
 .root-word {
   color: var(--ink);
   font-size: clamp(1.12rem, 3vw, 1.55rem);

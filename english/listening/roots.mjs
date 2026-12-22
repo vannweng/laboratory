@@ -1,8 +1,9 @@
-import { wordFamilies } from "./word-families.mjs?v=daily-roots-1";
+import { wordFamilies } from "./word-families.mjs?v=root-origins-1";
 
 const $ = (id) => document.getElementById(id);
 const levelKey = "life-lab-word-family-level";
 const levels = ["all", "A1", "A2"];
+const prefixEntries = new Set(["un", "re", "dis", "inter", "tele", "super"]);
 const kindLabels = { r: "字根", p: "字首", s: "字尾" };
 const dateFormat = new Intl.DateTimeFormat("zh-TW", { timeZone: "UTC", month: "long", day: "numeric" });
 const day = 86400000;
@@ -77,12 +78,17 @@ function render() {
   const pool = level === "all" ? wordFamilies : wordFamilies.filter((item) => item[2] === level);
   const localDay = Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()) / day + offset;
   const shownDate = new Date(localDay * day);
-  const [base, kind, , ...words] = pool[((localDay % pool.length) + pool.length) % pool.length];
+  const [base, kind, , origin, ...words] = pool[((localDay % pool.length) + pool.length) % pool.length];
 
   $("root-date").dateTime = shownDate.toISOString().slice(0, 10);
   $("root-date").textContent = dateFormat.format(shownDate);
   $("root-kind").textContent = kindLabels[kind];
   $("root-title").textContent = kind === "p" ? base + "-" : kind === "s" ? "-" + base : base;
+  const entry = kind === "s" ? "-" + base : prefixEntries.has(base) ? base + "-" : base;
+  const originLink = $("root-origin");
+  originLink.textContent = origin;
+  originLink.href = "https://www.etymonline.com/word/" + encodeURIComponent(entry);
+  originLink.setAttribute("aria-label", origin + "。查看詞源");
   $("root-words").replaceChildren(...words.map((word) => wordNode(word, base, kind)));
   $("root-reveal").setAttribute("aria-pressed", String(reveal));
   $("root-reveal").textContent = reveal ? "隱藏中文" : "顯示中文";
