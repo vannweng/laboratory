@@ -78,7 +78,6 @@ function reveal(show) {
   $("eye").setAttribute("aria-label", show ? "隱藏中文" : "顯示中文");
   $("meaning").textContent = show ? meaning : "";
   $("example").textContent = show ? example : "";
-  document.querySelector(".answers").hidden = !show;
 }
 
 function practice() {
@@ -109,10 +108,6 @@ $("again").onclick = () => answer(true);
 $("got").onclick = () => answer(false);
 $("back").onclick = () => { overview(); $("word-task").focus(); };
 $("word-task").onclick = practice;
-document.addEventListener("kept-words-changed", () => {
-  refreshPlan(plan.slice(index));
-  overview();
-});
 $("begin").onclick = () => pending ? $("sentence-task").click() : practice();
 overview();
 if (new URLSearchParams(location.search).has("words")) {

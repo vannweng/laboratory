@@ -10,9 +10,9 @@
   <link rel="apple-touch-icon" href="./icon-192.png">
   <link rel="manifest" href="./manifest.webmanifest">
   <script src="./theme.js"></script>
-  <link rel="stylesheet" href="./styles.css?v=review-1">
-  <script type="module" src="./roots.mjs?v=review-1"></script>
-  <script src="./today.mjs?v=review-1" type="module"></script>
+  <link rel="stylesheet" href="./styles.css?v=compact-root-1">
+  <script type="module" src="./roots.mjs?v=compact-root-1"></script>
+  <script src="./today.mjs?v=compact-root-1" type="module"></script>
   <link rel="stylesheet" href="../../assets/palette.css?v=warm-2">
   <link rel="stylesheet" href="../../assets/site-header.css?v=work-type-1">
 </head>
@@ -82,7 +82,7 @@
           <p id="meaning" aria-live="polite"></p>
           <p id="example" class="muted" lang="en"></p>
         </div>
-        <div class="answers" hidden>
+        <div class="answers">
           <button id="again">再複習</button>
           <button id="got" class="primary">記得</button>
         </div>
@@ -90,47 +90,15 @@
       </div>
       <p id="error" class="error" role="alert"></p>
     </section>
-    <div id="today-root">
-      <h2 class="today-root-heading">今天的字根</h2>
-      <section class="root-lesson" aria-labelledby="root-title">
-        <header class="root-controls">
-          <time class="muted" id="root-date"></time>
-          <div class="root-options">
-            <select id="root-level" aria-label="單字程度">
-              <option value="all">全部程度</option>
-              <option value="A1">A1</option>
-              <option value="A2">A2</option>
-            </select>
-            <button type="button" id="root-reveal" class="root-eye" aria-pressed="false" aria-label="顯示中文" title="顯示中文">
-              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                <path d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6Z"/>
-                <circle cx="12" cy="12" r="2.7"/>
-                <path class="root-reveal-slash" d="m4 4 16 16"/>
-              </svg>
-            </button>
-          </div>
-        </header>
-        <div class="root-content">
-          <div class="root-tag">
-            <p id="root-kind" class="muted"></p>
-            <h2 id="root-title" lang="en"></h2>
-            <p class="root-origin muted"><a id="root-origin" target="_blank" rel="noopener noreferrer"></a></p>
-          </div>
-          <ol id="root-words" class="root-words"></ol>
-        </div>
-        <p id="root-status" class="feedback" role="status"></p>
-        <noscript><p>請啟用 JavaScript 查看每日字根。</p></noscript>
-      </section>
-    </div>
+    <section id="today-root" aria-labelledby="today-root-heading">
+      <div class="today-root-heading">
+        <h2 id="today-root-heading">今天的字根</h2>
+        <h3 id="root-title" lang="en"></h3>
+      </div>
+      <ol id="root-words" class="root-words"></ol>
+      <p id="root-status" class="feedback" role="status"></p>
+    </section>
   </main>
-  <template id="root-keep-word">
-    <button class="root-keep-word" type="button" aria-pressed="false" title="留 1 個單字">
-      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-        <path d="M6.75 4.25h10.5a1 1 0 0 1 1 1v15l-6.25-4-6.25 4v-15a1 1 0 0 1 1-1z"
-              stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-      </svg>
-    </button>
-  </template>
   <template id="root-speaker">
     <button class="root-speaker" type="button">
       <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">

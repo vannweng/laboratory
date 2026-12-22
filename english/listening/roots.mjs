@@ -1,6 +1,8 @@
 import { wordFamilies } from "./word-families.mjs?v=root-origins-1";
 
 const $ = (id) => document.getElementById(id);
+const compact = Boolean($("today-root"));
+const levelSelect = $("root-level");
 const levelKey = "life-lab-word-family-level";
 const keptKey = "life-lab-kept-root-words";
 const validWords = new Set(wordFamilies.flatMap((entry) => entry.slice(4)));
@@ -16,12 +18,14 @@ let reveal = false;
 let recallReveal = false;
 let midnightTimer;
 
+let savedLevel = "all";
 try {
   const level = localStorage.getItem(levelKey);
-  if (levels.includes(level)) $("root-level").value = level;
+  if (levels.includes(level)) savedLevel = level;
 } catch {
-  // The level picker still works for this visit.
+  // Use the default level when storage is unavailable.
 }
+if (levelSelect) levelSelect.value = savedLevel;
 
 function civilDay() {
   return Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()) / day;
@@ -78,7 +82,6 @@ function toggleKeptWord(value, word) {
   }
 
   keptWords = next;
-  document.dispatchEvent(new Event("kept-words-changed"));
   updateWordBookmarks();
   $("root-status").textContent = removing ? "已取消保留。" : "已留下 " + word + "，明天回想。";
 }
@@ -105,14 +108,17 @@ function wordNode(value, base, kind) {
 
   const translation = document.createElement("span");
   translation.className = "root-meaning muted";
-  translation.textContent = reveal ? meaning : "想一想？";
-  const sentence = document.createElement("p");
-  sentence.className = "root-example muted";
-  sentence.lang = "en";
-  sentence.textContent = example;
+  translation.textContent = compact || reveal ? meaning : "想一想？";
 
   const info = document.createElement("div");
-  info.append(dictionary, translation, sentence);
+  info.append(dictionary, translation);
+  if (!compact) {
+    const sentence = document.createElement("p");
+    sentence.className = "root-example muted";
+    sentence.lang = "en";
+    sentence.textContent = example;
+    info.append(sentence);
+  }
   const speak = $("root-speaker").content.firstElementChild.cloneNode(true);
   speak.setAttribute("aria-label", "聽 " + word + " 的發音");
   speak.addEventListener("click", () => {
@@ -134,7 +140,7 @@ function wordNode(value, base, kind) {
   });
   const actions = document.createElement("div");
   actions.className = "root-word-actions";
-  if (offset === 0) {
+  if (!compact && offset === 0) {
     const keep = $("root-keep-word").content.firstElementChild.cloneNode(true);
     keep.dataset.value = value;
     keep.setAttribute("aria-label", "留下 " + word);
@@ -147,28 +153,30 @@ function wordNode(value, base, kind) {
 }
 
 function render() {
-  const level = $("root-level").value;
+  const level = levelSelect?.value ?? savedLevel;
   const pool = level === "all" ? wordFamilies : wordFamilies.filter((item) => item[2] === level);
   const localDay = civilDay() + offset;
-  const shownDate = new Date(localDay * day);
   const [base, kind, , origin, ...words] = pool[((localDay % pool.length) + pool.length) % pool.length];
 
+  $("root-title").textContent = kind === "p" ? base + "-" : kind === "s" ? "-" + base : base;
+  $("root-words").replaceChildren(...words.map((word) => wordNode(word, base, kind)));
+  if (compact) return;
+
+  const shownDate = new Date(localDay * day);
   $("root-date").dateTime = shownDate.toISOString().slice(0, 10);
   $("root-date").textContent = dateFormat.format(shownDate);
   $("root-kind").textContent = kindLabels[kind];
-  $("root-title").textContent = kind === "p" ? base + "-" : kind === "s" ? "-" + base : base;
   const entry = kind === "s" ? "-" + base : prefixEntries.has(base) ? base + "-" : base;
   const originLink = $("root-origin");
   originLink.textContent = origin;
   originLink.href = "https://www.etymonline.com/word/" + encodeURIComponent(entry);
   originLink.setAttribute("aria-label", origin + "。查看詞源");
-  $("root-words").replaceChildren(...words.map((word) => wordNode(word, base, kind)));
   updateWordBookmarks();
   $("root-reveal").setAttribute("aria-pressed", String(reveal));
   const revealLabel = reveal ? "隱藏中文" : "顯示中文";
   $("root-reveal").setAttribute("aria-label", revealLabel);
   $("root-reveal").title = revealLabel;
-  if ($("root-today")) $("root-today").disabled = offset === 0;
+  $("root-today").disabled = offset === 0;
 }
 
 function showGroup(next) {
@@ -209,11 +217,11 @@ $("root-today")?.addEventListener("click", () => {
   showGroup(0);
   $("root-next").focus();
 });
-$("root-reveal").addEventListener("click", () => {
+$("root-reveal")?.addEventListener("click", () => {
   reveal = !reveal;
   render();
 });
-$("root-level").addEventListener("change", (event) => {
+levelSelect?.addEventListener("change", (event) => {
   try {
     localStorage.setItem(levelKey, event.target.value);
   } catch {

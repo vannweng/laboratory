@@ -504,8 +504,26 @@ dialog::backdrop { background: rgb(15 26 19 / .52); }
 
 #today-root { max-width: 580px; margin: 32px auto 0; }
 .today-root-heading {
-  font: 500 1.15rem "Noto Serif TC", serif;
-  padding-top: 24px;
-  margin-bottom: 12px;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 18px 0 10px;
   border-top: 1px solid var(--border);
 }
+.today-root-heading h2 { font: 500 1.1rem "Noto Serif TC", serif; }
+#today-root #root-title {
+  margin: 0;
+  color: var(--root-accent);
+  font: 500 1.6rem Georgia, serif;
+  overflow-wrap: anywhere;
+}
+#today-root .root-words li { min-height: 56px; padding-block: 4px; }
+#today-root .root-words li > div:first-child {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: baseline;
+  flex: 1;
+  gap: 4px 14px;
+}
+#today-root .root-meaning { overflow-wrap: anywhere; }
