@@ -49,15 +49,34 @@ spacing:
 
 ## Typography
 
-作品頁開場使用 `lab-work-intro`，以唯一的 `h1.lab-work-title` 顯示首頁作品名稱，下方接一段 `lab-work-description` 說明用途。加入作品時沿用 [共用樣式](assets/site-header.css)。
+新作品優先採用緊湊開場模板，以唯一的 `h1.lab-work-title` 顯示作品名稱，說明收在標題右側可操作的「i」之中。共用實作在 [頁首樣式](assets/site-header.css)，範例見投資發大財或一天一英文作品頁。
 
 | 項目 | 規則 |
 | --- | --- |
-| 主標題 | Noto Serif TC，字重 600，32～40px 隨螢幕縮放，行高 1.3，字距 0.02em |
-| 開場說明 | Noto Sans TC，字重 400，16px，行高 1.75，使用主題次要文字色，行寬上限 38em |
-| 留白 | 標題與說明間隔 8px。區塊桌面上 24px、下 28px，640px 以下上 20px、下 24px |
+| 主標題 | Noto Serif TC，字重 600，25.6～32px 隨螢幕縮放，行高 1.3，字距 0.02em，為原共用 32～40px 的 80%。 |
+| 開場位置 | 主內容在作品導覽下方桌面留白 7.5px、手機 5px。開場區桌面上下留白 6px／14px，640px 以下 5px／12px，沿用一天一英文的間距。 |
+| 作品說明 | 標題右側顯示小「i」，點擊或使用鍵盤展開說明。圖示操作範圍 44 × 44px，說明保持亮暗模式對比、可閱讀且不超出畫面。 |
+| 其他資訊 | 統計、狀態及操作可依作品需要保留於開場區，避免擠壓標題和說明入口。 |
 
-標題與說明依可用寬度自然換行。統計、狀態與操作放在同一開場區的獨立位置。
+模板採用 `main.lab-work-main`、`lab-work-intro lab-work-intro--compact`、`lab-work-title-row`、`lab-work-title` 與原生 `details.lab-work-info`。`summary` 使用有意義的無障礙名稱，`lab-work-info__text` 放置實際說明，不以圖示取代必要文字。新增作品時載入色票與共用頁首樣式，並檢查手機、桌面、亮暗模式與鍵盤操作。
+
+
+```html
+<main class="lab-work-main">
+  <header class="lab-work-intro lab-work-intro--compact">
+    <div class="lab-work-title-row">
+      <h1 class="lab-work-title">作品名稱</h1>
+      <details class="lab-work-info">
+        <summary aria-label="查看作品說明"><span aria-hidden="true">i</span></summary>
+        <p class="lab-work-info__text">作品用途說明。</p>
+      </details>
+    </div>
+  </header>
+  <!-- 作品內容 -->
+</main>
+```
+
+此模板目前用於投資發大財、一天一英文、自由生活計畫、投資調節室、靈感追蹤站及好運小日子。購屋紅綠燈與翻頁之後維持各自現有開場，後續調整時再核對作品需要。
 
 ## Layout
 

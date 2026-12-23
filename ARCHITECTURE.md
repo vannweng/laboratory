@@ -10,18 +10,18 @@
 
 ## 八個子專案
 
-| 作品及設計規範 | 主要入口 | 專屬樣式與程式 |
-| --- | --- | --- |
-| [購屋紅綠燈](home-buying/DESIGN.md) | `home-buying/index.html` | `styles.css`、`app.mjs`、根目錄購屋引擎 |
-| [投資發大財](investment/DESIGN.md) | `investment/index.html` | `assets/investment/` |
-| [一天一英文](english/DESIGN.md) | `english/listening/index.html`，`english/index.html` 轉址 | `english/listening/`，含 Service Worker 與離線資源 |
-| [翻頁之後](reading/DESIGN.md) | `reading/index.html` | 頁面內嵌樣式和腳本、`reading/data.json` |
-| [自由生活計畫](fire/DESIGN.md) | `fire/index.html` | `assets/fire/` |
-| [投資調節室](rebalance/DESIGN.md) | `rebalance/index.html` | `assets/rebalance/` |
-| [靈感追蹤站](inspiration/DESIGN.md) | `inspiration/index.html` | `assets/inspiration.css`、`assets/inspiration.mjs` |
-| [好運小日子](fertility/DESIGN.md) | `fertility/index.html` | `assets/fertility.css`、`assets/fertility.mjs`、`assets/fertility-engine.mjs` |
+| 作品及設計規範 | 作品頁 | 獨立點子本 | 專屬樣式與程式 |
+| --- | --- | --- | --- |
+| [購屋紅綠燈](home-buying/DESIGN.md) | [home-buying/index.html](home-buying/index.html) | [home-buying/notes.html](home-buying/notes.html) | `styles.css`、`app.mjs`、根目錄購屋引擎 |
+| [投資發大財](investment/DESIGN.md) | [investment/index.html](investment/index.html) | [investment/notes.html](investment/notes.html) | `assets/investment/` |
+| [一天一英文](english/DESIGN.md) | [english/listening/index.html](english/listening/index.html) | [english/notes.html](english/notes.html) | `english/listening/`，含 Service Worker 與離線資源 |
+| [翻頁之後](reading/DESIGN.md) | [reading/index.html](reading/index.html) | [reading/notes.html](reading/notes.html) | 頁面內嵌樣式和腳本、`reading/data.json` |
+| [自由生活計畫](fire/DESIGN.md) | [fire/index.html](fire/index.html) | [fire/notes.html](fire/notes.html) | `assets/fire/` |
+| [投資調節室](rebalance/DESIGN.md) | [rebalance/index.html](rebalance/index.html) | [rebalance/notes.html](rebalance/notes.html) | `assets/rebalance/` |
+| [靈感追蹤站](inspiration/DESIGN.md) | [inspiration/index.html](inspiration/index.html) | [inspiration/notes.html](inspiration/notes.html) | `assets/inspiration.css`、`assets/inspiration.mjs` |
+| [好運小日子](fertility/DESIGN.md) | [fertility/index.html](fertility/index.html) | [fertility/notes.html](fertility/notes.html) | `assets/fertility.css`、`assets/fertility.mjs`、`assets/fertility-engine.mjs` |
 
-八個作品各有對應的 `<作品>/notes.html`。英文另有 `english/listening/roots.html` 與 `english/listening/video.html`。
+八個作品各有獨立的點子本。英文舊入口 `english/index.html` 會轉往聽力練習，另有 `english/listening/roots.html` 與 `english/listening/video.html`。
 
 ## 共用資源的直接引用
 
@@ -51,6 +51,8 @@
 | `english/listening/video.html` | — | — | — | — |
 
 `fire` 與 `rebalance` 的共用欄位 CSS 在作品及頁首樣式之後載入。`reading`、`inspiration`、`fertility` 主頁未直接載入 `controls.css`。閱讀搜尋欄與週期表單在專屬樣式中調整了尺寸，仍需以實際畫面核對完整共用規範。
+
+共用緊湊作品開場模板位於 `assets/site-header.css`，目前由投資、英文三個練習頁、自由生活、投資調節、靈感與好運小日子採用。新作品的結構、間距和說明入口見 [設計規範](DESIGN.md#typography)。英文快取與離線下載包需隨相關資源版本更新。
 
 ## 維護與驗證
 

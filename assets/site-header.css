@@ -135,3 +135,81 @@
 @media (max-width: 640px) {
   :root .lab-work-intro { padding-block: 20px 24px; }
 }
+
+/* Reusable compact work intro. Existing work layouts opt in explicitly. */
+:root body main.lab-work-main,
+:root body main#app.lab-work-main {
+  padding-top: 7.5px;
+}
+
+:root .lab-work-intro.lab-work-intro--compact {
+  padding-block: 6px 14px;
+}
+
+:root .lab-work-intro--compact .lab-work-title {
+  font-size: clamp(25.6px, 3.6vw, 32px);
+}
+
+.lab-work-title-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 4px;
+  min-width: 0;
+  min-height: 44px;
+}
+
+.lab-work-title-row .lab-work-title { min-width: 0; }
+.lab-work-title-row #open-library { margin-left: auto; }
+
+:root .lab-work-intro--compact .lab-work-info { margin: 0; }
+:root .lab-work-intro--compact .lab-work-info > summary {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  place-items: center;
+  color: var(--work-muted);
+  cursor: pointer;
+  list-style: none;
+}
+.lab-work-info > summary::-webkit-details-marker { display: none; }
+.lab-work-info > summary span {
+  display: grid;
+  width: 17px;
+  height: 17px;
+  place-items: center;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  font: 600 12px/1 Georgia, serif;
+}
+.lab-work-info > summary:hover { color: var(--day-accent); }
+:root[data-theme="dark"] .lab-work-info > summary:hover { color: var(--night-accent); }
+.lab-work-info > summary:focus-visible { outline: 2px solid currentColor; outline-offset: -2px; }
+:root .lab-work-intro--compact .lab-work-info__text {
+  position: absolute;
+  z-index: 5;
+  top: 100%;
+  left: 0;
+  width: min(360px, 100%);
+  max-width: none;
+  margin: 0;
+  padding: 12px 14px;
+  border: 1px solid var(--day-control);
+  background: var(--day-sheet);
+  color: var(--day-ink);
+  font: 400 14px/1.7 'Noto Sans TC', system-ui, sans-serif;
+  letter-spacing: normal;
+}
+:root[data-theme="dark"] .lab-work-intro--compact .lab-work-info__text {
+  border-color: var(--night-control);
+  background: var(--night-sheet);
+  color: var(--night-ink);
+}
+
+@media (max-width: 640px) {
+  :root body main.lab-work-main,
+  :root body main#app.lab-work-main { padding-top: 5px; }
+  :root .lab-work-intro.lab-work-intro--compact { padding-block: 5px 12px; }
+}

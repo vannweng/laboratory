@@ -2,16 +2,87 @@
 
 生活實驗室收錄生活主題的練習作品。網站採用多頁式架構，首頁以「The Quiet Index」呈現單欄作品目錄，使用米白背景、深灰咖文字、橘紅強調色、細分隔線與簡潔排版。首頁設計目標避免裝飾性插畫。各作品保有自己的介面與功能。
 
+## 目錄
+
+- [文件與設計規範](#文件與設計規範) · [閱讀順序與權重](#閱讀順序與權重) · [設計方向與共用元件](#設計方向與共用元件)
+- [八個作品、點子本與設計規範](#八個作品點子本與設計規範) · [作品入口與功能](#作品入口) · [專案點子本](#專案點子本)
+- [自由生活計畫](#自由生活計畫) · [投資發大財工具包](#投資發大財工具包) · [翻頁之後與 Notion 書架](#翻頁之後notion-書架) · [購屋紅綠燈](#購屋紅綠燈中和區預售屋試行版)
+- [專案結構與共用資源](#專案結構與共用資源) · [啟動](#啟動) · [購屋資料更新與判讀](#購屋資料更新與判讀) · [位置與周邊設施快照](#位置與周邊設施快照) · [驗證](#驗證)
+
 ## 文件與設計規範
 
-- [AGENTS.md](AGENTS.md) 說明工作方式、規範權重與閱讀順序。
-- [ARCHITECTURE.md](ARCHITECTURE.md) 整理子專案、共用資源及目前的規範落差。
-- [PRODUCT.md](PRODUCT.md) 定義產品定位與目標。
-- [DESIGN.md](DESIGN.md) 和 [首頁設計詳稿](.impeccable/design-full.md) 定義首頁視覺。
-- [DESIGN_SYSTEM.md](DESIGN_SYSTEM.md) 定義全站共用表單與控制元件。`assets/controls.css` 是共用實作，現有頁面的載入狀況見架構文件。
-- 八個子專案各自的 `DESIGN.md` 記錄作品專屬介面與維護重點，入口見 [各子專案參考檔案](ARCHITECTURE.md#各子專案參考檔案)。
+本 README 是文件與作品導覽，詳細規則以各領域的正式文件為準。下表中的 Level 方便查找文件，實際衝突處理與適用範圍依 [AGENTS.md](AGENTS.md) 判斷。
 
-首頁與多數作品共用 `assets/journal.css` 和 `assets/theme.js`。使用共用主題腳本的頁面會依裝置偏好顯示亮暗模式，手動切換後在同一網址來源記住選擇。好運小日子使用獨立樣式與功能腳本，並透過共用主題腳本切換亮暗模式。
+| 層級 | 文件 | 用途與適用範圍 |
+| --- | --- | --- |
+| Level 0 | [AGENTS.md](AGENTS.md) | 工作方式、閱讀順序、各領域依據與衝突處理。 |
+| Level 1 | [ARCHITECTURE.md](ARCHITECTURE.md) | 八個作品、入口、檔案依賴、共用資源載入情況及已知落差。 |
+| Level 1 | [PRODUCT.md](PRODUCT.md) | 網站定位、產品方向與作品目標。 |
+| Level 2 | [DESIGN.md](DESIGN.md) | 首頁與全站共用視覺方向、亮暗色、字體、頁首與作品清單。 |
+| Level 2 | [首頁設計詳稿](.impeccable/design-full.md) | 補充首頁設計細節，同一項與 DESIGN.md 不一致時以 DESIGN.md 為準。 |
+| Level 2 | [DESIGN_SYSTEM.md](DESIGN_SYSTEM.md) | 首頁、所有作品與筆記頁的共用表單、控制元件及驗收標準。 |
+| Level 3 | [八個子專案設計規範](#八個作品點子本與設計規範) | 各作品專屬的版面、互動、狀態與維護重點。 |
+| 其他參考 | [README.md](README.md) · [TODO.md](TODO.md) · [看屋筆記資料結構](VIEWING_NOTES_SCHEMA.md) | 功能與操作說明、待辦，以及購屋紀錄的資料結構。 |
+
+### 閱讀順序與權重
+
+1. 先讀 [AGENTS.md](AGENTS.md) 和 [ARCHITECTURE.md](ARCHITECTURE.md)，確認任務範圍與受影響檔案。
+2. 涉及產品定位、作品入口或狀態時，閱讀 [PRODUCT.md](PRODUCT.md) 並核對首頁 [index.html](index.html) 的現況。
+3. 涉及首頁或全站共用視覺時，閱讀 [DESIGN.md](DESIGN.md) 和相關的 [首頁設計詳稿](.impeccable/design-full.md)。
+4. 涉及表單或控制元件時，閱讀 [DESIGN_SYSTEM.md](DESIGN_SYSTEM.md)、[共用控制元件樣式](assets/controls.css) 與目標頁的實際載入順序。
+5. 涉及個別作品時，再閱讀其 [子專案設計規範](#八個作品點子本與設計規範)、實際頁面、樣式、程式與相關測試。若有適用的下層 `AGENTS.md`，也須一併閱讀。
+6. 依需要查閱本 README、待辦、資料結構及測試，確認設計目標和目前實作是否一致。
+
+使用者當前明確指示及上層系統規則優先。子專案可保有自己的版面、特色和語意狀態色，共用表單與控制元件仍須遵守全站規範。遇到文件衝突時，先確認各文件適用範圍，再依 [AGENTS.md 的領域權重](AGENTS.md#規範權重與衝突處理)判斷。程式與畫面代表目前實際狀態，不一定等於規範目標，已知差異見 [共用資源的直接引用](ARCHITECTURE.md#共用資源的直接引用)。
+
+### 設計方向與共用元件
+
+- 全站以「翻頁之後」為暖色系方向。亮版使用米白紙底、深灰咖文字及橘紅至酒紅強調色，暗版使用深灰咖底、米白文字及較亮的橘紅強調色。圖表、警示和月曆可保留必要的語意狀態色。具體色票以 [assets/palette.css](assets/palette.css) 和 [DESIGN.md](DESIGN.md#colors) 為準。
+- 首頁採單欄作品索引，以留白、細線、字級和對齊建立層次。作品頁保留個別內容與版面，並依 [共用頁首規範](DESIGN.md#navigation)提供返回與點子本入口。
+- 表單一般單行欄位高 44px、輸入字級 16px、欄位標題 12px。焦點、禁用、錯誤和唯讀狀態，以及組合欄位和例外條件，詳見 [DESIGN_SYSTEM.md](DESIGN_SYSTEM.md)。
+- 介面驗收應依變更範圍檢查手機與桌面、亮暗模式、對比、鍵盤焦點和操作。表單規範列出 320、390、768、1440px 的檢查寬度，並要求避免整頁水平溢出。
+- [assets/theme.js](assets/theme.js) 管理共用亮暗主題，[assets/site-header.css](assets/site-header.css) 與 [scripts/site-header.mjs](scripts/site-header.mjs) 管理共用頁首，[assets/journal.css](assets/journal.css) 提供首頁及多數筆記頁版面。英文聽力使用自己的主題程式。實際引用與已知差異請查 [ARCHITECTURE.md](ARCHITECTURE.md#共用資源的直接引用)。
+
+## 八個作品、點子本與設計規範
+
+每個作品都有獨立的作品頁、點子本和 Level 3 設計文件。點選下表可直接查看對應檔案。
+
+| 子專案 | 作品頁 | 獨立點子本 | 設計規範 |
+| --- | --- | --- | --- |
+| 購屋紅綠燈 | [home-buying/index.html](home-buying/index.html) | [home-buying/notes.html](home-buying/notes.html) | [home-buying/DESIGN.md](home-buying/DESIGN.md) |
+| 投資發大財 | [investment/index.html](investment/index.html) | [investment/notes.html](investment/notes.html) | [investment/DESIGN.md](investment/DESIGN.md) |
+| 一天一英文 | [english/listening/index.html](english/listening/index.html) | [english/notes.html](english/notes.html) | [english/DESIGN.md](english/DESIGN.md) |
+| 翻頁之後 | [reading/index.html](reading/index.html) | [reading/notes.html](reading/notes.html) | [reading/DESIGN.md](reading/DESIGN.md) |
+| 自由生活計畫 | [fire/index.html](fire/index.html) | [fire/notes.html](fire/notes.html) | [fire/DESIGN.md](fire/DESIGN.md) |
+| 投資調節室 | [rebalance/index.html](rebalance/index.html) | [rebalance/notes.html](rebalance/notes.html) | [rebalance/DESIGN.md](rebalance/DESIGN.md) |
+| 靈感追蹤站 | [inspiration/index.html](inspiration/index.html) | [inspiration/notes.html](inspiration/notes.html) | [inspiration/DESIGN.md](inspiration/DESIGN.md) |
+| 好運小日子 | [fertility/index.html](fertility/index.html) | [fertility/notes.html](fertility/notes.html) | [fertility/DESIGN.md](fertility/DESIGN.md) |
+
+英文舊入口 [english/index.html](english/index.html) 會轉往聽力練習，另有 [每日字根](english/listening/roots.html) 與 [影片練習頁](english/listening/video.html)。作品檔案及共用資源的完整對照見 [ARCHITECTURE.md](ARCHITECTURE.md)。
+
+## 專案結構與共用資源
+
+```text
+laboratory/
+├── index.html                  首頁與八個作品入口
+├── AGENTS.md                   工作指引與規範權重
+├── ARCHITECTURE.md             專案架構與共用資源
+├── PRODUCT.md                  產品定位
+├── DESIGN.md                   首頁與全站視覺方向
+├── DESIGN_SYSTEM.md            共用表單與控制元件
+├── .impeccable/design-full.md  首頁設計詳稿
+├── home-buying/ investment/ english/ reading/
+├── fire/ rebalance/ inspiration/ fertility/
+│                               八個作品頁、點子本及專屬設計文件
+├── assets/                     共用樣式、主題、點子本及部分作品程式
+├── data/                       網站使用的資料快照
+├── scripts/                    頁首產生、資料同步與更新腳本
+├── test/                       功能與計算測試
+├── tools/                      輔助工具
+└── .github/workflows/          自動更新與部署工作流程
+```
+
+購屋相關的 [app.mjs](app.mjs)、[styles.css](styles.css) 和計算引擎位於根目錄。修改共用頁首後可執行 `node scripts/site-header.mjs --check` 檢查一致性。修改英文離線資源時，應一併核對快取、版本及下載包，詳見 [維護與驗證](ARCHITECTURE.md#維護與驗證)。
 
 ## 作品入口
 

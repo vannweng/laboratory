@@ -1,7 +1,7 @@
 "use strict";
 
 const CACHE_PREFIX = "line-by-line-shell-";
-const CACHE = CACHE_PREFIX + "v40";
+const CACHE = CACHE_PREFIX + "v41";
 const SHELL = [
   "./index.html",
   "./roots.html",
@@ -17,7 +17,7 @@ const SHELL = [
   "./icon-512.png",
   "./theme.js",
   "../../assets/palette.css?v=warm-2",
-  "../../assets/site-header.css?v=work-type-1",
+  "../../assets/site-header.css?v=work-intro-2",
   "../../assets/iconoven.svg",
 ];
 
