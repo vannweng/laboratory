@@ -11,7 +11,6 @@ const prefixEntries = new Set(["un", "re", "dis", "inter", "tele", "super"]);
 const kindLabels = { r: "字根", p: "字首", s: "字尾" };
 const dateFormat = new Intl.DateTimeFormat("zh-TW", { timeZone: "UTC", month: "long", day: "numeric" });
 const day = 86400000;
-const speech = window.speechSynthesis;
 let date = new Date();
 let offset = 0;
 let reveal = false;
@@ -120,24 +119,9 @@ function wordNode(value, base, kind) {
     info.append(sentence);
   }
   const speak = $("root-speaker").content.firstElementChild.cloneNode(true);
-  speak.setAttribute("aria-label", "聽 " + word + " 的發音");
-  speak.addEventListener("click", () => {
-    if (!speech || !window.SpeechSynthesisUtterance) {
-      window.open(dictionary.href, "_blank", "noopener,noreferrer");
-      return;
-    }
-    speech.cancel();
-    const utterance = new SpeechSynthesisUtterance(word);
-    utterance.lang = "en-US";
-    utterance.rate = 0.9;
-    $("root-status").textContent = "";
-    utterance.onerror = ({ error }) => {
-      if (error !== "canceled" && error !== "interrupted") {
-        $("root-status").textContent = "目前無法播放發音，可以點單字到字典聽。";
-      }
-    };
-    speech.speak(utterance);
-  });
+  speak.href = dictionary.href;
+  speak.setAttribute("aria-label", "在劍橋字典聽 " + word + " 的發音（另開分頁）");
+  speak.title = "在劍橋字典聽發音（另開分頁）";
   const actions = document.createElement("div");
   actions.className = "root-word-actions";
   if (!compact && offset === 0) {
@@ -235,7 +219,6 @@ document.addEventListener("visibilitychange", () => {
 window.addEventListener("pageshow", watchDate);
 window.addEventListener("pagehide", () => {
   clearTimeout(midnightTimer);
-  speech?.cancel();
 });
 if ("serviceWorker" in navigator) {
   navigator.serviceWorker.register("./sw.js").catch((error) => console.warn("PWA", error));

@@ -422,9 +422,11 @@ dialog::backdrop { background: rgb(15 26 19 / .52); }
   display: grid;
   place-items: center;
   width: 44px;
+  min-height: 44px;
   padding: 0;
   border-color: transparent;
   background: transparent;
+  color: inherit;
 }
 .root-speaker svg, .root-keep-word svg { width: 22px; height: 22px; }
 .root-keep-word svg { fill: none; }
