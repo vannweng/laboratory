@@ -1,12 +1,124 @@
 {
   "items": [
     {
+      "username": "stylehotlinee",
+      "shortcode": "DhVYUJxMrMH",
+      "kind": "reel",
+      "caption": "Шесть образов с одними брюками 🍒\n\nЛюблю такие вещи, которые каждый раз можно стилизовать по-новому. А этот оттенок вообще отдельная любовь!\n\nКакой образ понравился больше?\n\nБрюки, рубашка, топ хаки, белый топ @snowqueen_russia \nБордовый свитер @youwanna_official \nКружевное боди @toptop.ru",
+      "posted_at": "2026-12-24T14:07:51+00:00",
+      "detected_at": "2026-12-24T18:44:46.030938+00:00"
+    },
+    {
+      "username": "harryleeai",
+      "shortcode": "DhVRoFKh_PF",
+      "kind": "reel",
+      "caption": "留言「本機」，我把 Colibri 的官方連結與安裝設定教學整理給你！👇\n以前想在自己的電腦執行大型 AI 模型，往往需要大量記憶體，甚至得依賴昂貴的伺服器。\n但現在有一款名為 Colibri 的工具，主打透過不同的模型載入方式，降低本機執行大型 AI 模型的硬體門檻。\n它的運作方式有幾個特點：\n1️⃣ 不必一次載入整個模型\n模型需要使用的部分才載入記憶體，其他資料則保留在 SSD 中，減少 RAM 的使用需求。\n2️⃣ 根據使用習慣優化載入\n它會學習哪些模型部分較常被使用，並嘗試優化後續載入效率，讓常用任務執行得更順暢。\n3️⃣ 自動評估電腦硬體\n安裝後會檢查電腦配置，協助挑選適合目前硬體條件的模型，降低手動設定的門檻。\n4️⃣ 挑戰本機執行大型模型\nDeepSeek、GLM、Kimi 等模型都是這類工具想支援的應用方向，讓一般電腦也有機會體驗本機 AI。\n最吸引人的地方，就是不一定要準備昂貴的 GPU 伺服器，才有機會玩大型語言模型！💻\n不過要注意，8GB RAM 不代表所有大型模型都能流暢運行。實際可用的模型、速度與效果，仍取決於模型大小、量化方式、SSD 速度及 CPU／GPU 規格。\n如果你想降低本機部署 AI 的門檻，這款工具值得研究看看！🚀\n#LocalAI #開源工具 #AI工具 #DeepSeek #大型語言模型",
+      "posted_at": "2026-12-24T13:11:44+00:00",
+      "detected_at": "2026-12-24T18:44:46.030938+00:00"
+    },
+    {
+      "username": "l.l.e.o.e.e",
+      "shortcode": "DhVPv3Ttcjm",
+      "kind": "reel",
+      "caption": "留言『Ruflo』，我把 GitHub 連結傳給你 👇\n\n一個 Claude 自己做事，跟一整隊 agent 一起做，差很多。\n\nRuflo 是一個免費的開源工具，裡面有 60 幾種不同分工的 agent，可以直接接進 Codex 或 Claude：\n\n・你丟一個任務，它叫 agent 組成一隊一起做\n ・有一個「女王 agent」帶隊，底下的 agent 分別研究、寫程式、測試、審查\n ・大家共用同一份記憶，做過的決定不用重講\n ・它會先看任務有多複雜，簡單的交給便宜的模型，難的才用高階模型\n最後這一點最實用：不用每件小事都燒最貴的模型，Claude 的用量就能撐更久。\n\n實際省多少，看你丟的是什麼任務。\nGitHub 上已經有 8 萬多顆星。\n\n#ClaudeCode #Codex #Claude #AI工具 #開源",
+      "posted_at": "2026-12-24T12:53:28+00:00",
+      "detected_at": "2026-12-24T18:44:46.030938+00:00"
+    },
+    {
+      "username": "jarrenpoh",
+      "shortcode": "DhVL1usBX8z",
+      "kind": "reel",
+      "caption": "👉 留言「風格」，我把這個 GitHub repo 傳給你\n貼一支你喜歡的影片連結，Claude 會看完它的剪輯，寫出一張風格卡，再用你的主題做一支同風格的影片\n影片裡左邊是創作者原版，右邊是它學完之後做的，你覺得像幾成？\n\n傳給那個每次都說「我也想剪成這樣」的朋友\n\n#ClaudeCode #Claude #GitHub #AI剪輯 #AI工具",
+      "posted_at": "2026-12-24T12:18:55+00:00",
+      "detected_at": "2026-12-24T18:44:46.030938+00:00"
+    },
+    {
+      "username": "jarrenpoh",
+      "shortcode": "DhVLvOzsc6C",
+      "kind": "reel",
+      "caption": "👉 留言「風格」，我把這個 GitHub repo 傳給你\n貼一支你喜歡的影片連結，Claude 會看完它的剪輯，寫出一張風格卡，再用你的主題做一支同風格的影片\n影片裡左邊是創作者原版，右邊是它學完之後做的，你覺得像幾成？\n\n傳給那個每次都說「我也想剪成這樣」的朋友\n\n#ClaudeCode #Claude #GitHub #AI剪輯 #AI工具",
+      "posted_at": "2026-12-24T12:18:04+00:00",
+      "detected_at": "2026-12-24T18:44:46.030938+00:00"
+    },
+    {
+      "username": "yunohata",
+      "shortcode": "DhVJ0fJiemt",
+      "kind": "reel",
+      "caption": "花費為推估，GPT 為訂閱制，依 API 牌價換算\n全部畫面都是程式即時算出來的\n\n你覺得哪一支最像真的？\n留言【手錶】我給你提示詞\n\n#AI比較 #Claude #ChatGPT #3D #機械錶 #機芯 #AI工具 #YuNo老師",
+      "posted_at": "2026-12-24T12:00:51+00:00",
+      "detected_at": "2026-12-24T18:44:46.030938+00:00"
+    },
+    {
+      "username": "iamlily.genai",
+      "shortcode": "DhVImZRmJUZ",
+      "kind": "p",
+      "caption": "原圖真的只是兩張隨手自拍 📱\n\n最近大家都在聊《復仇者聯盟：末日崛起》，我也想過一下當反派的癮。\n\n所以我丟了兩張自拍，請 AI 幫我拍了 6 個電影鏡頭：\n摘下面具、廢墟走來、掌心放出能量、回眸、坐上廢墟王座，最後一拳打碎 2026 👊\n\n想要有電影感，提示詞裡一定要寫這句：\n「鏡頭傾斜 15 度，抓動作做到一半的瞬間。」\n\n你最想拍哪一個鏡頭？留言告訴我 👇\n\n想自己做的話，留言「末日」，我把 6 段完整提示詞私訊給你。\n\n（圖片由 AI 生成，角色是原創的，跟電影官方無關。）\n\n關注我，讓 AI 成為你帶得走的工作能力。\n\n#AI提示詞 #AI修圖 #ChatGPT #AI寫真 #末日崛起",
+      "posted_at": "2026-12-24T11:49:54+00:00",
+      "detected_at": "2026-12-24T18:44:46.030938+00:00"
+    },
+    {
+      "username": "l.l.e.o.e.e",
+      "shortcode": "DhVHdBBHb9l",
+      "kind": "p",
+      "caption": "留言「ANTI」，我把 GitHub 連結私訊傳給你 👇\n\n同一句話叫 AI 做 6 次海報，6 張長得幾乎一樣。\n它每次都先抓最平均的那個答案，所以大家拿到的設計都差不多。\n\n現在可以免費幫 Claude 加裝一點「設計品味」。\n這個技能叫 antialgorithm。\n它讓 Claude 先說出「第一個想到的答案」，再故意避開，\n改從你的專案、你的客人出發去想。\n\n取名字、寫故事、做海報、設計介面都能用。\n在終端機貼一行指令就裝好，Claude Code、Codex、Cursor 都能裝，之後照常下 prompt 就好。\n\n先講清楚：\n「品味」只是個比喻，它不保證每一張都好看，還是要你自己挑。\n第 4 頁那 6 張，是作者從約 12 次裡挑出來的。\n你已經決定好的東西，它不會動。\n\n#claudecode #AI工具 #設計",
+      "posted_at": "2026-12-24T11:39:53+00:00",
+      "detected_at": "2026-12-24T18:44:46.030938+00:00"
+    },
+    {
+      "username": "carrielee_cla",
+      "shortcode": "DhVEneWNOv8",
+      "kind": "reel",
+      "caption": "当你穿得比老板还像老板 #冬日极简松弛感穿搭 #跨年穿搭必备 #老板系列 #耐穿耐看的冬日穿搭 12.25日见",
+      "posted_at": "2026-12-24T11:15:44+00:00",
+      "detected_at": "2026-12-24T18:44:46.030938+00:00"
+    },
+    {
+      "username": "raraco.lab",
+      "shortcode": "DhU6TAeyfDl",
+      "kind": "reel",
+      "caption": "輝達的錢繞一圈，又回到自己手上\n加官方LINE傳「輝達」 我把網站傳給你\n\n#理財 #美股 #輝達 #OpenAI #AI投資",
+      "posted_at": "2026-12-24T09:45:27+00:00",
+      "detected_at": "2026-12-24T18:44:46.030938+00:00"
+    },
+    {
+      "username": "setupjaron",
+      "shortcode": "DhU4ZPfSsDi",
+      "kind": "reel",
+      "caption": "這個網站居然有7萬多本書可以讓你爽看！太有意思了\n\n💎我已經幫大家把網站打包好了\n1.點讚轉發並且追蹤我\n2.留言“Link”\n3.我就會把網址都發給你啦\n\n#網站推薦 #學習成長 #提升自己",
+      "posted_at": "2026-12-24T09:31:47+00:00",
+      "detected_at": "2026-12-24T18:44:46.030938+00:00"
+    },
+    {
+      "username": "omfrgrm",
+      "shortcode": "DhU2cITI4Vi",
+      "kind": "reel",
+      "caption": "Merry xmas eve🎄🎅\n\n今日のリアルコーデ☺️🫰🏻✨\nクリスマスということで、インナーに赤入れてみた❤️\nみなさんクリスマスはいかがお過ごしですか〜？🫶🏻\n私は実家でクリパするみたいなので、お呼ばれしてきます🥰\n\nUNIQLOのパンツ久しぶりに穿いたけど、\nやっぱりスタイル爆盛れしてくれる！ほんといい！\nまだ見たことないよ〜！とか試着したことない！ってかた、\n是非年末駆け込んでみて下さい🥹🤍\n\n🏷️UNIQLO\nブラッシュドジャージーバレルレッグパンツ\ncolor:69Navy 番号:489191\n\n他のアイテムは全て楽天ルームに載せてます❤️\n\n#ユニクロ #uniqlo",
+      "posted_at": "2026-12-24T09:18:30+00:00",
+      "detected_at": "2026-12-24T18:44:46.030938+00:00"
+    },
+    {
+      "username": "manaodays",
+      "shortcode": "DhUyUIoCeOq",
+      "kind": "reel",
+      "caption": "シンプルカジュアルコーデに\nめっちゃ使えるUNIQLOで買った購入品3点。\n\nどのコーデが好きだった？\n\n#uniqlo #ユニクロ#ママコーデ#リアルバイ",
+      "posted_at": "2026-12-24T08:39:38+00:00",
+      "detected_at": "2026-12-24T18:44:46.030938+00:00"
+    },
+    {
+      "username": "kk800226",
+      "shortcode": "DhUt3taAJNG",
+      "kind": "reel",
+      "caption": "爸媽幫你買的保單，其實不是你的 😳\n哪天他們走了，這張保單會變成遺產。\n\n你看過自己的保單上，寫的是誰的名字嗎？👇\n\n💬 留言「要保人」，檢查步驟我傳給你\n\n追蹤 @kk800226，帶你看懂更多保障眉角 ✨\n\n畫面人物僅為示意，與本人無關，也不代表本人立場。\nPhoto: Anders Eidesvik, CC BY 4.0, via Wikimedia Commons（已去背、裁切）\n\n#要保人 #保單檢視 #遺產稅 #贈與稅 #家庭保障 #保障眉角",
+      "posted_at": "2026-12-24T07:56:42+00:00",
+      "detected_at": "2026-12-24T18:44:46.030938+00:00"
+    },
+    {
       "username": "yunohata",
       "shortcode": "DhUS87_pZDj",
       "kind": "reel",
       "caption": "同一個題目\n2 個 AI 蓋出「台北 101」🇹🇼\n田地 → 大樓 → 台北 101 → 跨年煙火🎆\n\n⬆️ Anthropic Claude Opus 5.6\n1 輪　約 55 分鐘　約 $6（粗估）\n⬇️ OpenAI GPT-6.3 Astra · Codex\n3 輪　約 29 分鐘　約 $4.9（估算）\n\nOpus 只做 1 輪，但一開始就拿到先前累積的修改意見\nGPT 改了 3 輪，最後「要更像照片」的意見還沒做到\n兩邊花費都是 API 牌價估算，不是實際帳單\n畫面全部程式即時算出，配樂也是程式合成的原創音樂\n\n哪一支最像真的？留言「上面」或「下面」👇\n想要提示詞？留言「2027」📩\n\n#AI比較 #Claude #ChatGPT #3D #台北101 #信義區 #跨年煙火 #台北 #AI工具 #YuNo老師",
       "posted_at": "2026-12-24T04:01:28+00:00",
-      "detected_at": "2026-12-24T06:00:12.002835+00:00"
+      "detected_at": "2026-12-24T18:44:46.030938+00:00"
     },
     {
       "username": "yunohata",
@@ -14,113 +126,9 @@
       "kind": "reel",
       "caption": "不用月費！AI 裝進你的電腦，快 19 萬★🏠\nOllama 免費開源，在本機跑模型，資料不用上傳，也不用每月付費。\n提醒：模型大小要配合你的記憶體／顯卡，先從小模型試起。\n想要安裝方式，留言「本機」我傳給你👇\n#Ollama #本機AI #GitHub開源 #免費AI #YuNo老師",
       "posted_at": "2026-12-23T22:00:57+00:00",
-      "detected_at": "2026-12-24T06:00:12.002835+00:00"
-    },
-    {
-      "username": "l.l.e.o.e.e",
-      "shortcode": "DhS6xHbBhQS",
-      "kind": "reel",
-      "caption": "留言『Founder』，我把連結傳給你 👇\n\n先別急著花錢開店，讓 Claude 先幫你把整個生意跑過一遍。\n\nFounder Skill 是一套免費的開源工具，裡面有 11 種技能，每一個負責不同的領域：\n\n・董事會：參考 Alex Hormozi、Peter Thiel 和 Steve Jobs 傳記裡的觀點，幫你挑問題\n・行銷主管：想怎麼開賣、去哪裡找客人\n・財務長：用你估的售價、成本、銷量，算出利潤率，還有賣多少才會打平\n・消費者：叫 Claude Code 的代理扮演 100 個消費者，看他們會顧慮什麼\n\n100 個消費者是 AI 模擬出來的，拿來先找漏洞很好用，真的要做之前還是要去問真人。\n\n#ClaudeCode #Claude #創業 #AI工具 #開源",
-      "posted_at": "2026-12-23T15:11:25+00:00",
-      "detected_at": "2026-12-24T06:00:12.002835+00:00"
-    },
-    {
-      "username": "omfrgrm",
-      "shortcode": "DhS3geJSJpP",
-      "kind": "reel",
-      "caption": "リバーシブルで着れる\nスタンドブルゾンネック🤍\n\n1着で2パターン楽しめるから、\nその日の気分やコーデに合わせて雰囲気を変えられるのもいい🐏✨\n\n🏷️〔アウター〕\ncolor:ベージュ\n商品番号: jv1265093\n@classicalelf_official\n\n忘れない様に保存がオススメ🤍\nフォローしておくだけでプチプラアイテムの新着情報がすぐわかるよ♡→【@omfrgrm】\n\n#classicalelf　#クラシカルエルフ #エルフコーデ #zozotow #pr",
-      "posted_at": "2026-12-23T14:43:46+00:00",
-      "detected_at": "2026-12-24T06:00:12.002835+00:00"
-    },
-    {
-      "username": "life.coach.mtcity",
-      "shortcode": "DhS1fjrva_d",
-      "kind": "reel",
-      "caption": "Claude v.s. ChatGPT 誰贏？全部是程式寫的，無生圖。\n\n我出同一題給它們：做一支台北 101 跨年煙火。\n\n上面是 Claude Opus 5.6，做了 35 分鐘。\n下面是 GPT-6.3 Astra，做了 28 分鐘。\n\n其實它們的第一版都很普通，自己打分數，一個 5 分、一個 4 分。\n\n後來我加了一個規則：每改一次，就自己看一遍畫面，跟真的 101 照片比，挑出最假的三個地方，只修那三個，修完再看一次。\n\n中間我也給了幾次意見，最後 Claude 改了 22 輪，Astra 改了 51 輪，才變成現在這樣。\n\n所以 AI 第一版做得不好看，先別急著放棄，叫它自己檢查、自己改，真的差很多。\n\n你選上面還是下面？留言告訴我，我把這次的考題，還有「自己檢查、自己改」的指令傳給你。\n\n先祝你新年快樂啦！\n\n#Claude #ChatGPT #AI動畫 #台北101 #跨年煙火",
-      "posted_at": "2026-12-23T14:24:52+00:00",
-      "detected_at": "2026-12-24T06:00:12.002835+00:00"
-    },
-    {
-      "username": "neil.skilltree",
-      "shortcode": "DhSzRKFyEmA",
-      "kind": "reel",
-      "caption": "最近很紅的 AI 助理，四個我都實際用過了。\n其實多數人用到一兩個就夠，看你每個禮拜一直在重複做的事來選：\n\n1. Muse：不懂技術的人先用它，訂餐廳、查行程、撈社群資料，免費版就夠。小心它有時會很有自信地講錯。\n2. ChatGPT 的 dot：在背景幫你盯著，降價提醒退差價、幫你查可疑的信。我拿來做封面、圖卡、分鏡圖最穩，Plus 就能用。\n3. Grok Bot：像帶一個團隊，交代小主管、分工再回報。我做自媒體每天在用，但額度燒很快，量大瑣碎的事別交給它。\n4. Claude 的 Duet：報告、email、簡報這種要給人看的東西交給它，缺點是介面複雜容易迷路。\n\n不管用哪個，一開始只讓它讀資料，等表現穩了再慢慢開放權限。\n\n先收藏起來，下次要挑助理的時候拿出來看。\n你現在最常用的是哪一個？留言告訴我。\n\n#AI助理 #AI工具 #ChatGPT #Claude #Grok #效率",
-      "posted_at": "2026-12-23T14:06:15+00:00",
-      "detected_at": "2026-12-24T06:00:12.002835+00:00"
-    },
-    {
-      "username": "l.l.e.o.e.e",
-      "shortcode": "DhSnpZZRdo6",
-      "kind": "reel",
-      "caption": "地表最強男人 vs 琦玉老師\n\n你看好誰？ 留言告訴我\n\n#higgsfield #higgsfieldai #anime #aireel",
-      "posted_at": "2026-12-23T12:58:24+00:00",
-      "detected_at": "2026-12-24T06:00:12.002835+00:00"
-    },
-    {
-      "username": "chocom___",
-      "shortcode": "DhSqcxSzroW",
-      "kind": "reel",
-      "caption": "UNIQLO 冬のおすすめアイテム7選🛍️\n163cm｜骨格ストレート｜30代\n\nこの冬ヘビロテしてるUNIQLOアイテム\n7選まとめてみました❄️🤍\n\nニット多めで、どれも着回しやすいものばかり！\n冬はダークカラーと合わせて\n差し色を色々楽しみたくなりますよね🫶\n\nカラーの合わせ方など参考にしてみてください📌\n\n—— item ——\n① スフレヤーンクルーネックセーター\ncolor : 60 LIGHT BLUE\nsize : WOMEN M\n\n② メリノクルーネックセーター\ncolor : 15 RED\nsize : WOMEN L\n\n③ スムースコットンクルーネックセーター\ncolor : 19 WINE\nsize : WOMEN M\n\n④ スマートワイドストレートパンツ / 丈長め\ncolor : 01 OFF WHITE\nsize : WOMEN S\n\n⑤ メリノリブタートルネックセーター\ncolor : 31 BEIGE\nsize : WOMEN M\n\n⑥ スムースコットンクルーネックセーター\ncolor : 09 BLACK\nsize : WOMEN M\n\n⑦ バギーバレルレッグジーンズ\ncolor : 69 NAVY\nsize : WOMEN 23\n\n---------------------\n\nUNIQLO — My 7 Recommended Winter Items 🛍️\n163cm / straight body type / in my 30s\n\nHere are 7 UNIQLO items\nI've been wearing on repeat this winter ❄️🤍\n\nLots of knits, and every piece is so easy to style!\nIn winter, I love pairing dark colours\nwith fun pops of colour 🫶\n\nHope this gives you some colour-pairing ideas 📌\n\n—— item ——\n① Souffle Yarn Crew Neck Sweater\ncolor : 60 LIGHT BLUE\nsize : Women M\n\n② Merino Crew Neck Sweater\ncolor : 15 RED\nsize : Women L\n\n③ Smooth Cotton Crew Neck Sweater\ncolor : 19 WINE\nsize : Women M\n\n④ Smart Wide Straight Pants / Long Length\ncolor : 01 OFF WHITE\nsize : Women S\n\n⑤ Merino Rib Turtleneck Sweater\ncolor : 31 BEIGE\nsize : Women M\n\n⑥ Smooth Cotton Crew Neck Sweater\ncolor : 09 BLACK\nsize : Women M\n\n⑦ Baggy Barrel Leg Jeans\ncolor : 69 NAVY\nsize : Women 23\n\n#UNIQLO #ユニクロ #ユニクロコーデ #大人カジュアル #冬コーデ",
-      "posted_at": "2026-12-23T12:57:55+00:00",
-      "detected_at": "2026-12-24T06:00:12.002835+00:00"
-    },
-    {
-      "username": "life.coach.mtcity",
-      "shortcode": "DhSraUOx9bc",
-      "kind": "reel",
-      "caption": "Claude 發布殺手級功能 3D Builds，它可以自己做 3D 模型、自己分析、自己修改，改好直接 3D 列印！\n\n我自己實測，請它做一台手擲飛機，目標是飛得越遠越好。它會一邊測一邊改，模擬裡本來只飛 12 公尺，改到最後飛了 19.5 公尺，太強了！\n\n1. 拿來創作：藝術品、玩具、公仔、機具、零件、樂器，想得到的都可以做個 3D 模型玩玩看\n\n2. 陪孩子一起學：先在 AI 上看理論跟分析，再用模擬跟實物試著去理解\n\n3. 誰能用：Pro、Max、Ultra 方案，現在是測試版\n\n再來感覺要做個遙控車，還是做幾隻機器人出來 Battle，應該都不是太大的問題吧，哈哈。\n\n如果是你，第一個想做什麼？\n\n這個功能的用法跟指令我都整理好了，留言「3D」，我傳給你。\n\n#Claude #3DBuilds #3D列印 #AI教學 #親子共學",
-      "posted_at": "2026-12-23T12:57:52+00:00",
-      "detected_at": "2026-12-24T06:00:12.002835+00:00"
-    },
-    {
-      "username": "iamlily.genai",
-      "shortcode": "DhSjmzkA_MQ",
-      "kind": "reel",
-      "caption": "曼谷路上掉了一個箱子，上面用泰文寫著：禁止打開。\n\n我打開了。\n裡面是我 😂\n\n瘋狂快遞，聖誕限定配送 ⚡\n有看《瘋狂獨角獸》的舉手 🙋‍♀️\n\n這支只用了一張照片，其他全部是 AI 做的。\n換成你的照片，你也可以把自己裝進聖誕箱子。\n\n🎁 留言「箱子」，我把 5 段圖片＋2 段影片提示詞私訊給你。\n記得先追蹤，私訊才收得到。\n\n傳給那個每年都說「不用送禮物」的人 👇\n\n（影片由 AI 生成，跟影集官方無關）\n\n#AI影片 #AI提示詞 #聖誕節 #曼谷生活 #瘋狂獨角獸",
-      "posted_at": "2026-12-23T11:50:55+00:00",
-      "detected_at": "2026-12-24T06:00:12.002835+00:00"
-    },
-    {
-      "username": "setupjaron",
-      "shortcode": "DhSe17ASg9F",
-      "kind": "reel",
-      "caption": "2027年到來之前，你們一定要試試這個提示詞❗\n指令「根據你對我的了解，為我繪製一張專屬於我的2027年願景板」\n快去試試吧🤗🤗",
-      "posted_at": "2026-12-23T11:09:43+00:00",
-      "detected_at": "2026-12-24T06:00:12.002835+00:00"
-    },
-    {
-      "username": "manaodays",
-      "shortcode": "DhSVU1IC9Zo",
-      "kind": "reel",
-      "caption": "39歳母さんの\nGET READY WITH ME🪞\n\n娘のことを優先しがちな毎日だけど\n自分のことも大切にしたい。\n\n思い通りにならない日ばかりだからこそ\n自分の機嫌は自分で取って\n毎日笑っていたいなって思う。\n\nスキンケアは\n@hugskin_official\nHugSkin C10 オールインセラム\n\n化粧水・美容液・乳液・クリームの役割を\nこの1本に。\n\n朝晩、洗顔後に2〜3プッシュなじませるだけだから\n忙しい朝でもちゃんと肌を整えられるのが嬉しい☺️\n\n時短なのに手抜きじゃない、\nそんな1本でした。\n\nいつか娘が大人になったとき\n自分の事も大切にできる女性になってくれたら嬉しい。\n\nこの子がずっと笑顔でいれるように\n私も毎日笑っていたい♡\n\n#HugSkin #ハグスキン #オールインワン美容液 #ママのスキンケア #PR",
-      "posted_at": "2026-12-23T09:44:30+00:00",
-      "detected_at": "2026-12-24T06:00:12.002835+00:00"
-    },
-    {
-      "username": "raraco.lab",
-      "shortcode": "DhSSfiIyjyF",
-      "kind": "reel",
-      "caption": "坐在家爬玉山，打開網頁免費玩\n留言「百岳」 我把連結傳給你\n\n有人自己做的「爬山模擬器」，全台灣 405 條登山路線都能走，天氣照當天的預報變，手機打開網頁就能玩\n\n#實用工具 #百岳 #登山 #玉山 #爬山模擬器",
-      "posted_at": "2026-12-23T09:19:11+00:00",
-      "detected_at": "2026-12-24T06:00:12.002835+00:00"
-    },
-    {
-      "username": "l.l.e.o.e.e",
-      "shortcode": "DhSKqG2RJkD",
-      "kind": "reel",
-      "caption": "暗影君王 成肖宇 vs 破滅君王 龍帝\n\n你覺得誰會贏？底下留言\n\n#higgsfield #我獨自升級 #higgsfieldai #anime",
-      "posted_at": "2026-12-23T08:10:51+00:00",
-      "detected_at": "2026-12-24T06:00:12.002835+00:00"
-    },
-    {
-      "username": "omfrgrm",
-      "shortcode": "DhR8ArTki_j",
-      "kind": "p",
-      "caption": "大感謝ラストスパート🤍\n\n最後もお得なクーポン沢山出てるのでお見逃しなく🥰🫶\nわたしも追加で欲しいものをあれやこれやとポチポチ☝️\n\n来週からまたグッと寒くなるみたいなので\nみなさま暖かくお過ごしください🦭❤️‍🔥\n\n今日は懐かしのフユラブ🤍\n\n#楽天購入品",
-      "posted_at": "2026-12-23T06:02:10+00:00",
-      "detected_at": "2026-12-24T06:00:12.002835+00:00"
+      "detected_at": "2026-12-24T18:44:46.030938+00:00"
     }
   ],
   "tracked_count": 25,
-  "last_checked_at": "2026-12-24T06:00:12.003145+00:00"
+  "last_checked_at": "2026-12-24T18:44:46.031239+00:00"
 }
