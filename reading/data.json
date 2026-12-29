@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-23T13:43:42.496Z",
+ "generatedAt": "2026-12-29T07:00:35.160Z",
  "items": [
   {
    "id": "3eafdb3cb43780e98cbfd11d8aa6b8f4",
@@ -1841,6 +1841,19 @@
    "mins": 126,
    "cover": "covers/420fdb3cb437801db03dea2ce0ca1e82.jpg",
    "color": "#0888C8"
+  },
+  {
+   "id": "445fdb3cb437807b9e06fb1cece24f1a",
+   "cat": "movie",
+   "title": "復仇者聯盟-末日崛起",
+   "status": "read",
+   "intro": "多重宇宙傳奇即將在漫威影業《復仇者聯盟：末日崛起》迎來最終章。三個不同宇宙的英雄們將面臨前所未見致命威脅。這部年度壓軸史詩鉅作，將為漫威 電影宇宙打開全新篇章。",
+   "rating": 4,
+   "year": 2026,
+   "end": "2026-12-27",
+   "mins": 165,
+   "cover": "covers/445fdb3cb437807b9e06fb1cece24f1a.jpg",
+   "color": "#080808"
   },
   {
    "id": "3eafdb3cb437801b9b7de4271cc4de0b",
